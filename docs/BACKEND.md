@@ -147,7 +147,17 @@ Les quatre événements et l'endroit exact où ils sont émis :
 | `demarrage` | Validation de l'écran prénom, avant le premier nœud |
 | `fin_atteinte` | Insertion réussie de la chronique (émis côté serveur, dans la même route) |
 | `partage_clique` | Appui sur « Partager ma chronique » |
-| `lecture_partagee` | Rendu d'une page `/chronique/[id]` |
+| `lecture_partagee` | Ouverture d'une page `/chronique/[id]` **côté navigateur** |
+
+Deux précisions que l'implémentation a imposées :
+
+- **La chronique est insérée dès l'arrivée sur l'écran de fin**, pas au clic sur Partager.
+  Sinon `fin_atteinte` ne compterait que les joueurs qui partagent, et le taux de
+  complétion — la mesure qui décide de la suite du produit — serait faux. Effet de bord
+  bienvenu : le lien est prêt avant que le joueur ne le demande.
+- **`lecture_partagee` est émis depuis le navigateur**, pas au rendu serveur. La page sera
+  aussi visitée par les robots d'aperçu de Facebook et WhatsApp, dont les passages
+  gonfleraient le dénominateur du retour de boucle sans qu'aucun humain n'ait rien lu.
 
 Les taux qui décideront de la suite (`SPEC.md` §12) :
 

@@ -1,8 +1,9 @@
 "use client";
 
-import { useReducer } from "react";
+import { useReducer, useState } from "react";
 import { amourEtTrahison as categorie } from "@/contenu/amour-et-trahison";
 import { tirerAmour, trouverNoeud } from "@/lib/moteur";
+import { signaler } from "@/lib/mesure";
 import { ETAT_INITIAL, reducteur } from "@/lib/parcours";
 import EcranFin from "./EcranFin";
 import EcranHistoire from "./EcranHistoire";
@@ -14,21 +15,26 @@ import EcranPrenom from "./EcranPrenom";
 
 export default function Jouer() {
   const [etat, envoyer] = useReducer(reducteur, ETAT_INITIAL);
+  /* Hors du reducteur : ce n'est pas une variable narrative, seulement une
+     information de mesure transmise a l'enregistrement. */
+  const [amourSaisi, setAmourSaisi] = useState(false);
 
   if (etat.etape === "prenom") {
     return (
       <EcranPrenom
-        onDemarrer={(prenom, genre, amourSaisi) =>
+        onDemarrer={(prenom, genre, amourDuJoueur) => {
+          setAmourSaisi(amourDuJoueur !== "");
+          signaler("demarrage");
           envoyer({
             type: "demarrer",
             variables: {
               prenom,
               genre,
-              amour: amourSaisi || tirerAmour(categorie, genre),
+              amour: amourDuJoueur || tirerAmour(categorie, genre),
             },
             tirage: Math.random(),
-          })
-        }
+          });
+        }}
       />
     );
   }
@@ -37,6 +43,7 @@ export default function Jouer() {
     return (
       <EcranFin
         variables={etat.variables}
+        amourSaisi={amourSaisi}
         onRecommencer={() => envoyer({ type: "recommencer" })}
       />
     );
