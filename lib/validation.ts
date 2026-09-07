@@ -79,3 +79,30 @@ export type TypeEvenement = (typeof TYPES_EVENEMENT)[number];
 export function validerTypeEvenement(candidat: unknown): TypeEvenement | null {
   return estDans([...TYPES_EVENEMENT], candidat) ? candidat : null;
 }
+
+/* Une chaine de connexion PostgreSQL porte le mot de passe de la base dans son
+   URL. Confondue avec l'URL REST du projet, elle finit dans la trace de la
+   premiere erreur de fetch — c'est arrive une fois, et c'est ce qui a impose ce
+   garde-fou. On refuse donc tout ce qui n'est pas une origine https nue, et le
+   message d'erreur ne repete jamais la valeur recue. */
+export function normaliserUrlSupabase(brute: string): string {
+  let analysee: URL;
+  try {
+    analysee = new URL(brute);
+  } catch {
+    throw new Error("[chronik] SUPABASE_URL n’est pas une URL valide");
+  }
+
+  if (analysee.username || analysee.password) {
+    throw new Error(
+      "[chronik] SUPABASE_URL contient des identifiants : attendu l’URL REST du " +
+        "projet (https://<ref>.supabase.co), pas la chaîne de connexion PostgreSQL",
+    );
+  }
+
+  if (analysee.protocol !== "https:") {
+    throw new Error("[chronik] SUPABASE_URL doit être en https");
+  }
+
+  return analysee.origin;
+}

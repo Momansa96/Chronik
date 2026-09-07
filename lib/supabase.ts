@@ -1,4 +1,5 @@
 import "server-only";
+import { normaliserUrlSupabase } from "@/lib/validation";
 
 /* Acces a Supabase par l'API REST, sans client officiel : quatre requetes ne
    justifient pas une dependance, et ce qui n'est pas installe ne peut pas
@@ -17,7 +18,9 @@ function configuration(): { url: string; cle: string } {
       "[chronik] configuration Supabase absente : SUPABASE_URL ou SUPABASE_SERVICE_ROLE_KEY",
     );
   }
-  return { url, cle };
+  /* Valide avant tout appel : une URL porteuse d'identifiants ne doit jamais
+     atteindre fetch, dont la trace d'erreur reproduirait l'URL en entier. */
+  return { url: normaliserUrlSupabase(url), cle };
 }
 
 export async function requete(

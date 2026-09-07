@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { validerChronique, validerTypeEvenement } from "@/lib/validation";
+import {
+  normaliserUrlSupabase,
+  validerChronique,
+  validerTypeEvenement,
+} from "@/lib/validation";
 
 const CORPS = {
   prenom: "Ednord",
@@ -78,5 +82,32 @@ describe("validation d'un événement", () => {
   it("refuse tout autre type", () => {
     expect(validerTypeEvenement("clic")).toBeNull();
     expect(validerTypeEvenement(42)).toBeNull();
+  });
+});
+
+describe("URL Supabase", () => {
+  it("accepte l’URL REST du projet", () => {
+    expect(normaliserUrlSupabase("https://abcd.supabase.co")).toBe(
+      "https://abcd.supabase.co",
+    );
+    expect(normaliserUrlSupabase("https://abcd.supabase.co/")).toBe(
+      "https://abcd.supabase.co",
+    );
+  });
+
+  /* Le cas qui a fait fuiter un mot de passe dans un journal. */
+  it("refuse une chaîne de connexion PostgreSQL, sans répéter la valeur reçue", () => {
+    const chaine = "postgresql://postgres:motdepasse@db.abcd.supabase.co:5432/postgres";
+    expect(() => normaliserUrlSupabase(chaine)).toThrow(/identifiants/);
+    try {
+      normaliserUrlSupabase(chaine);
+    } catch (erreur) {
+      expect((erreur as Error).message).not.toContain("motdepasse");
+    }
+  });
+
+  it("refuse le http et le vide", () => {
+    expect(() => normaliserUrlSupabase("http://abcd.supabase.co")).toThrow(/https/);
+    expect(() => normaliserUrlSupabase("abcd.supabase.co")).toThrow(/valide/);
   });
 });
