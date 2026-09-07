@@ -110,7 +110,8 @@ un autre téléphone.** Si ça marche jeudi soir, le sprint est gagné.*
 - **9h00-10h00** — Test dans les navigateurs intégrés de WhatsApp et Facebook sur un vrai
   Android. C'est là que sortent les surprises : `100vh`, `navigator.share` absent,
   police qui ne charge pas.
-- **10h00-11h00** — Poids de page (`next build`, moins de 200 Ko), vérification que les
+- **10h00-11h00** — Poids de page (mesure sur le serveur de production, moins de 260 Ko
+  dont 40 de code applicatif), vérification que les
   quatre événements arrivent bien en base, dernières corrections.
 - **11h00** — **Gel.** Fusion de `develop` vers `main`, déploiement de production.
 - **11h30-12h30** — Parcours complet sur l'URL de production, par quelqu'un qui n'a pas
@@ -163,7 +164,7 @@ eux, on livre un jouet qui ne se partage pas, c'est-à-dire pas le produit spéc
 - [ ] La page partagée s'ouvre chez quelqu'un d'autre et propose de jouer
 - [ ] Le bouton « copier le lien » fonctionne quand le partage natif est absent
 - [ ] Les événements sont en base (`select type, count(*) from evenements group by type`)
-- [ ] Poids du premier affichage sous 200 Ko
+- [ ] Poids du premier affichage sous 260 Ko, dont moins de 40 Ko de code applicatif
 - [ ] Aucune erreur en console
 - [ ] `grep -r "NEXT_PUBLIC" app/ lib/ components/` ne montre que `NEXT_PUBLIC_SITE_URL`
 - [ ] `main` est à jour et déployée

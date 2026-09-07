@@ -95,7 +95,9 @@ modifier.
 Elles viennent du terrain visé (Android d'entrée de gamme, data chère, navigateur intégré
 de WhatsApp et Facebook) et se vérifient à chaque section, pas à la fin :
 
-- **Moins de 200 Ko** au premier affichage. Toute dépendance ajoutée se pèse.
+- **Moins de 260 Ko** au premier affichage, dont **moins de 40 Ko de code applicatif** — le
+  socle du framework en consomme déjà environ 175. C'est ce second chiffre qui contraint :
+  toute dépendance ajoutée se pèse contre lui.
 - **Aucune police custom ne bloque l'affichage du premier texte** (`font-display: swap`).
 - Rien ne doit dépendre d'une API absente des webviews in-app. `navigator.share` est un
   bonus, jamais le seul chemin : le repli « copier le lien » existe toujours.

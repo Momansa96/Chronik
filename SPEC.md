@@ -21,7 +21,7 @@ Pas de compte utilisateur, pas de plusieurs catégories actives.
 Cible : Afrique francophone, mobile, Android d'entrée de gamme, data chère et lente. Conséquences qui portent des décisions techniques réelles :
 
 - Le lien partagé s'ouvrira le plus souvent dans le **navigateur intégré de Facebook ou WhatsApp**, pas dans Chrome. C'est là qu'il faut tester.
-- Objectif de poids : **moins de 200 Ko** pour le premier affichage. Aucune police custom bloquant l'affichage du premier texte.
+- Objectif de poids : **moins de 260 Ko** au premier affichage, dont **moins de 40 Ko de code applicatif**. Le socle Next.js et React coûte à lui seul environ 175 Ko compressés, mesurés sur une page vide : le plafond global ne contraint donc presque rien, c'est le budget applicatif qui tient. Aucune police custom ne bloque l'affichage du premier texte.
 - Tester au moins une fois en connexion bridée (3G) sur un vrai téléphone.
 
 ## 3. Catégorie retenue pour le MVP : "Amour et trahison"

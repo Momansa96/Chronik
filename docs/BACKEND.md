@@ -18,8 +18,8 @@ Trois raisons, dans cet ordre :
    variables reçues — jamais celui envoyé par le client. Idem pour les bornes du prénom.
    Une validation qui n'existe que dans le formulaire n'existe pas.
 2. **Le budget de poids.** `supabase-js` pèse plusieurs dizaines de kilo-octets dans le
-   bundle navigateur. On vise moins de 200 Ko au premier affichage (`SPEC.md` §2) : c'est
-   trop cher pour deux requêtes.
+   bundle navigateur, soit l'essentiel des 40 Ko de code applicatif dont on dispose
+   (`SPEC.md` §2). Beaucoup trop cher pour deux requêtes.
 3. **Pas de clé exposée.** Aucune variable `NEXT_PUBLIC_SUPABASE_*`. La surface d'abus se
    limite aux routes qu'on écrit.
 

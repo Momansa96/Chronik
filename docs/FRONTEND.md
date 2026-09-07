@@ -13,7 +13,7 @@ partagé. Tout ce qui suit en découle.
 
 | Contrainte | Conséquence directe |
 |---|---|
-| Moins de 200 Ko au premier affichage | Une seule police chargée, pas de librairie d'animation, pas de librairie UI |
+| Moins de 40 Ko de code applicatif | Une seule police chargée, pas de librairie d'animation, pas de librairie UI |
 | Webview in-app | `navigator.share` et `localStorage` peuvent manquer : toujours un repli |
 | Connexion lente | Le texte s'affiche sans attendre le réseau |
 | Écran de 5 pouces | Une colonne, zones tactiles de 44 px minimum |
@@ -107,14 +107,27 @@ privée et dans certaines webviews, et cette exception ne doit jamais casser l'�
 La distinction serif / sans-serif est le principal levier de direction artistique
 disponible sans budget de chargement (`SPEC.md` §4).
 
-Budget indicatif à tenir, mesuré sur la sortie de `next build` :
+### Budget, et ce qu'il contraint vraiment
 
-| Poste | Cible |
-|---|---|
-| JS première charge | < 100 Ko |
-| CSS | < 15 Ko |
-| Police narrative | < 40 Ko |
-| **Total premier affichage** | **< 200 Ko** |
+Mesuré le 7 septembre 2026 sur le squelette — une page qui n'affiche qu'un titre, servie
+par `next start`, assets compressés :
+
+| Poste | Mesuré à vide | Cible |
+|---|---|---|
+| Socle Next.js + React | 172,7 Ko | incompressible |
+| CSS | 3,9 Ko | < 15 Ko |
+| Police narrative | 37,8 Ko | < 40 Ko |
+| HTML | 6,0 Ko | — |
+| Code applicatif | 0 Ko | **< 40 Ko** |
+| **Total premier affichage** | **215,6 Ko** | **< 260 Ko** |
+
+Le socle du framework consomme les deux tiers du plafond avant qu'on ait écrit une ligne.
+Le seul chiffre qui contraint donc réellement une décision, c'est **les 40 Ko de code
+applicatif** : c'est lui qu'on oppose à toute dépendance qu'on serait tenté d'ajouter.
+
+**`next build` n'affiche plus les tailles** depuis le passage à Turbopack. La mesure se
+fait sur le serveur de production : lancer `next start`, récupérer les assets référencés
+par le HTML de la page, sommer leur taille transférée. À outiller en S5.
 
 CSS : Tailwind. Motif : ce qui n'est pas utilisé n'est pas produit, et il n'ajoute aucun
 JavaScript à l'exécution — contrairement à toute librairie de composants, qui est
