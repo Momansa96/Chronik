@@ -6,11 +6,23 @@ Une PWA de chroniques interactives personnalisées : l'utilisateur choisit une c
 
 Inspiration assumée : le format des "chroniques" très populaires sur Facebook en Afrique francophone (histoires en épisodes, souvent romantiques/dramatiques, ton direct, parfois osé, avec une morale de fin).
 
+**Le produit, c'est le texte.** L'application n'est qu'un liseur avec des boutons : si les textes n'ont pas de voix, aucune qualité technique ne rattrape le produit. Les textes s'écrivent donc en premier, le moteur ensuite.
+
 ## 2. Objectif du sprint (une semaine)
 
-Sortir une seule catégorie complète et jouable de bout en bout, avec le mécanisme de partage fonctionnel. Pas de compte utilisateur, pas de plusieurs catégories actives, pas de personnalisation du second prénom.
+Sortir une seule catégorie complète et jouable de bout en bout, avec une **boucle de partage qui boucle** : le lien partagé donne envie d'être cliqué, et le lecteur qui l'ouvre peut jouer la sienne en un tap.
 
-**Définition du succès pour le sprint** : un utilisateur peut arriver sur le site, choisir la catégorie, entrer son prénom, vivre l'histoire jusqu'à une fin, et partager un lien qui affiche exactement sa chronique à quelqu'un d'autre.
+**Définition du succès pour le sprint** : un utilisateur arrive sur le site, choisit la catégorie, entre son prénom, vit l'histoire jusqu'à une fin, partage un lien qui s'affiche avec un aperçu personnalisé dans WhatsApp et Facebook, et le destinataire peut lancer sa propre chronique depuis cette page.
+
+Pas de compte utilisateur, pas de plusieurs catégories actives.
+
+### Contexte d'usage à ne pas perdre de vue
+
+Cible : Afrique francophone, mobile, Android d'entrée de gamme, data chère et lente. Conséquences qui portent des décisions techniques réelles :
+
+- Le lien partagé s'ouvrira le plus souvent dans le **navigateur intégré de Facebook ou WhatsApp**, pas dans Chrome. C'est là qu'il faut tester.
+- Objectif de poids : **moins de 200 Ko** pour le premier affichage. Aucune police custom bloquant l'affichage du premier texte.
+- Tester au moins une fois en connexion bridée (3G) sur un vrai téléphone.
 
 ## 3. Catégorie retenue pour le MVP : "Amour et trahison"
 
@@ -21,118 +33,233 @@ Les autres catégories (Action, Success story, Piquant) apparaissent en grisé s
 | Variable | Type | Origine |
 |---|---|---|
 | `prenom` | texte | saisi par l'utilisateur |
-| `amour` | texte | tiré aléatoirement dans un pool de 6-8 prénoms au démarrage |
-| `posture` | `charme` / `prudence` | choix A |
+| `genre` | `h` / `f` | choisi par l'utilisateur, sur l'écran du prénom |
+| `amour` | texte | saisi par l'utilisateur (facultatif) ; à défaut, tiré dans un pool de 6-8 prénoms |
+| `posture` | `charme` / `prudence` | choix A — **compte dans la fin** |
 | `doute` | booléen | événement aléatoire (tirage 50/50) |
 | `verdict` | `pardon` / `rupture` | choix C |
+
+### Conventions d'écriture
+
+- Les textes sont écrits **au présent de narration ou au passé composé**, en phrases courtes, avec du dialogue. Ton oral, direct. On relit à voix haute : si ça ne se dit pas, ça se réécrit.
+- **Pas de parenthèses d'accord** à l'écran : jamais `serein(e)`, jamais `il/elle`. On écrit d'abord pour éviter l'accord ; quand c'est impossible, on note les deux variantes `[masculin/féminin]` et le moteur choisit selon `genre`.
+- `{prenom}` et `{amour}` sont interpolés à l'affichage.
 
 ### Arbre narratif
 
 **N1 — Intro (fixe)**
-> Cotonou, un vendredi soir. {prenom} n'avait pas prévu de tomber sur {amour} ce soir-là — et pourtant, tout a commencé par un simple regard échangé dans la foule d'un mariage improvisé.
+
+> Cotonou, vendredi soir. {prenom} n'avait rien prévu ce soir-là. Passer, saluer, rentrer.
+>
+> Et puis il y a eu ce mariage improvisé dans la cour d'à côté. La sono trop forte, les chaises en plastique, tout le quartier debout.
+>
+> C'est là que {amour} a traversé la foule. Un regard. Un seul.
+>
+> {prenom} a su, à cet instant précis, que la soirée n'allait pas se passer comme prévu.
 
 → N2
 
 **N2 — Choix A (posture)**
-Question : "Comment {prenom} réagit-il/elle à cette rencontre ?"
-- "Va droit au but, charme assumé" → `posture = charme`
-- "Reste discret(ète), observe d'abord" → `posture = prudence`
+
+Question : "Comment {prenom} joue le coup ?"
+- "Droit au but. Le charme, assumé." → `posture = charme`
+- "Doucement. Observer d'abord." → `posture = prudence`
 
 → N3
 
 **N3 — Montée de la relation** (texte varie selon `posture`)
-- Si `charme` : "Les choses sont allées vite. En quelques semaines, {prenom} et {amour} étaient de tous les événements ensemble, au vu et au su de tout le quartier."
-- Si `prudence` : "{prenom} a pris son temps. Des messages échangés tard le soir, une complicité qui grandissait loin des regards."
+
+- Si `charme` :
+  > {prenom} n'a pas perdu de temps.
+  >
+  > Trois semaines, et ils sont de toutes les sorties. Les baptêmes, les anniversaires, les dimanches au maquis. Tout le quartier a compris.
+  >
+  > « Vous formez un beau couple hein. » {prenom} sourit. {prenom} y croit.
+
+- Si `prudence` :
+  > {prenom} a pris son temps.
+  >
+  > Des messages jusqu'à deux heures du matin. Des « tu dors ? » auxquels on répond toujours non.
+  >
+  > Personne ne sait rien. Et c'est justement ça qui rend la chose si bonne.
 
 → N4
 
 **N4 — Événement aléatoire (50/50)**
-- Résultat A → `doute = true` : "Un soir, le téléphone de {amour} vibre sans arrêt. {prenom} aperçoit un prénom inconnu s'afficher, encore et encore."
-- Résultat B → `doute = false` : "Les semaines passent, tranquilles. {prenom} n'a jamais été aussi serein(e) dans une relation."
+
+- Résultat A → `doute = true` :
+  > Un soir, chez {amour}, le téléphone se met à vibrer. Une fois. Deux fois. Six fois.
+  >
+  > {prenom} ne cherchait rien. L'écran s'allume tout seul, posé là sur la table.
+  >
+  > Un prénom. Encore. Et encore.
+  >
+  > {amour} retourne le téléphone, l'air de rien. « C'est le boulot. » À onze heures du soir.
+
+- Résultat B → `doute = false` :
+  > Les semaines passent, et rien ne cloche.
+  >
+  > {amour} appelle le matin, écrit le soir, présente {prenom} à sa mère un dimanche.
+  >
+  > {prenom} n'a jamais été aussi tranquille dans une histoire. Vraiment jamais.
+  >
+  > C'est peut-être ça, le problème.
 
 → N5
 
 **N5 — Choix B (immersion, sans impact sur les variables)**
-Question : "Un ami proche met en garde {prenom}. Comment réagit-il/elle ?"
-- "Balaie le doute, fait confiance"
-- "Pose discrètement des questions"
+
+> Rachida n'a rien demandé. Elle a juste regardé {prenom} et lâché :
+>
+> « Je dis rien. Je dis juste : ouvre les yeux. »
+
+Question : "Que fait {prenom} ?"
+- "Balayer. Faire confiance."
+- "Poser des questions, mine de rien."
 
 → N6 (les deux options mènent au même nœud)
 
 **N6 — Le secret éclate** (texte varie selon `doute`)
-- Si `doute = true` : "Le prénom sur l'écran avait un visage. {amour} voit quelqu'un d'autre depuis des mois."
-- Si `doute = false` : "Rien n'avait laissé présager ça. {prenom} découvre un message resté ouvert par erreur — une trahison silencieuse."
+
+- Si `doute = true` :
+  > Le prénom sur l'écran avait un visage.
+  >
+  > Une amie les a vus sortir d'un maquis, un mardi, en plein après-midi. Elle a pris la photo avant même de réfléchir.
+  >
+  > Six mois. Ça durait depuis six mois.
+  >
+  > Et tout le monde savait, sauf {prenom}.
+
+- Si `doute = false` :
+  > Une conversation restée ouverte. Un téléphone posé, un écran qui ne s'éteint pas assez vite.
+  >
+  > {prenom} n'a lu que trois lignes. Trois lignes ont suffi.
+  >
+  > Aucun signe, aucun soupçon, rien. {amour} avait juste été très, très [fort/forte].
 
 → N7
 
 **N7 — Choix C (confrontation)**
+
+> {prenom} pose le téléphone. {amour} ne dit rien. Il n'y a plus rien à expliquer.
+
 Question : "Face à la vérité, que fait {prenom} ?"
-- "Pardonner et tenter de reconstruire" → `verdict = pardon`
-- "Rompre, sans retour possible" → `verdict = rupture`
+- "Pardonner. Essayer de recoller." → `verdict = pardon`
+- "Rompre. Ce soir. Définitif." → `verdict = rupture`
 
 → N8
 
-**N8 — Fin (calculée)**
+**N8 — Fin (calculée sur `posture` × `doute` × `verdict`)**
 
-| `doute` | `verdict` | Titre de la fin | Morale |
-|---|---|---|---|
-| false | pardon | Une seconde chance | "Certaines histoires nous apprennent à aimer. Celle de {prenom} aura choisi d'y croire encore." |
-| false | rupture | Le prix de la vérité | "La confiance aveugle a un prix, même quand tout semblait parfait." |
-| true | pardon | Le pardon fragile | "{prenom} pardonne, mais le doute ne disparaît jamais vraiment." |
-| true | rupture | La rupture annoncée | "{prenom} avait vu venir la trahison. La rupture est nette, presque libératrice." |
+| `posture` | `doute` | `verdict` | `fin_id` | Titre | Morale |
+|---|---|---|---|---|---|
+| charme | false | pardon | `charme_serein_pardon` | Une seconde chance, en public | "{prenom} a tout vécu devant les autres, y compris ça. Recommencer, c'est encore une façon d'y croire." |
+| charme | false | rupture | `charme_serein_rupture` | Le prix de la confiance | "Aimer fort et vite, ça ne protège de rien. {prenom} l'a appris en une soirée." |
+| charme | true | pardon | `charme_doute_pardon` | Le pardon devant tout le monde | "{prenom} pardonne. Le quartier jugera, comme toujours. Mais le doute, lui, ne repart jamais vraiment." |
+| charme | true | rupture | `charme_doute_rupture` | La rupture au grand jour | "{prenom} avait vu venir la trahison, et n'a pas fait semblant. La rupture est nette. Presque libératrice." |
+| prudence | false | pardon | `prudence_serein_pardon` | Recommencer en silence | "{prenom} a construit cette histoire loin des regards. {prenom} la répare de la même façon, sans rien demander à personne." |
+| prudence | false | rupture | `prudence_serein_rupture` | Le calme d'après | "Personne ne savait pour eux. Personne ne saura pour la rupture. {prenom} referme l'histoire comme {prenom} l'avait ouverte : en silence." |
+| prudence | true | pardon | `prudence_doute_pardon` | Le doute qu'on garde pour soi | "{prenom} pardonne en silence, comme {prenom} a aimé : sans témoin. Le doute reste, lui aussi, sans témoin." |
+| prudence | true | rupture | `prudence_doute_rupture` | La sortie discrète | "{prenom} n'avait rien dit à personne. Il n'y a donc rien à expliquer. C'est ce qui rend la rupture si simple." |
+
+Les huit fins partagent la structure du parcours mais pas leur formulation : `posture` doit se **sentir** dans la fin, sinon le premier choix — le plus engageant — n'a servi à rien.
 
 ## 4. Écrans (flux UI/UX)
 
 1. **Accueil** — nom de l'app, grille de catégories (2 colonnes), une seule active, bouton "Commencer"
-2. **Prénom** — question courte, champ de saisie, bouton "Démarrer l'histoire"
+2. **Prénom** — champ prénom, sélecteur de genre (2 boutons), champ facultatif "le prénom de l'autre", bouton "Démarrer l'histoire"
 3. **Histoire** — barre de progression façon story (5 segments), texte narratif en police éditoriale, boutons de choix quand applicable
 4. **Fin** — titre de la fin, morale en italique, bouton principal "Partager ma chronique", bouton secondaire "Recommencer"
+5. **Chronique partagée** (`/chronique/[id]`) — lecture seule, puis **CTA "Et toi, ça finit comment ?"** qui lance une nouvelle partie
 
 ### Principes UI/UX retenus
+
 - Distinction visuelle claire entre le texte narratif (police éditoriale/serif) et les éléments d'interface (police standard)
 - Barre de progression visible pendant toute l'histoire pour renforcer la sensation de "jeu" plutôt que de simple lecture
 - Catégories non disponibles visibles mais grisées, avec mention "Bientôt" — donne une impression de contenu à débloquer
 - Le partage est toujours l'action visuellement principale sur l'écran de fin
+- La page partagée n'est **jamais un cul-de-sac** : elle se termine sur l'invitation à jouer
 
 *(La direction artistique détaillée — palette, typographies, ton visuel — reste à définir séparément.)*
 
-## 5. Modèle de données
+## 5. Partage — le cœur du sprint
 
-Une seule table nécessaire pour le MVP :
+Le partage est ce qui décide du succès du produit, donc il est spécifié, pas laissé en fin de liste.
+
+- **Image Open Graph dynamique** : `/chronique/[id]/opengraph-image` génère une image portant le prénom, le titre de la fin et le nom de l'app. Sans cet aperçu, le lien collé dans WhatsApp ou Facebook est un lien nu que personne ne clique.
+- **Métadonnées** : `og:title` = titre de la fin, `og:description` = morale interpolée, `twitter:card = summary_large_image`.
+- **Partage natif** : bouton utilisant `navigator.share` quand disponible, repli sur copie du lien.
+- **Retour de boucle** : le CTA de la page partagée crée une nouvelle partie. C'est la mécanique qui transforme un partage en joueur.
+
+## 6. Modèle de données
 
 ```
 table: chroniques
-- id (identifiant court, ex: nanoid 8 caractères) — clé primaire, utilisé dans l'URL /chronique/[id]
+- id (nanoid 8 caractères) — clé primaire, utilisé dans l'URL /chronique/[id]
 - prenom (texte)
+- genre (texte — 'h' | 'f')
 - amour (texte)
+- amour_saisi (booléen — vrai si l'utilisateur a entré le prénom, faux si tirage)
 - posture (texte)
 - doute (booléen)
 - verdict (texte)
-- fin_id (texte — identifiant de la fin obtenue)
+- fin_id (texte)
+- created_at (timestamp)
+
+table: evenements
+- id (uuid)
+- type (texte — 'demarrage' | 'fin_atteinte' | 'partage_clique' | 'lecture_partagee')
+- chronique_id (texte, nullable)
 - created_at (timestamp)
 ```
 
-Pas de table utilisateur, pas d'authentification. L'arbre narratif lui-même (textes, embranchements) peut rester en dur côté code (JSON ou objet JS), pas besoin de le stocker en base.
+`evenements` existe pour une seule raison : **le taux de complétion est incalculable sans elle.** `chroniques` ne contient que les parties terminées, donc sans le dénominateur (`demarrage`), la décision d'après-sprint (§9) se prendrait à l'aveugle. Aucune donnée personnelle dans cette table.
 
-## 6. Architecture technique
+Pas de table utilisateur, pas d'authentification. L'arbre narratif (textes, embranchements) reste en dur côté code, pas en base.
 
-- **Frontend** : Next.js, PWA (manifest + service worker basique pour l'installabilité)
-- **Backend léger** : Supabase (une seule table, pas d'Auth nécessaire)
-- **Hébergement** : Vercel
-- **Génération du lien de partage** : à la fin du parcours, insertion dans `chroniques`, redirection/affichage de l'URL `/chronique/[id]`
-- **Page de lecture partagée** (`/chronique/[id]`) : route en lecture seule qui recharge les variables depuis la base et réaffiche le texte interpolé correspondant à la fin obtenue, sans possibilité de rejouer les choix
+## 7. Architecture technique
 
-## 7. Hors scope pour ce sprint
+- **Frontend** : Next.js, déployé sur Vercel
+- **Backend léger** : Supabase (deux tables, pas d'Auth)
+- **Moteur narratif** : un module générique qui lit un **JSON de nœuds**, pas un enchaînement d'écrans codé en dur. Un nœud porte : un identifiant, un texte (fonction des variables), des choix éventuels, et le nœud suivant. Motif : les textes seront réécrits dix fois et une deuxième catégorie arrivera vite. Pas de sur-ingénierie au-delà de ça.
+- **Génération du lien** : à la fin du parcours, insertion dans `chroniques`, affichage de l'URL `/chronique/[id]`
+- **Page de lecture partagée** : route en lecture seule qui recharge les variables depuis la base et réaffiche le texte interpolé de la fin obtenue, sans rejouer les choix
 
-- Personnalisation du prénom de l'intérêt amoureux par l'utilisateur
+## 8. Prénom de l'autre : arbitrage assumé
+
+Le champ est **dans le scope** : "regarde, c'est toi et moi" est le carburant du partage, et le coût de développement est marginal.
+
+Le risque l'est moins : un lien public qui nomme une personne réelle comme l'infidèle peut servir à humilier quelqu'un. Garde-fous retenus :
+
+- Champ **facultatif**, prénom seul — pas de nom complet (longueur limitée, espaces refusés)
+- Page partagée en **`noindex`** : une chronique ne doit pas remonter dans une recherche sur un prénom
+- Mention "fiction" visible sur la page partagée
+- Le créateur repart avec un moyen de supprimer sa chronique
+
+## 9. Hors scope pour ce sprint
+
+- **PWA / service worker** — sorti volontairement : personne n'installe une PWA avant d'avoir aimé le produit, et l'installabilité ne fonctionne pas dans les navigateurs intégrés où arriveront les visiteurs. À reprendre une fois l'usage prouvé.
 - Catégories Action, Success story, Piquant (prévues, pas construites)
 - Compte utilisateur / historique des chroniques jouées
-- Direction artistique finale (à traiter séparément par la suite)
-- Mode hors-ligne complet (au-delà de l'installabilité PWA de base)
+- Direction artistique finale (à traiter séparément)
 - Troisième option "vengeance" au choix de confrontation
 
-## 8. Prochaines étapes après le sprint
+## 10. Ordre de construction
 
-- Mesurer le taux de complétion et de partage de la première catégorie avant d'investir dans les suivantes
-- Définir la direction artistique complète (palette, typographies, illustrations éventuelles)
+1. **Écrire les huit nœuds et les huit fins.** Relecture à voix haute. C'est le vrai risque du sprint.
+2. Moteur de nœuds + écrans accueil / prénom / histoire.
+3. Écran de fin + insertion Supabase + page `/chronique/[id]`.
+4. Image OG dynamique, partage natif, CTA de retour de boucle.
+5. Test sur Android réel dans le navigateur intégré de WhatsApp et Facebook, poids de page, événements de mesure, déploiement.
+
+## 11. Décisions en attente
+
+- **Le nom.** `Chronik` (dépôt) ou "Chroniques" (spec) — à trancher en vérifiant d'abord la disponibilité du domaine. "Chroniques" est générique et introuvable en recherche.
+- Pool de prénoms par défaut pour `amour` (6-8 prénoms).
+- Direction artistique complète.
+
+## 12. Prochaines étapes après le sprint
+
+- Mesurer le **taux de complétion** (`fin_atteinte` / `demarrage`) et le **taux de partage** (`partage_clique` / `fin_atteinte`) avant d'investir dans les catégories suivantes
+- Mesurer la conversion de la boucle : `lecture_partagee` → `demarrage`
 - Étendre l'arbre narratif ou ouvrir une deuxième catégorie selon les retours
