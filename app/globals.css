@@ -18,3 +18,24 @@ body {
      tout ce qui doit remplir l'ecran passe par dvh (docs/FRONTEND.md §8). */
   min-height: 100dvh;
 }
+
+/* Transition unique du produit : un fondu court au changement de texte.
+   Aucune librairie d'animation (docs/FRONTEND.md §7). */
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.animation-apparition {
+  animation: apparition 320ms ease-out;
+}
+
+/* Sur un telephone lent, une animation ratee coute plus cher en perception de
+   lenteur qu'elle ne rapporte. */
+@media (prefers-reduced-motion: reduce) {
+  .animation-apparition {
+    animation: none;
+  }
+}
