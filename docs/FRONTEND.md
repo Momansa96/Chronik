@@ -42,28 +42,25 @@ L'arbre vit dans `contenu/`, en données pures. Le moteur, dans `lib/`, ne conna
 texte.
 
 ```ts
-type Variables = {
-  prenom: string
-  genre: 'h' | 'f'
-  amour: string
-  posture?: 'charme' | 'prudence'
-  doute?: boolean
-  verdict?: 'pardon' | 'rupture'
-}
+type Texte =
+  | string
+  | { selon: "posture"; cas: Record<Posture, string> }
+  | { selon: "doute"; cas: { oui: string; non: string } }
 
 type Choix = {
   libelle: string
-  applique?: (v: Variables) => Variables   // pose posture / verdict
+  pose?: { posture: Posture } | { verdict: Verdict }   // pose la variable
   suivant: string
 }
 
 type Noeud = {
   id: string
   segment: 1 | 2 | 3 | 4 | 5               // position dans la barre de progression
-  texte: (v: Variables) => string           // le texte peut dépendre de posture / doute
-  choix?: Choix[]                           // absent = nœud de lecture simple
-  suivant?: string                          // absent = fin de parcours
-  tirage?: (v: Variables) => Variables      // N4 : l'aléatoire, isolé ici
+  texte: Texte
+  question?: string
+  choix?: Choix[]                           // absent = noeud de lecture simple
+  tirage?: "doute"                          // N4 : l'aleatoire, isole ici
+  suivant?: string                          // "fin" designe la fin calculee
 }
 ```
 
@@ -72,8 +69,10 @@ Trois règles qui évitent les ennuis :
 - **Le tirage aléatoire est isolé dans `tirage`.** Un `Math.random()` dispersé dans les
   composants rend le parcours intestable et provoque des rendus incohérents entre serveur
   et client.
-- **`contenu/` ne contient ni JSX ni appel réseau.** C'est ce qui permet de réécrire les
-  textes dix fois sans toucher au moteur, et d'ajouter une catégorie sans le modifier.
+- **`contenu/` ne contient ni JSX, ni appel réseau, ni fonction.** Un texte qui dépend
+  d'une variable le *déclare* (`{ selon: "doute", cas: { ... } }`) au lieu de l'exprimer
+  en code. Le contenu reste ainsi relisible et modifiable par quelqu'un qui n'écrit pas
+  de code — et on peut réécrire les textes dix fois sans toucher au moteur.
 - **La fin est calculée par une fonction pure** `calculerFin(posture, doute, verdict)`,
   partagée avec le serveur. Le serveur la recalcule de son côté (`docs/BACKEND.md` §3) :
   la même fonction, deux appels, aucune divergence possible.
