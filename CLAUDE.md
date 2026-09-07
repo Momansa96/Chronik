@@ -130,6 +130,13 @@ de WhatsApp et Facebook) et se vérifient à chaque section, pas à la fin :
   en ligne.
 - **Signaler ses propres erreurs**, y compris celles qu'on vient de réparer.
 
+## Journal de bord
+
+`docs/JOURNAL.md` garde ce que l'historique git ne retient pas : les incidents, les
+fausses pistes, et ce qui reste bloqué chez quelqu'un d'autre. **Une entrée par section,
+écrite quand la section se termine** — jamais reconstruite de mémoire plus tard, sinon
+elle ne contiendra que ce qui a bien marché.
+
 ## Procédures éprouvées
 
 Dès qu'une procédure non triviale marche (déploiement, migration Supabase, génération de

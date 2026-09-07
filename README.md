@@ -13,6 +13,7 @@ par un lien.
 | `docs/BACKEND.md` | Supabase, routes serveur, image OG, mesure |
 | `docs/FRONTEND.md` | Ecrans, moteur narratif, budget de poids |
 | `docs/PLAN.md` | Plan du sprint jusqu'au vendredi 11 septembre 13h |
+| `docs/JOURNAL.md` | Journal de bord : décisions, incidents, état d'avancement |
 
 ## Commandes
 
