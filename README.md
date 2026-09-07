@@ -1,10 +1,8 @@
 # Chronik
 
-Chroniques interactives personnalisees : on entre son prenom, on devient le
-personnage principal d'une histoire a embranchements, et on partage sa chronique
+Chroniques interactives personnalisées : on entre son prénom, on devient le
+personnage principal d'une histoire à embranchements, et on partage sa chronique
 par un lien.
-
-Nom de travail — l'arbitrage est ouvert (`SPEC.md` §11).
 
 ## Documents
 

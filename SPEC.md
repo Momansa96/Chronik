@@ -1,4 +1,4 @@
-# Chroniques — spec du projet (sprint MVP)
+# Chronik — spec du projet (sprint MVP)
 
 ## 1. Concept
 
@@ -252,11 +252,16 @@ Le risque l'est moins : un lien public qui nomme une personne réelle comme l'in
 4. Image OG dynamique, partage natif, CTA de retour de boucle.
 5. Test sur Android réel dans le navigateur intégré de WhatsApp et Facebook, poids de page, événements de mesure, déploiement.
 
-## 11. Décisions en attente
+## 11. Décisions
 
-- **Le nom.** `Chronik` (dépôt) ou "Chroniques" (spec) — à trancher en vérifiant d'abord la disponibilité du domaine. "Chroniques" est générique et introuvable en recherche.
-- Pool de prénoms par défaut pour `amour` (6-8 prénoms).
-- Direction artistique complète.
+**Tranché — le produit s'appelle Chronik.** Court, mémorisable, cherchable : "Chroniques"
+était générique et introuvable en recherche. Reste à sécuriser le domaine.
+
+**Tranché — les prénoms de l'intérêt amoureux** sont tirés dans deux pools de sept,
+choisis selon le genre du joueur : on tire toujours dans le pool opposé
+(`contenu/amour-et-trahison.ts`).
+
+**En attente — la direction artistique complète** (palette, typographies, ton visuel).
 
 ## 12. Prochaines étapes après le sprint
 
