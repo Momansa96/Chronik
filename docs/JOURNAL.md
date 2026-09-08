@@ -361,12 +361,19 @@ ne jamais reconstruire sous un serveur en cours.
 ### Données de test — purge incomplète
 
 Une chronique de test créée puis supprimée par la route du produit (`204`, page en `404`).
-Restent **cinq lignes dans `evenements`** (identifiants 7, 8, 10, 12, 14) : leur suppression
-directe en base a été refusée par le garde-fou de la session. Elles faussent les compteurs
-et doivent partir avant toute mesure sérieuse.
+Les cinq événements correspondants (identifiants 7, 8, 10, 12, 14) ont été supprimés sur
+accord explicite d'Ednord, la suppression directe en base ayant d'abord été refusée par le
+garde-fou de la session. Vérifié après coup : la requête sur ces identifiants ne rend plus
+rien.
 
-Vu au passage, et laissé intact : un `next dev` lancé par Ednord et une chronique `od0HvkI2`
-qui n'est pas de moi.
+Reste en base, et laissé intact faute d'accord : l'événement `6`, un `fin_atteinte` orphelin
+qui date probablement de la vérification de S4, et la chronique `od0HvkI2` avec son
+événement `11`, qui ne viennent pas de moi — un `next dev` tournait chez Ednord pendant la
+séance.
+
+**Leçon pour la suite :** une donnée de test se purge **dans la séance qui la crée**. Deux
+lignes orphelines suffisent déjà à rendre un taux de complétion faux, et personne ne saura
+dans trois semaines laquelle était un essai.
 
 
 ## Incident résolu — le déploiement Vercel
