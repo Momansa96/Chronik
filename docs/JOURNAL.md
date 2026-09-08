@@ -366,10 +366,14 @@ accord explicite d'Ednord, la suppression directe en base ayant d'abord été re
 garde-fou de la session. Vérifié après coup : la requête sur ces identifiants ne rend plus
 rien.
 
-Reste en base, et laissé intact faute d'accord : l'événement `6`, un `fin_atteinte` orphelin
-qui date probablement de la vérification de S4, et la chronique `od0HvkI2` avec son
-événement `11`, qui ne viennent pas de moi — un `next dev` tournait chez Ednord pendant la
-séance.
+L'événement `6` est parti dans la foulée, sur le même accord : un `fin_atteinte` orphelin
+laissé par la vérification de S4, dont la clé étrangère avait mis `chronique_id` à `null` à
+la suppression de la chronique au lieu d'effacer la ligne. **Supprimer une chronique de test
+ne suffit donc pas à effacer sa trace dans `evenements`** — c'est exactement ce qui rend un
+taux de complétion faux sans que rien ne le signale.
+
+Reste en base, laissé intact : la chronique `od0HvkI2` et son événement `11`, qui ne
+viennent pas de moi — un `next dev` tournait chez Ednord pendant la séance.
 
 **Leçon pour la suite :** une donnée de test se purge **dans la séance qui la crée**. Deux
 lignes orphelines suffisent déjà à rendre un taux de complétion faux, et personne ne saura
