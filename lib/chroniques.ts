@@ -74,6 +74,11 @@ export async function enregistrerEvenement(
     });
   } catch (erreur) {
     console.error("[chronik] evenement non enregistre", type, erreur);
+    /* L'evenement compte plus que son origine. Une chronique supprimee entre la
+       lecture et le demarrage fait echouer la cle etrangere : sans ce second
+       essai, on perdrait le demarrage lui-meme, donc le denominateur du taux de
+       completion. Le nouvel appel n'a plus d'origine, il ne peut pas boucler. */
+    if (chroniqueId) await enregistrerEvenement(type);
   }
 }
 

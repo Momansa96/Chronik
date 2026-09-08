@@ -78,10 +78,11 @@ export default async function ChroniquePartagee({ params }: Params) {
 
       {/* La page partagee n'est jamais un cul-de-sac : c'est ce lien qui
           transforme un lecteur en joueur, donc un partage en nouvelle partie
-          (SPEC.md §5). */}
+          (SPEC.md §5). Il porte la chronique lue, sans quoi le retour de boucle
+          ne serait pas mesurable (docs/BACKEND.md §6). */}
       <div className="flex flex-col gap-3">
         <Link
-          href="/jouer"
+          href={`/jouer?depuis=${chronique.id}`}
           className="rounded-full bg-encre px-6 py-4 text-center font-medium text-papier active:opacity-80"
         >
           Et toi, ça finit comment ?

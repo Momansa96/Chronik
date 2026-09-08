@@ -158,7 +158,7 @@ Les quatre événements et l'endroit exact où ils sont émis :
 
 | Événement | Émis quand |
 |---|---|
-| `demarrage` | Validation de l'écran prénom, avant le premier nœud |
+| `demarrage` | Validation de l'écran prénom, avant le premier nœud — porte la chronique d'origine quand le joueur arrive par le CTA d'une page partagée (`/jouer?depuis=<id>`) |
 | `fin_atteinte` | Insertion réussie de la chronique (émis côté serveur, dans la même route) |
 | `partage_clique` | Appui sur « Partager ma chronique » |
 | `lecture_partagee` | Ouverture d'une page `/chronique/[id]` **côté navigateur** |
@@ -172,6 +172,10 @@ Deux précisions que l'implémentation a imposées :
 - **`lecture_partagee` est émis depuis le navigateur**, pas au rendu serveur. La page sera
   aussi visitée par les robots d'aperçu de Facebook et WhatsApp, dont les passages
   gonfleraient le dénominateur du retour de boucle sans qu'aucun humain n'ait rien lu.
+- **Un événement ne se perd jamais pour son origine.** `chronique_id` est une clé
+  étrangère : une chronique supprimée entre la lecture et le démarrage ferait échouer
+  l'insertion, et le `demarrage` disparaîtrait — donc le dénominateur du taux de
+  complétion. L'écriture est retentée sans origine, une seule fois.
 
 Les taux qui décideront de la suite (`SPEC.md` §12) :
 
@@ -189,8 +193,11 @@ select
 from evenements;
 
 -- retour de boucle : les lecteurs deviennent-ils joueurs ?
+-- Seuls comptent les demarrages venus du CTA d'une page partagee, reconnaissables
+-- a leur chronique d'origine. Compares a tous les demarrages, le rapport melangerait
+-- les arrivees directes et pourrait depasser 1 sans rien vouloir dire.
 select
-  count(*) filter (where type = 'demarrage')::float
+  count(*) filter (where type = 'demarrage' and chronique_id is not null)::float
   / nullif(count(*) filter (where type = 'lecture_partagee'), 0) as retour
 from evenements;
 ```

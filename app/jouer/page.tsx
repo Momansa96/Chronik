@@ -3,7 +3,7 @@
 import { useReducer, useState } from "react";
 import { amourEtTrahison as categorie } from "@/contenu/amour-et-trahison";
 import { tirerAmour, trouverNoeud } from "@/lib/moteur";
-import { signaler } from "@/lib/mesure";
+import { origineDuParcours, signaler } from "@/lib/mesure";
 import { ETAT_INITIAL, reducteur } from "@/lib/parcours";
 import EcranFin from "./EcranFin";
 import EcranHistoire from "./EcranHistoire";
@@ -24,7 +24,7 @@ export default function Jouer() {
       <EcranPrenom
         onDemarrer={(prenom, genre, amourDuJoueur) => {
           setAmourSaisi(amourDuJoueur !== "");
-          signaler("demarrage");
+          signaler("demarrage", origineDuParcours(window.location.search));
           envoyer({
             type: "demarrer",
             variables: {

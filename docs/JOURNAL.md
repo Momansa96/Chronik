@@ -12,7 +12,7 @@ pas celles qu'on suppose.
 
 ---
 
-## État au 8 septembre 2026, 08h30
+## État au 8 septembre 2026, 09h00
 
 | Section | État | Preuve |
 |---|---|---|
@@ -20,10 +20,14 @@ pas celles qu'on suppose.
 | S2 — Moteur et écrans | Livré | parcours jouable, 17 tests |
 | S3 — Base et lien | Livré et **vérifié contre la vraie base** | insertion, lecture, suppression, 30 tests |
 | S4 — Boucle de partage | Livré côté serveur, **jamais vu dans un navigateur** | images d'aperçu, métadonnées, CTA, 34 tests |
-| S5 — Terrain | À faire | test webview, poids, déploiement |
+| S5 — Terrain | **En cours** | déploiement vivant, poids mesurés, mesure de boucle corrigée |
 
-**Bloqué chez Ednord :** le déploiement Vercel (404 persistant), la relecture des textes à
-voix haute, la réinitialisation du mot de passe de la base.
+**Bloqué chez Ednord :** les variables Supabase à déclarer sur Vercel (sans elles, aucune
+chronique ne s'enregistre en production), le test sur un vrai téléphone, la relecture des
+textes à voix haute.
+
+**Décidé le 8 septembre :** la réinitialisation du mot de passe PostgreSQL est reportée à
+la fin du projet. Le risque est assumé et connu — il ne disparaît pas d'être reporté.
 
 ---
 
@@ -272,7 +276,100 @@ fuité était le mot de passe PostgreSQL de la base, pas cette clé. Les deux se
 séparément, et la demande reste ouverte.
 
 
-## Incident ouvert — le déploiement Vercel
+## 8 septembre 2026, matin — S5, le terrain
+
+Le déploiement Vercel répond enfin : `/`, `/jouer` et `/opengraph-image` en `200`. Le 404
+de plateforme qui bloquait tout depuis le début est levé.
+
+**Ce que ça prouve au passage :** l'image d'aperçu générique se génère **en production**,
+donc `outputFileTracingIncludes` a bien embarqué la police. C'était le pari de S4 — une
+déclaration qui ne casse rien en local et casse tout en production si elle manque.
+
+### La production ne parle pas à Supabase
+
+Sonde sans écriture, `DELETE /api/chroniques/zzzzzzzz?jeton=inexistant` : **500** là où le
+même appel rend `404` en local. En regard, un corps invalide rend bien `400` — l'application
+tourne, sa validation aussi. Ce qui échoue est tout ce qui touche la base.
+
+Conclusion : `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` ne sont pas déclarées (ou sont
+fausses) dans Vercel. Conséquence concrète : aucune chronique ne s'enregistre, l'écran de
+fin affiche son message d'échec, et toute page partagée répond 500. **Le test terrain n'a
+aucun sens tant que ce n'est pas réglé** — c'est la première ligne de `docs/TEST-TERRAIN.md`.
+
+### Poids mesurés en production
+
+Octets réellement transférés, compression `br`, police comprise :
+
+| Page | Poids | Dont code applicatif |
+|---|---|---|
+| Socle seul (page inexistante) | 181,8 Ko | — |
+| Accueil | 222,9 Ko | 9,2 Ko (CSS 5,0 + page 4,2) |
+| `/jouer` | 225,4 Ko | 11,7 Ko (CSS 5,0 + page 6,7) |
+
+Budget tenu : moins de 260 Ko au total, très loin des 40 Ko de code applicatif. La page
+partagée n'a pas pu être mesurée, la base ne répondant pas.
+
+### Le retour de boucle ne se mesurait pas
+
+`docs/BACKEND.md` §6 promettait un taux de retour calculé comme
+`demarrage / lecture_partagee`. Ce rapport compare **tous** les démarrages, y compris les
+arrivées directes, à un dénominateur qui ne compte que les lectures partagées : cent
+parties lancées depuis l'accueil et une seule lecture partagée auraient affiché un « retour
+de boucle » de 100. La mesure qui doit décider de la suite du produit (`SPEC.md` §12) ne
+mesurait rien.
+
+Corrigé sans toucher au schéma : le CTA de la page partagée pointe sur `/jouer?depuis=<id>`,
+et le `demarrage` porte cette origine dans `chronique_id`, colonne qui existait déjà. Le
+retour devient une vraie conversion.
+
+Deux pièges traités en même temps :
+
+- **La valeur vient de l'URL, donc de personne.** Elle est vérifiée contre le format d'un
+  identifiant de chronique avant d'être envoyée ; sinon la clé étrangère ferait échouer
+  l'insertion et on perdrait le démarrage lui-même.
+- **Un identifiant bien formé peut avoir disparu** entre la lecture et le démarrage. Dans ce
+  cas l'écriture est retentée une fois sans origine : l'événement compte plus que sa
+  provenance, et sans ce filet le taux de complétion perdrait son dénominateur. Vérifié en
+  envoyant un identifiant inexistant — la ligne arrive bien, `chronique_id` à `null`.
+
+### Un écran d'erreur pour la page partagée
+
+Quand la base ne répond pas, `/chronique/[id]` servait l'écran d'erreur brut de Next, en
+anglais et sans issue. Ce lien arrive par une conversation : le lecteur en déduit que le
+lien est mort, et c'est toute la chaîne de partage qui perd sa crédibilité.
+
+`error.tsx` dit ce qui se passe, propose de réessayer et garde une porte vers une partie.
+Le statut HTTP reste 500 et l'erreur reste journalisée : on habille l'échec, on ne le
+masque pas. **Vérifié : la frontière est bien câblée dans la charge servie et le serveur
+journalise deux fois. Non vérifié : son rendu, qui a lieu côté navigateur.**
+
+### Ma propre erreur — une vérification qui portait sur le mauvais binaire
+
+Un `next start` d'une session précédente tenait encore le port 3000 : mes `pkill` visaient
+`next start`, alors que le processus qui écoute s'appelle `next-server`. Le serveur suivant
+n'a donc jamais démarré (`EADDRINUSE`, dans un journal que je n'avais pas lu), et mes
+requêtes sont allées à un binaire construit avant les modifications — pendant qu'un
+`next build` réécrivait `.next` sous ses pieds.
+
+Résultat : le CTA testé rendait `href="/jouer"` sans son origine, alors que le code était
+bon. J'ai conclu à un défaut inexistant avant de comprendre. Vérification refaite sur un
+port dédié, serveur démarré après le build : `href="/jouer?depuis=Menjfn1B"`.
+
+**Règle à retenir :** vérifier qu'un serveur a démarré avant de croire ce qu'il répond, et
+ne jamais reconstruire sous un serveur en cours.
+
+### Données de test — purge incomplète
+
+Une chronique de test créée puis supprimée par la route du produit (`204`, page en `404`).
+Restent **cinq lignes dans `evenements`** (identifiants 7, 8, 10, 12, 14) : leur suppression
+directe en base a été refusée par le garde-fou de la session. Elles faussent les compteurs
+et doivent partir avant toute mesure sérieuse.
+
+Vu au passage, et laissé intact : un `next dev` lancé par Ednord et une chronique `od0HvkI2`
+qui n'est pas de moi.
+
+
+## Incident résolu — le déploiement Vercel
 
 `chronik-ochre.vercel.app` répond **404** depuis le début, avec `x-vercel-error: NOT_FOUND`
 — le 404 de la plateforme, pas celui de l'application.
@@ -285,8 +382,8 @@ Diagnostic impossible depuis l'extérieur. Trois cas à départager dans l'ongle
 de Vercel : aucun déploiement (projet non relié), un déploiement rouge (lire la trace), ou
 un déploiement vert (l'URL réelle est ailleurs).
 
-**Non résolu.** C'est le seul point du plan de lundi soir qui n'est pas coché, et il faut
-aussi y déclarer les trois variables d'environnement.
+**Résolu le 8 septembre au matin** : le site répond. Les variables d'environnement, elles,
+n'ont pas suivi — voir l'entrée S5 ci-dessus.
 
 ---
 
