@@ -3,7 +3,9 @@
 Ce qui s'exécute dans le navigateur : les cinq écrans, le moteur narratif, et les
 contraintes de terrain qui pilotent chaque décision.
 
-Référence produit : `SPEC.md`. Conventions de code : `CLAUDE.md`.
+Référence produit : `SPEC.md`. Direction artistique : `docs/DIRECTION-ARTISTIQUE.md`,
+qui prime sur ce fichier pour tout ce qui touche la couleur, la typographie et le
+mouvement. Conventions de code : `CLAUDE.md`.
 
 ## 1. Le terrain décide, pas les préférences
 
@@ -13,7 +15,7 @@ partagé. Tout ce qui suit en découle.
 
 | Contrainte | Conséquence directe |
 |---|---|
-| Moins de 40 Ko de code applicatif | Une seule police chargée, pas de librairie d'animation, pas de librairie UI |
+| Moins de 360 Ko au premier affichage | Ce sont les **polices** qui contraignent désormais, pas le code applicatif (§5) |
 | Webview in-app | `navigator.share` et `localStorage` peuvent manquer : toujours un repli |
 | Connexion lente | Le texte s'affiche sans attendre le réseau |
 | Écran de 5 pouces | Une colonne, zones tactiles de 44 px minimum |
@@ -23,7 +25,7 @@ partagé. Tout ce qui suit en découle.
 | Écran | Route | Rendu |
 |---|---|---|
 | Accueil | `/` | Server Component, statique |
-| Prénom | `/jouer` | Client — un formulaire |
+| Prénom | `/jouer` | Client — une séquence, une question à la fois |
 | Histoire | `/jouer` | Client — état local |
 | Fin | `/jouer` | Client |
 | Chronique partagée | `/chronique/[id]` | **Server Component** + `generateMetadata` |
@@ -56,7 +58,9 @@ type Choix = {
 
 type Noeud = {
   id: string
-  segment: 1 | 2 | 3 | 4 | 5               // position dans la barre de progression
+  titre: string                             // titre d'episode, affiche dans le rail
+  chapitre: number                          // une nuit (docs/DIRECTION-ARTISTIQUE.md §7)
+  episode: number                           // repere "03 / 07"
   texte: Texte
   question?: string
   choix?: Choix[]                           // absent = noeud de lecture simple
@@ -65,8 +69,11 @@ type Noeud = {
 }
 ```
 
-Trois règles qui évitent les ennuis :
+Quatre règles qui évitent les ennuis :
 
+- **`chapitre` et `episode` sont portés par le nœud, jamais déduits de sa position**
+  dans le tableau. L'arbre se ramifie : un compteur déduit mentirait dès qu'une branche
+  sauterait un nœud.
 - **Le tirage aléatoire est isolé dans `tirage`.** Un `Math.random()` dispersé dans les
   composants rend le parcours intestable et provoque des rendus incohérents entre serveur
   et client.
@@ -98,65 +105,111 @@ Ce qui est conservé, et uniquement ça : après création d'une chronique, l'`i
 **Enveloppé dans un `try/catch`** — `localStorage` peut lever une exception en navigation
 privée et dans certaines webviews, et cette exception ne doit jamais casser l'écran de fin.
 
+Ce choix tient tant que le parcours reste court. `docs/DIRECTION-ARTISTIQUE.md` §7 le dit :
+au-delà d'une quinzaine de minutes de lecture, perdre sa progression sur un rechargement
+devient éliminatoire, et une reprise locale devra être ajoutée. Ce n'est pas encore le cas
+— l'histoire fait sept épisodes.
+
 ## 5. Typographie et poids
 
-- **Interface** : police système (`system-ui`), zéro octet téléchargé.
-- **Narration** : une seule police serif, auto-hébergée via `next/font`, sous-ensemble
-  latin, `font-display: swap`. Un seul graisse si possible, deux au maximum.
+- **Interface, titres, numéros** : Archivo en largeur condensée (66 à 74), le grotesque
+  de kiosque du feuilleton.
+- **Narration, morale, libellés de choix** : Literata, dessinée pour la lecture longue à
+  l'écran et qui tient en inversé — ses pleins ne s'amincissent pas sur fond sombre, ce
+  que la plupart des serifs éditoriales ne supportent pas.
 
-La distinction serif / sans-serif est le principal levier de direction artistique
-disponible sans budget de chargement (`SPEC.md` §4).
+Les deux sont auto-hébergées via `next/font`, sous-ensemble latin, `font-display: swap`.
+Le détail des rôles et de l'échelle vit dans `docs/DIRECTION-ARTISTIQUE.md` §3.
 
-### Budget, et ce qu'il contraint vraiment
+### Budget, et ce qui contraint vraiment
 
-Mesuré le 7 septembre 2026 sur le squelette — une page qui n'affiche qu'un titre, servie
-par `next start`, assets compressés :
+Mesuré le 8 septembre 2026 sur `next start`, assets compressés, en sommant les fichiers
+référencés par le HTML de la page :
 
-| Poste | Mesuré à vide | Cible |
-|---|---|---|
-| Socle Next.js + React | 172,7 Ko | incompressible |
-| CSS | 3,9 Ko | < 15 Ko |
-| Police narrative | 37,8 Ko | < 40 Ko |
-| HTML | 6,0 Ko | — |
-| Code applicatif | 0 Ko | **< 40 Ko** |
-| **Total premier affichage** | **215,6 Ko** | **< 260 Ko** |
+| Poste | `/` | `/jouer` | Cible |
+|---|---|---|---|
+| Socle Next.js + React | 173,2 Ko | 176,9 Ko | incompressible |
+| Polices | 165,5 Ko | 165,5 Ko | **< 170 Ko** |
+| CSS | 4,9 Ko | 4,9 Ko | < 15 Ko |
+| HTML | 3,4 Ko | 2,9 Ko | — |
+| **Total premier affichage** | **347,0 Ko** | **350,3 Ko** | **< 360 Ko** |
 
-Le socle du framework consomme les deux tiers du plafond avant qu'on ait écrit une ligne.
-Le seul chiffre qui contraint donc réellement une décision, c'est **les 40 Ko de code
-applicatif** : c'est lui qu'on oppose à toute dépendance qu'on serait tenté d'ajouter.
+**La contrainte a changé de camp.** Le code applicatif du parcours pèse environ 4 Ko :
+`/jouer` charge 176,9 Ko de JavaScript contre 172,7 Ko mesurés sur une page vide avant la
+refonte. Le budget de 40 Ko qui pilotait toutes les décisions n'est plus le facteur
+limitant — il reste consommé au dixième.
 
-**`next build` n'affiche plus les tailles** depuis le passage à Turbopack. La mesure se
-fait sur le serveur de production : lancer `next start`, récupérer les assets référencés
-par le HTML de la page, sommer leur taille transférée. À outiller en S5.
+Ce sont les **polices** qui coûtent, et elles seules : 37,8 Ko avant, 165,5 Ko après, soit
+la quasi-totalité de l'augmentation. Trois fichiers sont préchargés et **le plus gros en
+pèse 88 à lui seul**. C'est donc contre ce chiffre que se pèse toute décision
+typographique, exactement comme on pesait les dépendances contre les 40 Ko applicatifs.
+
+**Réduction identifiée, non appliquée** : la graisse 600 de Literata n'est utilisée nulle
+part dans l'application — aucun `font-narration` n'est associé à une graisse forte. La
+retirer de `app/layout.tsx` économiserait un fichier. À traiter dans un commit dédié, avec
+une mesure avant et après : ce fichier documente ce qui est, pas ce qui devrait être.
+
+**`next build` n'affiche pas les tailles** depuis le passage à Turbopack. La mesure se
+fait sur le serveur de production : lancer `next start`, extraire du HTML les `/_next/...`
+en `.js`, `.css` et `.woff2`, et sommer leur taille transférée (`curl --compressed`).
 
 CSS : Tailwind. Motif : ce qui n'est pas utilisé n'est pas produit, et il n'ajoute aucun
-JavaScript à l'exécution — contrairement à toute librairie de composants, qui est
+JavaScript à l'exécution — contrairement à toute librairie de composants, qui reste
 d'office exclue.
 
-Taille du texte narratif : 18 px minimum. On lit ce produit, on ne le survole pas.
+Taille du texte narratif : 17 px minimum, interligne 1,68. On lit ce produit, on ne le
+survole pas.
 
-## 6. Barre de progression
+## 6. Rail d'épisode
 
-Cinq segments, correspondant aux nœuds :
+Le rail remplace la barre de progression : numéro d'épisode à gauche, nuit et nom de
+chapitre à droite, filet plein dans l'encre du chapitre. C'est la signature du produit —
+on doit reconnaître un écran de Chronik à ce seul élément.
 
-| Segment | Nœuds |
-|---|---|
-| 1 | N1 · N2 |
-| 2 | N3 |
-| 3 | N4 |
-| 4 | N5 · N6 |
-| 5 | N7 · N8 |
+La numérotation est double à dessein. Le nom de chapitre donne l'ambiance, le chiffre
+donne le repère : un compteur seul décourage sur un récit long, un nom seul perd le
+lecteur qui revient.
 
-Le segment est porté par le nœud lui-même (champ `segment`), pas déduit d'un compteur :
-l'arbre changera, le compteur mentirait.
+| Chapitre | Nom | Nœuds |
+|---|---|---|
+| 1 | Le premier soir | intro · posture |
+| 2 | Les semaines d'après | montee |
+| 3 | Le signal | signal |
+| 4 | Ce que tout le monde savait | avertissement · revelation |
+| 5 | La confrontation | confrontation |
+
+Le rail porte `role="progressbar"` avec `aria-valuenow` sur le numéro d'épisode : un
+lecteur d'écran doit savoir où il en est, pas seulement voir un filet.
 
 ## 7. Animations
 
-Une transition unique : fondu court sur le changement de texte. Rien d'autre, et aucune
-librairie.
+Deux mouvements, et deux seulement.
 
-`prefers-reduced-motion: reduce` supprime la transition. Sur un téléphone lent, une
-animation ratée coûte plus cher en perception de lenteur qu'elle ne rapporte.
+**Le révélé mot à mot** porte le texte de chaque épisode : 34 ms par mot, 280 ms par mot,
+opacité et translation verticale, sans flou. Le découpage se fait une fois au rendu ;
+chaque mot porte son index en variable CSS et la cascade est portée par
+`animation-delay`. **Aucune boucle d'animation en JavaScript** : animer des dizaines
+d'éléments par frame fait chuter le rendu précisément sur les téléphones visés.
+
+Trois règles le rendent supportable sur un récit long :
+
+- **Toujours sautable** — un tap n'importe où dans le texte pose l'épisode entier.
+- **Rien de cliquable avant la fin** — un choix pris avant d'avoir lu la question est un
+  choix pris au hasard. L'état retient *quel* épisode a été lu, pas un booléen : il
+  n'existe donc aucun rendu où les choix du suivant seraient déjà actifs.
+- **`prefers-reduced-motion: reduce` affiche le texte d'un bloc.** Avec plus d'animation
+  qu'avant, cette règle est plus nécessaire, pas moins.
+
+**Le halo qui dérive** est le seul effet d'ambiance : une lueur ambrée au premier
+chapitre, bleu froid au dernier, en cinq paliers portés par `[data-chapitre]`. Le lecteur
+ne doit jamais la voir bouger — il constate, trois épisodes plus loin, que le ton a
+changé. Cinq valeurs en dur plutôt qu'un `color-mix` : les webviews visées ne le
+supportent pas toutes, et un repli silencieux ferait disparaître l'effet sans qu'on le
+voie en développement.
+
+La page `/chronique/[id]` n'a **pas** de révélé : un lecteur qui arrive par un lien
+partagé doit voir le texte immédiatement, y compris si le JavaScript n'arrive jamais.
+L'animation appartient au parcours, pas à la lecture.
 
 ## 8. Pièges des navigateurs intégrés
 
@@ -186,7 +239,14 @@ l'ancien.
 ## 10. Interdits
 
 - Pas d'émoji dans l'interface — icônes natives de la plateforme.
-- Pas de dégradé linéaire.
-- Pas de librairie de composants, pas de librairie d'animation, pas de client Supabase
-  dans le bundle.
+- Pas de librairie de composants, pas de client Supabase dans le bundle.
 - Pas de version dans un nom de fichier : on remplace, on ne juxtapose pas.
+- Pas de troisième couleur d'accent : deux encres, jamais mélangées. Un besoin de
+  troisième couleur signale un élément qui fait deux choses.
+- Pas de blanc pur ni de noir pur : le premier vibre à la lecture, le second vire au gris
+  sur les dalles bon marché de la cible.
+
+Le dégradé linéaire et la librairie d'animation, longtemps interdits, ne le sont plus
+(`docs/DIRECTION-ARTISTIQUE.md` §10). Aucune librairie d'animation n'a pourtant été
+ajoutée : le révélé et le halo tiennent en CSS, et rien ne justifie encore les 34 Ko
+qu'une librairie coûterait.

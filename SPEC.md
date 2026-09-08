@@ -21,7 +21,7 @@ Pas de compte utilisateur, pas de plusieurs catégories actives.
 Cible : Afrique francophone, mobile, Android d'entrée de gamme, data chère et lente. Conséquences qui portent des décisions techniques réelles :
 
 - Le lien partagé s'ouvrira le plus souvent dans le **navigateur intégré de Facebook ou WhatsApp**, pas dans Chrome. C'est là qu'il faut tester.
-- Objectif de poids : **moins de 260 Ko** au premier affichage, dont **moins de 40 Ko de code applicatif**. Le socle Next.js et React coûte à lui seul environ 175 Ko compressés, mesurés sur une page vide : le plafond global ne contraint donc presque rien, c'est le budget applicatif qui tient. Aucune police custom ne bloque l'affichage du premier texte.
+- Objectif de poids : **moins de 360 Ko** au premier affichage. Mesuré le 8 septembre 2026 après la refonte du front : 347 Ko sur l'accueil, 350 Ko sur `/jouer`. Le plafond a été relevé de 260 à 360 Ko en connaissance de cause, avec la direction artistique (`docs/DIRECTION-ARTISTIQUE.md`) — sur une 3G, cela reporte le premier texte de trois à six ou sept secondes environ. Ce qui contraint désormais n'est plus le code applicatif, qui pèse environ 4 Ko, mais les **polices** : 165 Ko à elles seules. Aucune ne bloque l'affichage du premier texte (`font-display: swap`).
 - Tester au moins une fois en connexion bridée (3G) sur un vrai téléphone.
 
 ## 3. Catégorie retenue pour le MVP : "Amour et trahison"
@@ -168,19 +168,23 @@ Les huit fins partagent la structure du parcours mais pas leur formulation : `po
 
 1. **Accueil** — nom de l'app, grille de catégories (2 colonnes), une seule active, bouton "Commencer"
 2. **Prénom** — champ prénom, sélecteur de genre (2 boutons), champ facultatif "le prénom de l'autre", bouton "Démarrer l'histoire"
-3. **Histoire** — barre de progression façon story (5 segments), texte narratif en police éditoriale, boutons de choix quand applicable
+3. **Histoire** — rail d'épisode (numéro, nuit, nom de chapitre), titre d'épisode, texte narratif révélé mot à mot, boutons de choix quand applicable
 4. **Fin** — titre de la fin, morale en italique, bouton principal "Partager ma chronique", bouton secondaire "Recommencer"
 5. **Chronique partagée** (`/chronique/[id]`) — lecture seule, puis **CTA "Et toi, ça finit comment ?"** qui lance une nouvelle partie
 
 ### Principes UI/UX retenus
 
-- Distinction visuelle claire entre le texte narratif (police éditoriale/serif) et les éléments d'interface (police standard)
-- Barre de progression visible pendant toute l'histoire pour renforcer la sensation de "jeu" plutôt que de simple lecture
+- Distinction visuelle claire entre le texte narratif (serif) et les éléments d'interface (grotesque condensé)
+- Rail d'épisode visible pendant toute l'histoire pour renforcer la sensation de feuilleton plutôt que de simple lecture. La numérotation est double — nuit et numéro d'épisode : le nom donne l'ambiance, le chiffre donne le repère
+- Le texte de chaque épisode se révèle mot à mot, et le révélé est **toujours sautable d'un tap**
+- Le nombre de fins restantes s'affiche sur l'écran de fin, jamais à l'accueil où il éventre le suspense
 - Catégories non disponibles visibles mais grisées, avec mention "Bientôt" — donne une impression de contenu à débloquer
 - Le partage est toujours l'action visuellement principale sur l'écran de fin
 - La page partagée n'est **jamais un cul-de-sac** : elle se termine sur l'invitation à jouer
 
-*(La direction artistique détaillée — palette, typographies, ton visuel — reste à définir séparément.)*
+La direction artistique — palette, typographies, mouvement — est tranchée dans
+`docs/DIRECTION-ARTISTIQUE.md` : **un feuilleton imprimé, la nuit**. Ce document fait foi
+pour tout ce qui touche à l'apparence ; la présente section ne décrit que le flux.
 
 ## 5. Partage — le cœur du sprint
 
@@ -241,7 +245,6 @@ Le risque l'est moins : un lien public qui nomme une personne réelle comme l'in
 - **PWA / service worker** — sorti volontairement : personne n'installe une PWA avant d'avoir aimé le produit, et l'installabilité ne fonctionne pas dans les navigateurs intégrés où arriveront les visiteurs. À reprendre une fois l'usage prouvé.
 - Catégories Action, Success story, Piquant (prévues, pas construites)
 - Compte utilisateur / historique des chroniques jouées
-- Direction artistique finale (à traiter séparément)
 - Troisième option "vengeance" au choix de confrontation
 
 ## 10. Ordre de construction
