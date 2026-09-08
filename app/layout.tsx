@@ -11,7 +11,11 @@ import "./globals.css";
    police sur une connexion lente. */
 const policeNarration = Literata({
   subsets: ["latin"],
-  weight: ["400", "600"],
+  /* Une seule graisse : aucun texte narratif n'est mis en gras, les titres et
+     le mobilier etant portes par Archivo. L'italique, lui, sert a la morale et
+     a la phrase d'amorce. Une graisse chargee mais jamais posee est un fichier
+     que la cible telecharge pour rien (docs/FRONTEND.md §5). */
+  weight: ["400"],
   style: ["normal", "italic"],
   display: "swap",
   variable: "--police-narration",
