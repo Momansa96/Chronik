@@ -1,41 +1,94 @@
 @import "tailwindcss";
 
-/* Palette provisoire : la direction artistique est hors scope du sprint
-   (SPEC.md §9). Deux tons neutres suffisent tant qu'elle n'est pas tranchee. */
+/* Direction artistique : un feuilleton imprime, la nuit (docs/DIRECTION-ARTISTIQUE.md).
+   Deux encres, jamais melangees, sur un fond de nuit. */
 @theme {
-  --font-interface: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-narration: var(--police-narration), Georgia, "Times New Roman", serif;
+  --font-mobilier: var(--police-mobilier), system-ui, -apple-system, sans-serif;
 
-  --color-papier: #faf7f2;
-  --color-encre: #1a1714;
+  --color-nuit: #0f0d0c;
+  --color-nuit-carte: #191614;
+  --color-craie: #eae2d6;
+  --color-craie-basse: #9a9086;
+  --color-encre-chaude: #e8a63f;
+  --color-encre-froide: #7fa6d9;
+  /* Hors palette : messages d'erreur uniquement. */
+  --color-alerte: #e2685c;
 }
 
 body {
-  background: var(--color-papier);
-  color: var(--color-encre);
-  font-family: var(--font-interface);
+  background: var(--color-nuit);
+  color: var(--color-craie);
+  font-family: var(--font-mobilier);
   /* Les webviews de WhatsApp et Facebook comptent la barre d'adresse dans 100vh :
      tout ce qui doit remplir l'ecran passe par dvh (docs/FRONTEND.md §8). */
   min-height: 100dvh;
 }
 
-/* Transition unique du produit : un fondu court au changement de texte.
-   Aucune librairie d'animation (docs/FRONTEND.md §7). */
-@keyframes apparition {
+/* La lumiere qui derive : les deux encres n'apparaissent jamais ensemble sur un
+   meme ecran, c'est leur bascule d'un chapitre a l'autre qui raconte que la
+   confiance se fissure. Cinq paliers en dur plutot qu'un color-mix : les
+   webviews visees ne le supportent pas toutes, et un repli silencieux ferait
+   disparaitre l'effet sans qu'on le voie en developpement. */
+/* Valeurs par defaut sur body et non sur [data-chapitre] : un ecran sans
+   chapitre (accueil, saisie du prenom) doit quand meme avoir une encre, sinon
+   le halo disparait sans erreur et le defaut ne se voit qu'en production. */
+body {
+  --encre: var(--color-encre-chaude);
+  --halo: 232, 166, 63;
+}
+[data-chapitre="2"] { --encre: #cea665; --halo: 206, 166, 101; }
+[data-chapitre="3"] { --encre: #b4a68c; --halo: 180, 166, 140; }
+[data-chapitre="4"] { --encre: #99a6b2; --halo: 153, 166, 178; }
+[data-chapitre="5"] { --encre: var(--color-encre-froide); --halo: 127, 166, 217; }
+
+/* Le halo derriere la carte d'episode. Le lecteur ne doit jamais le voir bouger :
+   il constate, trois episodes plus loin, que le ton a change. */
+.halo::before {
+  content: "";
+  position: fixed;
+  inset: -30% -25% auto -25%;
+  height: 70%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    55% 55% at 50% 40%,
+    rgba(var(--halo), 0.22),
+    rgba(var(--halo), 0) 72%
+  );
+  transition: background 1200ms ease-out;
+}
+
+/* Moteur du revele mot a mot (docs/DIRECTION-ARTISTIQUE.md §5).
+   Chaque mot porte son index en variable CSS : la cascade est entierement
+   portee par le compositeur, sans une seule ligne de JavaScript par image —
+   animer des dizaines d'elements par frame fait chuter le rendu precisement sur
+   les telephones vises. */
+.mot {
+  display: inline-block;
+  white-space: pre-wrap;
+  animation: mot-apparition 280ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 34ms);
+}
+
+@keyframes mot-apparition {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(0.34em);
   }
 }
 
-.animation-apparition {
-  animation: apparition 320ms ease-out;
+/* Le revele est toujours sautable : sur un recit long, une animation qu'on ne
+   peut pas couper devient une taxe, puis une raison d'abandonner. */
+.revele-saute .mot {
+  animation: none;
 }
 
-/* Sur un telephone lent, une animation ratee coute plus cher en perception de
-   lenteur qu'elle ne rapporte. */
 @media (prefers-reduced-motion: reduce) {
-  .animation-apparition {
+  .mot {
     animation: none;
+  }
+  .halo::before {
+    transition: none;
   }
 }

@@ -51,19 +51,35 @@ export default async function ChroniquePartagee({ params }: Params) {
   const fin = trouverFin(categorie, variables);
 
   return (
-    <main className="mx-auto flex min-h-[100dvh] max-w-md flex-col justify-center gap-8 px-6 py-12">
+    /* Rendu serveur, sans revele mot a mot : le lecteur qui arrive par un lien
+       partage doit voir le texte immediatement, y compris si le JavaScript
+       n'arrive jamais. L'animation appartient au parcours, pas a la lecture. */
+    <main
+      data-chapitre={categorie.chapitres.length}
+      className="halo mx-auto flex min-h-[100dvh] max-w-md flex-col justify-center gap-8 px-6 py-12"
+    >
       <SignalLecture chroniqueId={chronique.id} />
 
-      <div className="flex flex-col gap-6">
-        <p className="text-xs uppercase tracking-widest opacity-50">
-          La chronique de {chronique.prenom}
-        </p>
+      <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-2">
+          <p className="font-mobilier text-[10px] uppercase tracking-[0.18em] text-craie-basse">
+            La chronique de {chronique.prenom}
+          </p>
 
-        <h1 className="font-narration text-4xl leading-tight">
-          {interpoler(fin.titre, variables)}
-        </h1>
+          <h1
+            className="text-[34px] uppercase leading-[0.98] text-craie"
+            style={{
+              fontFamily: "var(--font-mobilier)",
+              fontVariationSettings: '"wdth" 70',
+              fontWeight: 700,
+            }}
+          >
+            {interpoler(fin.titre, variables)}
+          </h1>
+          <div className="h-[2px] w-full bg-[color:var(--encre)]" />
+        </div>
 
-        <div className="flex flex-col gap-5 font-narration text-lg leading-relaxed">
+        <div className="flex flex-col gap-4 font-narration text-[17px] leading-[1.68]">
           {interpoler(fin.texte, variables)
             .split("\n\n")
             .map((paragraphe, index) => (
@@ -71,7 +87,7 @@ export default async function ChroniquePartagee({ params }: Params) {
             ))}
         </div>
 
-        <p className="border-t-2 border-encre/10 pt-6 font-narration text-lg italic leading-relaxed opacity-80">
+        <p className="border-t border-craie/20 pt-5 font-narration text-[17px] italic leading-[1.6] text-craie-basse">
           {interpoler(fin.morale, variables)}
         </p>
       </div>
@@ -83,16 +99,16 @@ export default async function ChroniquePartagee({ params }: Params) {
       <div className="flex flex-col gap-3">
         <Link
           href={`/jouer?depuis=${chronique.id}`}
-          className="rounded-full bg-encre px-6 py-4 text-center font-medium text-papier active:opacity-80"
+          className="bg-craie px-6 py-4 text-center font-mobilier text-sm font-semibold uppercase tracking-[0.14em] text-nuit active:opacity-80"
         >
           Et toi, ça finit comment ?
         </Link>
-        <p className="text-center text-sm opacity-60">
+        <p className="text-center font-narration text-sm text-craie-basse">
           Entre ton prénom, l’histoire s’écrit avec toi.
         </p>
       </div>
 
-      <p className="text-center text-xs opacity-40">
+      <p className="text-center font-mobilier text-[9.5px] uppercase tracking-[0.16em] text-craie-basse">
         Chronik — histoire de fiction, personnages imaginaires.
       </p>
     </main>

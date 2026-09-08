@@ -12,7 +12,7 @@ pas celles qu'on suppose.
 
 ---
 
-## État au 8 septembre 2026, 09h00
+## État au 8 septembre 2026, 09h30
 
 | Section | État | Preuve |
 |---|---|---|
@@ -20,11 +20,20 @@ pas celles qu'on suppose.
 | S2 — Moteur et écrans | Livré | parcours jouable, 17 tests |
 | S3 — Base et lien | Livré et **vérifié contre la vraie base** | insertion, lecture, suppression, 30 tests |
 | S4 — Boucle de partage | Livré côté serveur, **jamais vu dans un navigateur** | images d'aperçu, métadonnées, CTA, 34 tests |
-| S5 — Terrain | **En cours** | déploiement vivant, poids mesurés, mesure de boucle corrigée |
+| S5 — Terrain | **En cours** | chaîne complète vérifiée **en production**, poids mesurés |
 
-**Bloqué chez Ednord :** les variables Supabase à déclarer sur Vercel (sans elles, aucune
-chronique ne s'enregistre en production), le test sur un vrai téléphone, la relecture des
-textes à voix haute.
+**Bloqué chez Ednord :** le test sur un vrai téléphone dans les webviews de WhatsApp et
+Facebook — la dernière chose que personne d'autre ne peut faire — et la relecture des textes
+à voix haute.
+
+**Branches :** `main` et `develop` sont sur le même commit, S5 comprise. `main` était resté
+à la fin de S2 pendant trois sections — voir ci-dessous, ce n'est pas elle que Vercel
+déploie.
+
+**Données de test en base :** la chronique `JYQ3F8V7` et ses quatre événements (15 à 18),
+laissés exprès pour le débogueur de partage de Facebook ; la chronique `od0HvkI2` et son
+événement `11`, qui ne viennent pas de moi. À purger après le test terrain, dans les deux
+tables.
 
 **Décidé le 8 septembre :** la réinitialisation du mot de passe PostgreSQL est reportée à
 la fin du projet. Le risque est assumé et connu — il ne disparaît pas d'être reporté.
@@ -296,6 +305,31 @@ fausses) dans Vercel. Conséquence concrète : aucune chronique ne s'enregistre,
 fin affiche son message d'échec, et toute page partagée répond 500. **Le test terrain n'a
 aucun sens tant que ce n'est pas réglé** — c'est la première ligne de `docs/TEST-TERRAIN.md`.
 
+**Réglé à 09h10** par Ednord ; la sonde rend `404`. Vérification complète ci-dessous.
+
+### La chaîne entière, vérifiée en production
+
+Une chronique créée par l'API de production, `JYQ3F8V7` :
+
+| Vérification | Résultat |
+|---|---|
+| Insertion | `201`, identifiant rendu |
+| Fin recalculée serveur | le `fin_id` mensonger envoyé par le client est ignoré — « La rupture au grand jour » |
+| Page partagée | `200`, `noindex, nofollow` |
+| Image d'aperçu | `200`, prénom et titre corrects, `max-age=31536000, immutable` |
+| Vue du robot Facebook | `og:title`, `og:description`, `og:url`, `og:image` absolus et complets |
+| CTA | `/jouer?depuis=JYQ3F8V7` |
+| Les quatre événements | `fin_atteinte`, `lecture_partagee`, `demarrage`, `partage_clique` — tous en base |
+| Retour de boucle | le `demarrage` porte bien sa chronique d'origine : la conversion est mesurable |
+| Poids de la page partagée | **227,6 Ko**, dont environ 13 Ko de code applicatif |
+
+Le budget est tenu sur les trois pages : accueil 222,9 Ko, `/jouer` 225,4 Ko, page partagée
+227,6 Ko — plafond à 260 Ko.
+
+**Ce qui reste, et qui ne se prouve pas en `curl` :** l'aperçu réel dans WhatsApp et
+Facebook, le parcours dans un navigateur intégré, et l'apparence des écrans, que personne
+n'a encore vue. `docs/TEST-TERRAIN.md` déroule tout cela.
+
 ### Poids mesurés en production
 
 Octets réellement transférés, compression `br`, police comprise :
@@ -373,11 +407,37 @@ ne suffit donc pas à effacer sa trace dans `evenements`** — c'est exactement 
 taux de complétion faux sans que rien ne le signale.
 
 Reste en base, laissé intact : la chronique `od0HvkI2` et son événement `11`, qui ne
-viennent pas de moi — un `next dev` tournait chez Ednord pendant la séance.
+viennent pas de moi — un `next dev` tournait chez Ednord pendant la séance. S'y ajoute
+depuis la vérification de production la chronique `JYQ3F8V7` et ses quatre événements,
+laissés **volontairement** : leur URL sert au débogueur de partage de Facebook, qui est la
+seule étape du test terrain faisable depuis un ordinateur.
 
 **Leçon pour la suite :** une donnée de test se purge **dans la séance qui la crée**. Deux
 lignes orphelines suffisent déjà à rendre un taux de complétion faux, et personne ne saura
 dans trois semaines laquelle était un essai.
+
+
+### La promotion sur `main`, et ce qu'elle a appris
+
+S5 fusionnée sur `develop` puis `develop` sur `main`, en avance rapide, sur demande
+explicite d'Ednord. `main` était restée à `8ac9a9c` — **la fin de S2** : elle a reçu d'un
+coup S3, S4 et S5, soit toute la couche Supabase, la migration SQL et les images d'aperçu.
+
+Le fait notable n'est pas la fusion, c'est ce qu'elle révèle : **le site en ligne servait
+déjà le code de S4 alors que `main` était trois sections en arrière.** Donc Vercel ne
+déploie pas `main`, mais `develop`. La convention du dépôt dit « `main` = production » ; la
+plateforme, elle, dit autre chose. Tant que les deux ne racontent pas la même histoire, un
+`git log origin/main` ne prouve rien sur ce qui tourne — c'est exactement le genre
+d'hypothèse héritée qui fait annoncer un déploiement qui n'a pas eu lieu.
+
+À trancher avec Ednord : soit la branche de production de Vercel passe sur `main`, soit la
+convention est corrigée pour dire la vérité. Consigné ici en attendant, parce que la
+prochaine personne qui lira `CLAUDE.md` en déduira le contraire.
+
+Vérifié après la poussée : l'identifiant de build en ligne a changé (`xtrH5J6PVy3PH-…` →
+`shsvrw8bs9wbOJ51M4Cn-`, puis `xoySOMTez1iCVFLThcdQ0` après l'ajout des variables), et le
+marqueur de S5 — la lecture du paramètre `depuis` — se trouve bien dans le code JavaScript
+servi. Un déploiement a donc réellement eu lieu, et c'est bien celui-ci qui tourne.
 
 
 ## Incident résolu — le déploiement Vercel
@@ -400,8 +460,14 @@ n'ont pas suivi — voir l'entrée S5 ci-dessus.
 
 ## Décisions en attente
 
+- **Quelle branche Vercel déploie.** `CLAUDE.md` dit « `main` = production », la plateforme
+  sert `develop`. Aligner l'un ou l'autre, sinon la convention ment.
+- **Réinitialisation du mot de passe PostgreSQL**, reportée à la fin du projet le
+  8 septembre. Le report est une décision, pas une résolution.
 - Direction artistique complète — palette, typographies, ton visuel.
 - Sécurisation du domaine.
 - Relecture des textes à voix haute par Ednord : le vocabulaire local surtout (maquis, la
   messe du dimanche, les tournures orales) est le seul point que personne d'autre ne peut
   valider.
+- **Apparence des écrans, jamais vue par personne** (incident 3, non résolu). Le test
+  terrain sera la première fois — le prévoir, plutôt que le découvrir.

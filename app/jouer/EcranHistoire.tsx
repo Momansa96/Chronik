@@ -1,8 +1,11 @@
 "use client";
 
+import { useState } from "react";
+import { amourEtTrahison as categorie } from "@/contenu/amour-et-trahison";
 import { interpoler, resoudreTexte } from "@/lib/moteur";
 import type { Choix, Noeud, Variables } from "@/types/narration";
-import BarreProgression from "./BarreProgression";
+import RailEpisode from "./RailEpisode";
+import ReveleTexte from "./ReveleTexte";
 
 type Props = {
   noeud: Noeud;
@@ -12,43 +15,79 @@ type Props = {
 };
 
 export default function EcranHistoire({ noeud, variables, onChoisir, onAvancer }: Props) {
-  const paragraphes = resoudreTexte(noeud.texte, variables).split("\n\n");
+  const texte = resoudreTexte(noeud.texte, variables);
+
+  /* On retient QUEL episode a ete lu, pas un booleen : un nouvel episode est
+     donc non lu par construction, sans effet de remise a zero — et il n'existe
+     aucun rendu ou les choix du suivant seraient deja cliquables. */
+  const [luPour, setLuPour] = useState<string | null>(null);
+  const lu = luPour === noeud.id;
 
   return (
-    <main className="mx-auto flex min-h-[100dvh] max-w-md flex-col gap-8 px-6 py-8">
-      <BarreProgression segment={noeud.segment} />
+    <main
+      data-chapitre={noeud.chapitre}
+      className="halo mx-auto flex min-h-[100dvh] max-w-md flex-col gap-7 px-6 py-7"
+    >
+      <RailEpisode
+        chapitre={noeud.chapitre}
+        nomChapitre={categorie.chapitres[noeud.chapitre - 1]}
+        episode={noeud.episode}
+        episodes={categorie.episodes}
+      />
 
       {/* aria-live : un lecteur d'ecran doit entendre le nouveau texte, pas
-          rester sur l'ancien. La cle force la transition a rejouer. */}
-      <article
-        key={noeud.id}
-        aria-live="polite"
-        className="animation-apparition flex flex-1 flex-col justify-center gap-5 font-narration text-lg leading-relaxed"
-      >
-        {paragraphes.map((paragraphe, index) => (
-          <p key={index}>{interpoler(paragraphe, variables)}</p>
-        ))}
+          rester sur l'ancien. La cle force le revele a rejouer. */}
+      <article key={noeud.id} aria-live="polite" className="flex flex-1 flex-col gap-6">
+        <h1
+          className="font-mobilier text-[30px] uppercase leading-[0.98] text-craie"
+          style={{ fontVariationSettings: '"wdth" 70', fontWeight: 700 }}
+        >
+          {interpoler(noeud.titre, variables)}
+        </h1>
+
+        <ReveleTexte
+          key={noeud.id}
+          texte={interpoler(texte, variables)}
+          onFini={() => setLuPour(noeud.id)}
+          className="flex flex-col gap-4 font-narration text-[17px] leading-[1.68]"
+        />
       </article>
 
-      <div className="flex flex-col gap-3">
+      {/* Rien de cliquable avant la fin du revele : un choix pris avant d'avoir
+          lu la question est un choix pris au hasard. */}
+      <div
+        className={`flex flex-col gap-2.5 transition-opacity duration-500 ${
+          lu ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      >
         {noeud.question && (
-          <p className="text-sm opacity-70">{interpoler(noeud.question, variables)}</p>
+          <p className="border-t border-craie/20 pt-3 font-mobilier text-[10px] uppercase tracking-[0.16em] text-craie-basse">
+            {interpoler(noeud.question, variables)}
+          </p>
         )}
 
         {noeud.choix ? (
-          noeud.choix.map((choix) => (
+          noeud.choix.map((choix, index) => (
             <button
               key={choix.libelle}
               onClick={() => onChoisir(choix)}
-              className="rounded-xl border-2 border-encre/20 px-5 py-4 text-left active:border-encre active:opacity-80"
+              disabled={!lu}
+              className="flex items-baseline gap-3 border border-craie/25 px-4 py-3.5 text-left font-narration text-[15.5px] text-craie active:border-[color:var(--encre)] active:bg-nuit-carte"
             >
-              {interpoler(choix.libelle, variables)}
+              <b
+                className="font-mobilier text-xs text-[color:var(--encre)]"
+                style={{ fontVariationSettings: '"wdth" 74' }}
+              >
+                {String.fromCharCode(65 + index)}
+              </b>
+              <span>{interpoler(choix.libelle, variables)}</span>
             </button>
           ))
         ) : (
           <button
             onClick={onAvancer}
-            className="rounded-full bg-encre px-6 py-4 font-medium text-papier active:opacity-80"
+            disabled={!lu}
+            className="bg-craie px-6 py-4 font-mobilier text-sm font-semibold uppercase tracking-[0.14em] text-nuit active:opacity-80"
           >
             Continuer
           </button>
