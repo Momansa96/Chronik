@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { amourEtTrahison as categorie } from "@/contenu/amour-et-trahison";
 import { interpoler, trouverFin } from "@/lib/moteur";
-import { signaler } from "@/lib/mesure";
 import type { Variables } from "@/types/narration";
+import BoutonPartage from "./BoutonPartage";
 
 /* La chronique est ecrite des l'arrivee sur cet ecran, pas au clic sur
    Partager : c'est ce qui rend le taux de completion mesurable, puisque
@@ -13,7 +13,7 @@ import type { Variables } from "@/types/narration";
 
 type Etat =
   | { phase: "envoi" }
-  | { phase: "prete"; id: string }
+  | { phase: "prete"; id: string; lien: string }
   | { phase: "echec" };
 
 type Props = {
@@ -25,7 +25,6 @@ type Props = {
 export default function EcranFin({ variables, amourSaisi, onRecommencer }: Props) {
   const fin = trouverFin(categorie, variables);
   const [etat, setEtat] = useState<Etat>({ phase: "envoi" });
-  const [copie, setCopie] = useState(false);
   const dejaEnvoye = useRef(false);
 
   useEffect(() => {
@@ -53,18 +52,16 @@ export default function EcranFin({ variables, amourSaisi, onRecommencer }: Props
           localStorage.setItem(`chronik:${id}`, jetonSuppression);
         } catch {}
 
-        setEtat({ phase: "prete", id });
+        /* Le lien se construit sur l'origine reelle du navigateur : une variable
+           d'environnement absente ou fausse produirait une adresse relative,
+           donc un lien inutilisable une fois colle dans une conversation. */
+        setEtat({ phase: "prete", id, lien: `${window.location.origin}/chronique/${id}` });
       } catch (erreur) {
         console.error("[chronik] chronique non enregistree", erreur);
         setEtat({ phase: "echec" });
       }
     })();
   }, [variables, amourSaisi]);
-
-  const lien =
-    etat.phase === "prete"
-      ? `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/chronique/${etat.id}`
-      : "";
 
   return (
     <main className="mx-auto flex min-h-[100dvh] max-w-md flex-col justify-center gap-8 px-6 py-12">
@@ -104,18 +101,11 @@ export default function EcranFin({ variables, amourSaisi, onRecommencer }: Props
         )}
 
         {etat.phase === "prete" && (
-          <button
-            onClick={() => {
-              signaler("partage_clique", etat.id);
-              void navigator.clipboard
-                .writeText(lien)
-                .then(() => setCopie(true))
-                .catch(() => setCopie(false));
-            }}
-            className="rounded-full bg-encre px-6 py-4 font-medium text-papier active:opacity-80"
-          >
-            {copie ? "Lien copié" : "Partager ma chronique"}
-          </button>
+          <BoutonPartage
+            lien={etat.lien}
+            titre={interpoler(fin.titre, variables)}
+            chroniqueId={etat.id}
+          />
         )}
 
         <button

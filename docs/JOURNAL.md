@@ -12,14 +12,14 @@ pas celles qu'on suppose.
 
 ---
 
-## État au 8 septembre 2026, 00h30
+## État au 8 septembre 2026, 08h30
 
 | Section | État | Preuve |
 |---|---|---|
 | S1 — Textes | Livré | 8 nœuds, 8 fins, `contenu/amour-et-trahison.ts` |
 | S2 — Moteur et écrans | Livré | parcours jouable, 17 tests |
 | S3 — Base et lien | Livré et **vérifié contre la vraie base** | insertion, lecture, suppression, 30 tests |
-| S4 — Boucle de partage | À faire | image OG, partage natif, CTA de retour |
+| S4 — Boucle de partage | Livré côté serveur, **jamais vu dans un navigateur** | images d'aperçu, métadonnées, CTA, 34 tests |
 | S5 — Terrain | À faire | test webview, poids, déploiement |
 
 **Bloqué chez Ednord :** le déploiement Vercel (404 persistant), la relecture des textes à
@@ -189,6 +189,88 @@ Poids de `/chronique/[id]` : **220,5 Ko**, dans le budget. Données de test purg
 vérification.
 
 ---
+
+## 8 septembre 2026, matin — S4, la boucle de partage
+
+Images d'aperçu, métadonnées, bouton de partage et CTA de retour. Tout ce qui décide si un
+lien collé dans une conversation est cliqué.
+
+**Décisions :**
+
+- **Deux routes d'image, une seule composition** (`components/ApercuPartage.tsx`) : la
+  chronique *et* l'accueil. L'adresse du site circule elle aussi de main en main ; sans
+  aperçu, elle arrive nue exactement comme un lien de chronique sans image.
+- **Le cache n'est pas le même selon ce qui est représenté.** Une chronique est immuable,
+  son image est figée un an. L'image générique sert aussi de repli quand la lecture échoue :
+  la figer un an gèlerait un aperçu faux pour toujours. Elle tient 60 secondes.
+- **La police est embarquée depuis le dépôt et déclarée dans `outputFileTracingIncludes`.**
+  Elle n'est importée par aucun module : sans cette déclaration, l'analyse de dépendances ne
+  la voit pas, l'aperçu marche en local et tombe en production.
+- **Le partage natif s'ajoute au repli, il ne le remplace pas.** Le serveur rend « Copier le
+  lien » ; `navigator.share` n'apparaît qu'après hydratation, lu par `useSyncExternalStore`
+  (un `setState` dans un effet est refusé par le lint, et à raison). Une détection qui
+  cacherait la copie laisserait sans issue les webviews qui n'ont ni l'un ni l'autre.
+- **Une intention de partage par chronique**, sinon deux clics du même joueur fausseraient
+  le taux de partage comparé à `fin_atteinte`.
+- **Un partage annulé n'est pas un échec** : on ne bascule pas sur la copie dans le dos de
+  celui qui vient de renoncer. Seule une vraie erreur retombe sur le presse-papier, et un
+  presse-papier refusé affiche le lien à sélectionner — jamais « lien copié » sans copie.
+
+### Défaut trouvé dans le code de S3 — le lien partagé pouvait être relatif
+
+L'écran de fin construisait le lien avec `process.env.NEXT_PUBLIC_SITE_URL ?? ""`. Cette
+variable n'est déclarée nulle part sur Vercel, le projet n'étant pas encore relié : le
+bouton aurait copié `/chronique/NbMe93TS`, inutilisable une fois collé dans WhatsApp. Le
+défaut était invisible en local, où la variable est renseignée dans `.env.local`.
+
+Le navigateur connaît sa propre origine et elle ne peut pas être mal configurée : le lien se
+construit désormais sur `window.location.origin`. `NEXT_PUBLIC_SITE_URL` ne sert plus qu'au
+serveur, pour `metadataBase`, avec repli sur l'URL injectée par Vercel — quatre tests
+couvrent le cas piégeux, celui de la variable déclarée mais vide, qu'un simple test de
+présence aurait retenue.
+
+### Vérifié, serveur de production local contre la vraie base
+
+| Vérification | Résultat |
+|---|---|
+| Image générique `/opengraph-image` | `200 image/png`, 63,0 Ko, texte et accents corrects |
+| Image d'une chronique | `200`, prénom et titre de la fin, `max-age=31536000, immutable` |
+| Chronique supprimée | image générique, `max-age=60`, jamais d'erreur |
+| `og:image` | URL absolue |
+| `twitter:card` | `summary_large_image` |
+| `noindex` conservé sur la page partagée | `noindex, nofollow` |
+| CTA de retour | « Et toi, ça finit comment ? » présent dans le HTML servi |
+| Poids `/chronique/[id]` | 182,5 Ko + 36,9 Ko de police = **219,4 Ko**, inchangé depuis S3 |
+| `npm test`, `lint`, `typecheck` | 34 tests, aucun avertissement |
+
+Chronique de test créée puis supprimée ; la page répond bien `404` ensuite. Procédure
+complète consignée dans `docs/APERCU-PARTAGE.md`.
+
+### Incident 3, toujours ouvert — les écrans n'ont toujours pas été vus
+
+Nouvelle tentative d'ouvrir `http://127.0.0.1:3000/jouer` dans le navigateur piloté :
+`Frame with ID 0 is showing error page`, comme la nuit précédente. Donc **rien de ce qui
+est client dans S4 n'a été observé** : ni le bouton de partage, ni le repli de copie, ni le
+champ de sélection manuelle. Le serveur est prouvé, le navigateur ne l'est pas.
+
+C'est exactement le périmètre du test terrain de S5 — mais il faut le savoir : la liste des
+vérifications ci-dessus s'arrête au HTML servi.
+
+### Défaut trouvé en passant — `.env.example` n'était pas versionné
+
+Le fichier écrit après l'incident 4, celui qui nomme l'écran exact où trouver chaque valeur,
+tombait sous la règle `.env*` du `.gitignore`. Il n'existait donc que sur le poste où il a
+été écrit : un clone neuf n'aurait rien eu. Une exception explicite (`!.env.example`) le
+fait entrer dans le dépôt — il ne porte aucune valeur, seulement les noms et l'endroit où
+les chercher.
+
+### Note de sécurité — ne pas conclure trop vite
+
+La création de la chronique de test a réussi, donc la clé de service Supabase est toujours
+valide. **Cela ne dit rien de la réinitialisation demandée après l'incident 4** : ce qui a
+fuité était le mot de passe PostgreSQL de la base, pas cette clé. Les deux se réinitialisent
+séparément, et la demande reste ouverte.
+
 
 ## Incident ouvert — le déploiement Vercel
 

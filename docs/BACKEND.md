@@ -110,19 +110,27 @@ contraint. Si le produit prend, la première mesure sera un plafond par IP sur
 
 ## 4. Image Open Graph
 
-`/chronique/[id]/opengraph-image` (API `ImageResponse` de `next/og`), 1200 × 630, portant le
-prénom, le titre de la fin et le nom de l'app.
+Deux routes, une seule composition (`components/ApercuPartage.tsx`), API `ImageResponse`
+de `next/og`, 1200 × 630 :
 
-- **Cache agressif, parce qu'une chronique est immuable.** Rien ne change après l'insertion,
-  donc l'image se génère une fois et se sert indéfiniment. C'est ce qui évite de payer une
-  génération par partage — et un contenu viral, c'est beaucoup de partages.
-- Une seule police embarquée dans l'image, au format binaire chargé depuis le dépôt. Pas
-  d'appel réseau pendant la génération.
-- Si la chronique n'existe pas : image générique de l'app, pas d'erreur. Un lien mort qui
-  casse l'aperçu casse aussi la confiance dans tous les autres liens.
-- **À vérifier explicitement en S4**, avec le validateur de partage de Facebook et un
-  vrai envoi WhatsApp. Un `og:image` qui marche en local et pas dans le scraper est le
-  piège classique.
+| Route | Contenu |
+|---|---|
+| `/chronique/[id]/opengraph-image` | Prénom, titre de la fin, « Et toi, ça finit comment ? » |
+| `/opengraph-image` | Image générique — l'adresse du site circule elle aussi |
+
+- **Cache selon ce qui est représenté.** Une chronique est immuable : `max-age=31536000,
+  immutable`, l'image se génère une fois et se ressert indéfiniment. L'image générique, qui
+  sert aussi de repli, ne dépasse pas `max-age=60` — une lecture qui a échoué une fois ne
+  doit pas figer un aperçu faux pendant un an.
+- Une seule police embarquée (`components/Lora-SemiBold.ttf`, lue sur le disque, jamais par
+  le réseau). Elle n'est importée par aucun module : `outputFileTracingIncludes` dans
+  `next.config.ts` la force dans le déploiement, sinon elle manque en production.
+- Si la chronique n'existe pas, a été supprimée ou est illisible : image générique, pas
+  d'erreur. Un lien mort qui casse l'aperçu casse aussi la confiance dans tous les autres
+  liens.
+- **Vérification locale : `docs/APERCU-PARTAGE.md`.** Reste à faire en S5, une fois le
+  déploiement debloqué : le validateur de partage de Facebook et un vrai envoi WhatsApp. Un
+  `og:image` qui marche en local et pas dans le scraper est le piège classique.
 
 ## 5. Variables d'environnement
 
@@ -130,7 +138,13 @@ prénom, le titre de la fin et le nom de l'app.
 |---|---|---|
 | `SUPABASE_URL` | serveur | URL du projet |
 | `SUPABASE_SERVICE_ROLE_KEY` | serveur | Clé de service — **jamais** préfixée `NEXT_PUBLIC_` |
-| `NEXT_PUBLIC_SITE_URL` | client + serveur | Base des URL absolues (métadonnées OG) |
+| `NEXT_PUBLIC_SITE_URL` | serveur | Base des URL absolues (métadonnées OG) — `lib/site.ts` |
+
+`NEXT_PUBLIC_SITE_URL` garde son préfixe par continuité de configuration, mais plus rien ne
+la lit dans le navigateur : le lien de partage se construit sur `window.location.origin`,
+qui ne peut pas être mal renseigné. Absente, `lib/site.ts` retombe sur l'URL que Vercel
+injecte (`VERCEL_PROJECT_PRODUCTION_URL`) — un aperçu pointant vers une adresse de
+déploiement vaut mieux qu'un aperçu pointant vers `localhost`.
 
 `.env.local` est ignoré par git. En production, les variables vivent dans Vercel. Aucune
 clé ne transite par une conversation ni par un commit.

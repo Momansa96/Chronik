@@ -27,6 +27,7 @@ partagé. Tout ce qui suit en découle.
 | Histoire | `/jouer` | Client — état local |
 | Fin | `/jouer` | Client |
 | Chronique partagée | `/chronique/[id]` | **Server Component** + `generateMetadata` |
+| Image d'aperçu | `/chronique/[id]/opengraph-image`, `/opengraph-image` | Serveur (`docs/BACKEND.md` §4) |
 
 Le parcours entier (prénom → histoire → fin) vit dans **une seule route**, `/jouer`, avec
 un état local. Pas de route par nœud : une navigation par nœud ajouterait huit
@@ -163,7 +164,12 @@ animation ratée coûte plus cher en perception de lenteur qu'elle ne rapporte.
 
 - **`100vh` est faux** dans ces webviews (la barre d'adresse est comptée) : utiliser `dvh`.
 - **`navigator.share` peut être absent** : le bouton « Copier le lien » n'est pas un repli
-  caché, il est toujours présent.
+  caché, il est toujours présent. Il est même ce que rend le serveur : la capacité se lit
+  après hydratation (`useSyncExternalStore`), donc le partage natif *s'ajoute*, il ne
+  remplace jamais.
+- **`navigator.clipboard` peut manquer ou refuser** (contexte non sécurisé, webview
+  restreinte) : dernier repli, `app/jouer/BoutonPartage.tsx` affiche le lien dans un champ
+  sélectionné. On ne dit jamais « lien copié » sans que la copie ait eu lieu.
 - **Pas de `:hover`** : tout état visuel de bouton passe par `:active` et `:focus-visible`.
 - **Le retour arrière du navigateur** ne doit pas sortir du parcours en cours sans
   prévenir.

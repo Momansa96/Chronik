@@ -32,6 +32,9 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# Le modele ne porte aucune valeur, et c'est lui qui dit ou trouver chacune :
+# ignore, il ne serait present que sur le poste ou il a ete ecrit.
+!.env.example
 
 # vercel
 .vercel
