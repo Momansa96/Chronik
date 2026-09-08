@@ -11,6 +11,18 @@ import type { Categorie } from "@/types/narration";
 export const amourEtTrahison: Categorie = {
   id: "amour-et-trahison",
   titre: "Amour et trahison",
+
+  /* Un chapitre est une nuit : tout ce qui compte dans une chronique arrive
+     apres la tombee du jour (docs/DIRECTION-ARTISTIQUE.md §1). */
+  chapitres: [
+    "Le premier soir",
+    "Les semaines d'après",
+    "Le signal",
+    "Ce que tout le monde savait",
+    "La confrontation",
+  ],
+  episodes: 7,
+
   noeudInitial: "intro",
 
   /* Le pool est choisi par le genre du joueur : on tire dans l'autre. */
@@ -22,7 +34,9 @@ export const amourEtTrahison: Categorie = {
   noeuds: [
     {
       id: "intro",
-      segment: 1,
+      titre: "Un seul regard",
+      chapitre: 1,
+      episode: 1,
       texte:
         "Cotonou, vendredi soir.\n\n" +
         "{prenom} n'avait rien prévu. Passer, saluer, rentrer.\n\n" +
@@ -34,7 +48,9 @@ export const amourEtTrahison: Categorie = {
     },
     {
       id: "posture",
-      segment: 1,
+      titre: "Trois mètres",
+      chapitre: 1,
+      episode: 2,
       texte: "La musique baisse d'un cran. {amour} est toujours là, à trois mètres.",
       question: "Comment {prenom} joue le coup ?",
       choix: [
@@ -52,7 +68,9 @@ export const amourEtTrahison: Categorie = {
     },
     {
       id: "montee",
-      segment: 2,
+      titre: "La montée",
+      chapitre: 2,
+      episode: 3,
       texte: {
         selon: "posture",
         cas: {
@@ -72,7 +90,9 @@ export const amourEtTrahison: Categorie = {
     },
     {
       id: "signal",
-      segment: 3,
+      titre: "Le prénom sur l'écran",
+      chapitre: 3,
+      episode: 4,
       tirage: "doute",
       texte: {
         selon: "doute",
@@ -96,7 +116,9 @@ export const amourEtTrahison: Categorie = {
     },
     {
       id: "avertissement",
-      segment: 4,
+      titre: "Ouvre les yeux",
+      chapitre: 4,
+      episode: 5,
       texte:
         "Rachida n'a rien demandé. Elle a regardé {prenom} un long moment, puis elle a lâché :\n\n" +
         "« Je dis rien, hein. Je dis juste : ouvre les yeux. »",
@@ -110,7 +132,9 @@ export const amourEtTrahison: Categorie = {
     },
     {
       id: "revelation",
-      segment: 4,
+      titre: "Six mois",
+      chapitre: 4,
+      episode: 6,
       texte: {
         selon: "doute",
         cas: {
@@ -130,7 +154,9 @@ export const amourEtTrahison: Categorie = {
     },
     {
       id: "confrontation",
-      segment: 5,
+      titre: "Plus rien à expliquer",
+      chapitre: 5,
+      episode: 7,
       texte:
         "{prenom} pose le téléphone.\n\n" +
         "{amour} ne dit rien. Il n'y a plus rien à expliquer.",

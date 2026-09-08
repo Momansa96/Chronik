@@ -9,9 +9,9 @@ import { signaler } from "@/lib/mesure";
    (docs/FRONTEND.md §8), et le dernier repli montre le lien a selectionner. */
 
 const PRINCIPAL =
-  "rounded-full bg-encre px-6 py-4 text-center font-medium text-papier active:opacity-80";
+  "bg-craie px-6 py-4 text-center font-mobilier text-sm font-semibold uppercase tracking-[0.14em] text-nuit active:opacity-80";
 const SECONDAIRE =
-  "rounded-full border-2 border-encre/20 px-6 py-4 text-center font-medium active:border-encre active:opacity-80";
+  "border border-craie/25 px-6 py-4 text-center font-mobilier text-sm font-semibold uppercase tracking-[0.14em] text-craie active:border-[color:var(--encre)]";
 
 type Copie = "inactif" | "copie" | "manuelle";
 
@@ -96,14 +96,14 @@ export default function BoutonPartage({ lien, titre, chroniqueId }: Props) {
       </button>
 
       {copie === "manuelle" && (
-        <label className="flex flex-col gap-2 text-sm opacity-70">
+        <label className="flex flex-col gap-2 font-narration text-sm text-craie-basse">
           Ton navigateur refuse la copie. Sélectionne le lien :
           <input
             ref={champManuel}
             readOnly
             value={lien}
             onFocus={(evenement) => evenement.currentTarget.select()}
-            className="rounded-lg border-2 border-encre/20 px-3 py-2 text-sm"
+            className="border border-craie/25 bg-nuit-carte px-3 py-2 text-sm text-craie"
           />
         </label>
       )}

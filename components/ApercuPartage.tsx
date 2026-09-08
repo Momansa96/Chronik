@@ -4,36 +4,61 @@ import { join } from "node:path";
 /* L'image d'apercu est la seule chose qu'un contact voit dans WhatsApp ou
    Facebook avant de decider de cliquer : c'est la vraie page d'accueil du
    produit (SPEC.md §5). Elle est composee ici et non dans chaque route, parce
-   que la chronique partagee et l'accueil doivent se ressembler.
+   que la chronique partagee et l'accueil doivent se ressembler, et elle suit la
+   meme direction artistique que l'application (docs/DIRECTION-ARTISTIQUE.md).
 
    Contraintes du moteur de rendu (satori) : styles en ligne uniquement, et
    display: flex explicite des qu'un element a plusieurs enfants. */
 
 export const TAILLE_APERCU = { width: 1200, height: 630 };
 
-const PAPIER = "#faf7f2";
-const ENCRE = "#1a1714";
+const NUIT = "#0f0d0c";
+const CRAIE = "#eae2d6";
+const CRAIE_BASSE = "#9a9086";
+const ENCRE = "#e8a63f";
 
-const CHEMIN_POLICE = join(process.cwd(), "components/Lora-SemiBold.ttf");
-let policeEnCache: Promise<Buffer> | undefined;
+/* Deux polices, comme dans l'application : le grotesque condense porte les
+   titres, la serif porte tout ce qui se lit. Les fichiers sont lus sur le
+   disque, jamais par le reseau : une generation d'image ne doit dependre
+   d'aucun appel sortant (docs/BACKEND.md §4).
 
-/* Lue une fois par instance de serveur, jamais par le reseau : une generation
-   d'image ne doit dependre d'aucun appel sortant (docs/BACKEND.md §4). Un echec
-   vide le cache, sinon la premiere lecture ratee condamnerait toutes les
-   suivantes. */
-export function policeApercu(): Promise<Buffer> {
-  policeEnCache ??= readFile(CHEMIN_POLICE).catch((erreur) => {
-    policeEnCache = undefined;
+   PIEGE : ces fichiers ne sont importes par aucun module, donc l'analyse de
+   dependances de Next ne les voit pas. Ils sont declares a la main dans
+   outputFileTracingIncludes de next.config.ts — les changer ici sans mettre ce
+   fichier a jour casse l'apercu en production, silencieusement, alors que tout
+   passe en local. */
+const POLICES = {
+  titre: join(process.cwd(), "components/Archivo-Condensed-Bold.ttf"),
+  narration: join(process.cwd(), "components/Literata-Regular.ttf"),
+};
+
+let policesEnCache: Promise<[Buffer, Buffer]> | undefined;
+
+/* Lues une fois par instance de serveur. Un echec vide le cache, sinon la
+   premiere lecture ratee condamnerait toutes les suivantes. */
+export function policesApercu(): Promise<[Buffer, Buffer]> {
+  policesEnCache ??= Promise.all([
+    readFile(POLICES.titre),
+    readFile(POLICES.narration),
+  ]).catch((erreur) => {
+    policesEnCache = undefined;
     throw erreur;
-  });
-  return policeEnCache;
+  }) as Promise<[Buffer, Buffer]>;
+  return policesEnCache;
 }
 
 export async function optionsApercu(immuable: boolean) {
+  const [titre, narration] = await policesApercu();
   return {
     ...TAILLE_APERCU,
     fonts: [
-      { name: "Lora", data: await policeApercu(), style: "normal" as const, weight: 600 as const },
+      { name: "Archivo", data: titre, style: "normal" as const, weight: 700 as const },
+      {
+        name: "Literata",
+        data: narration,
+        style: "normal" as const,
+        weight: 400 as const,
+      },
     ],
     /* Une chronique ne change jamais apres son insertion : l'image se genere une
        fois et se ressert indefiniment, sinon un contenu qui circule beaucoup se
@@ -62,31 +87,50 @@ export default function ApercuPartage({ surtitre, titre, invitation }: Props) {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: PAPIER,
-        color: ENCRE,
-        fontFamily: "Lora",
-        padding: "72px 80px",
+        background: NUIT,
+        color: CRAIE,
+        fontFamily: "Literata",
+        padding: "68px 80px",
       }}
     >
-      <div style={{ display: "flex", fontSize: 30, letterSpacing: 10, opacity: 0.5 }}>
+      <div
+        style={{
+          display: "flex",
+          fontFamily: "Archivo",
+          fontSize: 26,
+          letterSpacing: 8,
+          color: CRAIE_BASSE,
+        }}
+      >
         CHRONIK
       </div>
 
       <div style={{ display: "flex", flexDirection: "column" }}>
         {surtitre ? (
-          <div style={{ display: "flex", fontSize: 38, opacity: 0.55, marginBottom: 18 }}>
+          <div style={{ display: "flex", fontSize: 34, color: CRAIE_BASSE, marginBottom: 20 }}>
             {surtitre}
           </div>
         ) : null}
-        <div style={{ display: "flex", fontSize: 84, lineHeight: 1.1 }}>{titre}</div>
+        <div
+          style={{
+            display: "flex",
+            fontFamily: "Archivo",
+            fontSize: 92,
+            lineHeight: 1,
+            textTransform: "uppercase",
+          }}
+        >
+          {titre}
+        </div>
       </div>
 
       <div
         style={{
           display: "flex",
-          fontSize: 40,
+          fontSize: 36,
+          color: CRAIE_BASSE,
           borderTop: `3px solid ${ENCRE}`,
-          paddingTop: 28,
+          paddingTop: 26,
         }}
       >
         {invitation}

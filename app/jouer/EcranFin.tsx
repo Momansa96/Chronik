@@ -5,6 +5,7 @@ import { amourEtTrahison as categorie } from "@/contenu/amour-et-trahison";
 import { interpoler, trouverFin } from "@/lib/moteur";
 import type { Variables } from "@/types/narration";
 import BoutonPartage from "./BoutonPartage";
+import ReveleTexte from "./ReveleTexte";
 
 /* La chronique est ecrite des l'arrivee sur cet ecran, pas au clic sur
    Partager : c'est ce qui rend le taux de completion mesurable, puisque
@@ -25,6 +26,7 @@ type Props = {
 export default function EcranFin({ variables, amourSaisi, onRecommencer }: Props) {
   const fin = trouverFin(categorie, variables);
   const [etat, setEtat] = useState<Etat>({ phase: "envoi" });
+  const [lu, setLu] = useState(false);
   const dejaEnvoye = useRef(false);
 
   useEffect(() => {
@@ -64,37 +66,63 @@ export default function EcranFin({ variables, amourSaisi, onRecommencer }: Props
   }, [variables, amourSaisi]);
 
   return (
-    <main className="mx-auto flex min-h-[100dvh] max-w-md flex-col justify-center gap-8 px-6 py-12">
-      <div className="animation-apparition flex flex-col gap-6">
-        <p className="text-xs uppercase tracking-widest opacity-50">Ta chronique</p>
-
-        <h1 className="font-narration text-4xl leading-tight">
-          {interpoler(fin.titre, variables)}
-        </h1>
-
-        <div className="flex flex-col gap-5 font-narration text-lg leading-relaxed">
-          {interpoler(fin.texte, variables)
-            .split("\n\n")
-            .map((paragraphe, index) => (
-              <p key={index}>{paragraphe}</p>
-            ))}
+    /* Derniere nuit : l'encre est au plus froid, la ou la confiance a fini de se
+       fissurer (docs/DIRECTION-ARTISTIQUE.md §2). */
+    <main
+      data-chapitre={categorie.chapitres.length}
+      className="halo mx-auto flex min-h-[100dvh] max-w-md flex-col justify-center gap-8 px-6 py-12"
+    >
+      <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-2">
+          <p className="font-mobilier text-[10px] uppercase tracking-[0.18em] text-craie-basse">
+            Fin obtenue
+          </p>
+          <h1
+            className="text-[34px] uppercase leading-[0.98] text-craie"
+            style={{
+              fontFamily: "var(--font-mobilier)",
+              fontVariationSettings: '"wdth" 70',
+              fontWeight: 700,
+            }}
+          >
+            {interpoler(fin.titre, variables)}
+          </h1>
+          <div className="h-[2px] w-full bg-[color:var(--encre)]" />
         </div>
 
-        <p className="border-t-2 border-encre/10 pt-6 font-narration text-lg italic leading-relaxed opacity-80">
+        <ReveleTexte
+          texte={interpoler(fin.texte, variables)}
+          onFini={() => setLu(true)}
+          className="flex flex-col gap-4 font-narration text-[17px] leading-[1.68]"
+        />
+
+        <p className="border-t border-craie/20 pt-5 font-narration text-[17px] italic leading-[1.6] text-craie-basse">
           {interpoler(fin.morale, variables)}
         </p>
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div
+        className={`flex flex-col gap-2.5 transition-opacity duration-500 ${
+          lu ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      >
+        {/* Le teaser des autres fins vit ici, jamais a l'accueil ou il eventre
+            le suspense. C'est lui qui donne envie de rejouer. */}
+        <p className="font-mobilier text-[10px] uppercase tracking-[0.16em] text-craie-basse">
+          {categorie.fins.length - 1} autres fins existent
+        </p>
+
         {/* Aucun lien n'est montre avant confirmation de l'ecriture : afficher
             une adresse qui ne menerait nulle part serait un mensonge que le
             joueur decouvrirait devant ses amis. */}
         {etat.phase === "envoi" && (
-          <p className="text-center text-sm opacity-50">Enregistrement en cours…</p>
+          <p className="py-2 text-center font-narration text-sm text-craie-basse">
+            Enregistrement en cours…
+          </p>
         )}
 
         {etat.phase === "echec" && (
-          <p className="text-center text-sm opacity-70">
+          <p className="py-2 text-center font-narration text-sm text-alerte">
             La chronique n’a pas pu être enregistrée. Elle reste lisible ici, mais le
             partage n’est pas disponible.
           </p>
@@ -110,7 +138,7 @@ export default function EcranFin({ variables, amourSaisi, onRecommencer }: Props
 
         <button
           onClick={onRecommencer}
-          className="rounded-full border-2 border-encre/20 px-6 py-4 font-medium active:border-encre active:opacity-80"
+          className="border border-craie/25 px-6 py-4 font-mobilier text-sm font-semibold uppercase tracking-[0.14em] text-craie active:border-[color:var(--encre)]"
         >
           Recommencer
         </button>

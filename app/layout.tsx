@@ -1,16 +1,27 @@
 import type { Metadata } from "next";
-import { Lora } from "next/font/google";
+import { Archivo, Literata } from "next/font/google";
 import { origineSite } from "@/lib/site";
 import "./globals.css";
 
-/* Seule police telechargee : l'interface reste en police systeme pour tenir le
-   budget de poids (docs/FRONTEND.md §5). swap evite que le premier texte
-   attende la police sur une connexion lente. */
-const policeNarration = Lora({
+/* Literata porte la narration : elle est dessinee pour la lecture longue a
+   l'ecran et ses pleins ne s'amincissent pas en inverse, ce que la plupart des
+   serifs editoriales ne tiennent pas sur fond sombre. Archivo en largeur
+   condensee porte le mobilier : c'est le grotesque de kiosque du feuilleton
+   (docs/DIRECTION-ARTISTIQUE.md §3). swap evite que le premier texte attende la
+   police sur une connexion lente. */
+const policeNarration = Literata({
   subsets: ["latin"],
   weight: ["400", "600"],
+  style: ["normal", "italic"],
   display: "swap",
   variable: "--police-narration",
+});
+
+const policeMobilier = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  display: "swap",
+  variable: "--police-mobilier",
 });
 
 export const metadata: Metadata = {
@@ -29,7 +40,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={policeNarration.variable}>
+    <html
+      lang="fr"
+      className={`${policeNarration.variable} ${policeMobilier.variable}`}
+    >
       <body>{children}</body>
     </html>
   );
