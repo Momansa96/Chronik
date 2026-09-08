@@ -67,3 +67,8 @@ chronique ne sera enregistrée et toute page partagée répondra 500.
 Purger les chroniques et les événements créés pendant les essais : ils faussent les taux
 qui décideront de la suite du produit. La chronique se supprime par sa route
 (`DELETE /api/chroniques/<id>?jeton=<jeton>`), les événements directement en base.
+
+**Les deux tables, pas seulement `chroniques`.** La clé étrangère est en `on delete set
+null` : supprimer une chronique laisse ses événements derrière elle, `chronique_id` à
+`null`, et ils continuent de compter dans les taux. Purger dans la séance qui les crée —
+trois semaines plus tard, plus personne ne saura lesquels étaient des essais.
