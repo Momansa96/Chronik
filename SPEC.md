@@ -21,7 +21,7 @@ Pas de compte utilisateur, pas de plusieurs catégories actives.
 Cible : Afrique francophone, mobile, Android d'entrée de gamme, data chère et lente. Conséquences qui portent des décisions techniques réelles :
 
 - Le lien partagé s'ouvrira le plus souvent dans le **navigateur intégré de Facebook ou WhatsApp**, pas dans Chrome. C'est là qu'il faut tester.
-- Objectif de poids : **moins de 360 Ko** au premier affichage. Mesuré le 8 septembre 2026 après la refonte du front : 347 Ko sur l'accueil, 350 Ko sur `/jouer`. Le plafond a été relevé de 260 à 360 Ko en connaissance de cause, avec la direction artistique (`docs/DIRECTION-ARTISTIQUE.md`) — sur une 3G, cela reporte le premier texte de trois à six ou sept secondes environ. Ce qui contraint désormais n'est plus le code applicatif, qui pèse environ 4 Ko, mais les **polices** : 165 Ko à elles seules. Aucune ne bloque l'affichage du premier texte (`font-display: swap`).
+- Objectif de poids : **moins de 330 Ko** au premier affichage. Mesuré le 8 septembre 2026 après la refonte du front : 310 Ko sur l'accueil, 313 Ko sur `/jouer`. Le plafond a été relevé de 260 à 330 Ko en connaissance de cause, avec la direction artistique (`docs/DIRECTION-ARTISTIQUE.md`) — sur une 3G, cela reporte le premier texte de trois à six secondes environ. Ce qui contraint désormais n'est plus le code applicatif, qui pèse environ 4 Ko, mais les **polices** : 129 Ko à elles seules. Aucune ne bloque l'affichage du premier texte (`font-display: swap`).
 - Tester au moins une fois en connexion bridée (3G) sur un vrai téléphone.
 
 ## 3. Catégorie retenue pour le MVP : "Amour et trahison"
