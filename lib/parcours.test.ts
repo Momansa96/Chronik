@@ -15,19 +15,19 @@ type Intentions = {
   immersion: 0 | 1;
 };
 
-function jouer(intentions: Intentions): { etat: Etat; segments: number[] } {
+function jouer(intentions: Intentions): { etat: Etat; chapitres: number[] } {
   const { genre, posture, doute, verdict, immersion } = intentions;
   /* Le tirage vaut 0 pour un doute, 0.99 sinon : appliquerTirage compare a 0,5. */
   const tirage = doute ? 0 : 0.99;
 
   const variables: Variables = { prenom: "Ednord", genre, amour: "Chimène" };
   let etat = reducteur(ETAT_INITIAL, { type: "demarrer", variables, tirage });
-  const segments: number[] = [];
+  const chapitres: number[] = [];
 
   /* Garde-fou : un arbre mal cable bouclerait sans fin. */
   for (let pas = 0; pas < 20 && etat.etape === "histoire"; pas++) {
     const noeud = trouverNoeud(categorie, etat.noeudId);
-    segments.push(noeud.segment);
+    chapitres.push(noeud.chapitre);
 
     /* Chaque texte affiche doit se resoudre avec les variables du moment. */
     expect(() => resoudreTexte(noeud.texte, etat.etape === "histoire" ? etat.variables : variables)).not.toThrow();
@@ -48,7 +48,7 @@ function jouer(intentions: Intentions): { etat: Etat; segments: number[] } {
     etat = reducteur(etat, { type: "choisir", choix: voulu!, tirage });
   }
 
-  return { etat, segments };
+  return { etat, chapitres };
 }
 
 describe("parcours complet", () => {
@@ -82,18 +82,18 @@ describe("parcours complet", () => {
     }
   });
 
-  it("fait progresser la barre sans jamais reculer, de 1 à 5", () => {
-    const { segments } = jouer({
+  it("fait progresser les chapitres sans jamais reculer, de 1 à 5", () => {
+    const { chapitres } = jouer({
       genre: "f",
       posture: "prudence",
       doute: true,
       verdict: "rupture",
       immersion: 0,
     });
-    expect(segments[0]).toBe(1);
-    expect(segments.at(-1)).toBe(5);
-    for (let i = 1; i < segments.length; i++) {
-      expect(segments[i]).toBeGreaterThanOrEqual(segments[i - 1]);
+    expect(chapitres[0]).toBe(1);
+    expect(chapitres.at(-1)).toBe(5);
+    for (let i = 1; i < chapitres.length; i++) {
+      expect(chapitres[i]).toBeGreaterThanOrEqual(chapitres[i - 1]);
     }
   });
 

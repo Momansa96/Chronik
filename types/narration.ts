@@ -30,9 +30,15 @@ export type Choix = {
 
 export type Noeud = {
   id: string;
-  /* Position dans la barre de progression. Portee par le noeud et non deduite
-     d'un compteur : l'arbre changera, le compteur mentirait. */
-  segment: 1 | 2 | 3 | 4 | 5;
+  /* Titre affiche en tete d'episode. Ce qui fait passer le produit d'un texte a
+     un feuilleton, et ce qui rend un episode citable
+     (docs/DIRECTION-ARTISTIQUE.md §7). */
+  titre: string;
+  /* Chapitre et numero d'episode sont portes par le noeud, jamais deduits de sa
+     position : l'arbre se ramifie, un compteur deduit mentirait des qu'une
+     branche sautera un noeud. */
+  chapitre: number;
+  episode: number;
   texte: Texte;
   question?: string;
   choix?: Choix[];
@@ -53,6 +59,13 @@ export type Fin = {
 export type Categorie = {
   id: string;
   titre: string;
+  /* Un chapitre est une nuit. Le nom donne l'ambiance, le numero donne le
+     repere : un compteur seul decourage, un nom seul perd le lecteur qui
+     revient (docs/DIRECTION-ARTISTIQUE.md §7). */
+  chapitres: string[];
+  /* Nombre total d'episodes du parcours le plus long. Sert au repere
+     "EPISODE 03 / 07", donc se declare au lieu de se compter. */
+  episodes: number;
   noeudInitial: string;
   noeuds: Noeud[];
   fins: Fin[];
