@@ -8,11 +8,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
    un Android d'entree de gamme, animer des dizaines d'elements par frame fait
    chuter le rendu et le revele se voit saccade.
 
+   La cadence est dupliquee en CSS (animation-delay) : les deux valeurs doivent
+   changer ensemble, sinon les choix s'affichent avant la fin du revele. Elle est
+   basse parce qu'un episode fait desormais 300 a 500 mots : a 34 ms, le lecteur
+   attendait quinze secondes et tapait pour sauter des le deuxieme episode.
+
    Les mots sont tous inseres dans le meme rendu : une region aria-live annonce
    donc le texte complet en une fois, jamais mot par mot. L'animation est
    purement visuelle, elle ne touche pas l'arbre d'accessibilite. */
 
-const CADENCE = 34;
+const CADENCE = 14;
 const DUREE_MOT = 280;
 
 type Props = {

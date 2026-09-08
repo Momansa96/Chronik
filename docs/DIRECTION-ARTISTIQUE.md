@@ -114,7 +114,7 @@ Le texte d'un épisode s'écrit mot par mot au lieu d'apparaître d'un bloc.
 
 | Réglage | Valeur | Motif |
 |---|---|---|
-| Cadence | 34 ms par mot | Assez lent pour se sentir, assez rapide pour ne pas taxer 24 épisodes |
+| Cadence | 14 ms par mot | Réglée sur la longueur réelle d'un épisode : à 34 ms, 400 mots mettaient quatorze secondes et le lecteur sautait le révélé dès le deuxième épisode |
 | Durée par mot | 280 ms | — |
 | Effet | opacité + 0,34 em de translation verticale | Mécanique, comme une composition qui se monte |
 | Flou | **aucun** | — |
@@ -169,9 +169,9 @@ perception de lenteur qu'il ne rapporte. C'est le prix assumé du croisement.
   chapitre : trois lignes en italique, en `--craie-basse`. C'est la convention la plus
   utile héritée du feuilleton, et la seule réponse solide au lecteur qui revient deux
   jours plus tard.
-- **La reprise devient éliminatoire.** Vingt-quatre épisodes durent quinze à vingt
-  minutes ; perdre sa progression sur un rechargement était acceptable sur un parcours de
-  quatre-vingt-dix secondes, plus maintenant. Sauvegarde locale, **dans un `try/catch`** :
+- **La reprise devient éliminatoire.** Le seuil est déjà franchi : douze épisodes de 300 à
+  500 mots font dix à quinze minutes de lecture. Perdre sa progression sur un rechargement
+  était acceptable sur un parcours de quatre-vingt-dix secondes, plus maintenant. Sauvegarde locale, **dans un `try/catch`** :
   `localStorage` lève une exception en navigation privée et dans certaines webviews, et
   cette exception ne doit jamais casser l'écran en cours.
 - **Le titre d'épisode devient un champ du nœud.** Les trois éléments ci-dessus en

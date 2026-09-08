@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { amourEtTrahison as categorie } from "@/contenu/amour-et-trahison";
 import { interpoler, resoudreTexte } from "@/lib/moteur";
 import type { Choix, Noeud, Variables } from "@/types/narration";
@@ -22,6 +22,13 @@ export default function EcranHistoire({ noeud, variables, onChoisir, onAvancer }
      aucun rendu ou les choix du suivant seraient deja cliquables. */
   const [luPour, setLuPour] = useState<string | null>(null);
   const lu = luPour === noeud.id;
+
+  /* Un episode fait plusieurs ecrans de haut : sans cette remise a zero, le
+     lecteur qui a scrolle jusqu'aux boutons arrive au milieu de l'episode
+     suivant, et croit avoir saute du texte. */
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [noeud.id]);
 
   return (
     <main

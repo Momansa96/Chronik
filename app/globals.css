@@ -68,7 +68,7 @@ body {
   display: inline-block;
   white-space: pre-wrap;
   animation: mot-apparition 280ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
-  animation-delay: calc(var(--i) * 34ms);
+  animation-delay: calc(var(--i) * 14ms);
 }
 
 @keyframes mot-apparition {

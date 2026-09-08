@@ -21,7 +21,7 @@ Pas de compte utilisateur, pas de plusieurs catégories actives.
 Cible : Afrique francophone, mobile, Android d'entrée de gamme, data chère et lente. Conséquences qui portent des décisions techniques réelles :
 
 - Le lien partagé s'ouvrira le plus souvent dans le **navigateur intégré de Facebook ou WhatsApp**, pas dans Chrome. C'est là qu'il faut tester.
-- Objectif de poids : **moins de 330 Ko** au premier affichage. Mesuré le 8 septembre 2026 après la refonte du front : 310 Ko sur l'accueil, 313 Ko sur `/jouer`. Le plafond a été relevé de 260 à 330 Ko en connaissance de cause, avec la direction artistique (`docs/DIRECTION-ARTISTIQUE.md`) — sur une 3G, cela reporte le premier texte de trois à six secondes environ. Ce qui contraint désormais n'est plus le code applicatif, qui pèse environ 4 Ko, mais les **polices** : 129 Ko à elles seules. Aucune ne bloque l'affichage du premier texte (`font-display: swap`).
+- Objectif de poids : **moins de 330 Ko** au premier affichage. Mesuré le 8 septembre 2026, après la réécriture des textes au format chronique : 310 Ko sur l'accueil, **324 Ko sur `/jouer`** — les 4 800 mots de récit pèsent 18 Ko compressés, contre 7 avant. Il reste six kilo-octets sous le plafond : la prochaine catégorie ne pourra pas être chargée avec la première, elle devra arriver en `import()` séparé. Le plafond a été relevé de 260 à 330 Ko en connaissance de cause, avec la direction artistique (`docs/DIRECTION-ARTISTIQUE.md`) — sur une 3G, cela reporte le premier texte de trois à six secondes environ. Ce qui contraint désormais n'est plus le code applicatif, qui pèse environ 4 Ko, mais les **polices** : 129 Ko à elles seules. Aucune ne bloque l'affichage du premier texte (`font-display: swap`).
 - Tester au moins une fois en connexion bridée (3G) sur un vrai téléphone.
 
 ## 3. Catégorie retenue pour le MVP : "Amour et trahison"
@@ -47,109 +47,47 @@ Les autres catégories (Action, Success story, Piquant) apparaissent en grisé s
 
 ### Arbre narratif
 
-**N1 — Intro (fixe)**
+Douze épisodes, cinq chapitres (une nuit par chapitre), trois variables. **Les textes
+eux-mêmes vivent dans `contenu/amour-et-trahison.ts` et nulle part ailleurs** : les
+recopier ici garantirait qu'une des deux versions devienne fausse à la première
+réécriture. Ce qui se spécifie ici, c'est la structure — ce que chaque nœud fait, pas ce
+qu'il raconte.
 
-> Cotonou, vendredi soir. {prenom} n'avait rien prévu ce soir-là. Passer, saluer, rentrer.
->
-> Et puis il y a eu ce mariage improvisé dans la cour d'à côté. La sono trop forte, les chaises en plastique, tout le quartier debout.
->
-> C'est là que {amour} a traversé la foule. Un regard. Un seul.
->
-> {prenom} a su, à cet instant précis, que la soirée n'allait pas se passer comme prévu.
+Le format visé est celui de la chronique Facebook : **300 à 500 mots par épisode, portés
+par du dialogue**, pas un résumé de scène. Un épisode de soixante mots se lit comme un
+synopsis, et un synopsis ne se partage pas.
 
-→ N2
+| # | Nœud | Chapitre | Rôle | Suite |
+|---|---|---|---|---|
+| 1 | `intro` | 1 | Le mariage de cour, le regard. Fixe. | → 2 |
+| 2 | `posture` | 1 | **Choix A** — pose `posture` (`charme` / `prudence`) | → 3 |
+| 3 | `approche` | 1 | Le premier échange, entièrement dialogué. Varie selon `posture`. | → 4 |
+| 4 | `montee` | 2 | Trois semaines de relation. Varie selon `posture`. | → 5 |
+| 5 | `dimanche` | 2 | Le déjeuner chez la mère, et son avertissement. **Choix d'immersion**, sans variable. | → 6 |
+| 6 | `installation` | 2 | La routine qui s'installe. Fixe. | → 7 |
+| 7 | `signal` | 3 | **Tirage 50/50 de `doute`.** Le prénom sur l'écran, ou la tranquillité suspecte. | → 8 |
+| 8 | `lendemain` | 3 | Ce que le lendemain confirme ou pas. Varie selon `doute`. | → 9 |
+| 9 | `avertissement` | 4 | Rachida : « ouvre les yeux ». **Choix d'immersion**, sans variable. | → 10 |
+| 10 | `revelation` | 4 | Le secret éclate. Varie selon `doute`. | → 11 |
+| 11 | `la-nuit` | 5 | La nuit blanche avant la confrontation. Fixe. | → 12 |
+| 12 | `confrontation` | 5 | Le face-à-face. **Choix C** — pose `verdict` | → fin |
 
-**N2 — Choix A (posture)**
+Deux règles d'écriture non négociables, parce qu'elles sont invisibles à la lecture et
+coûteuses à réparer après coup :
 
-Question : "Comment {prenom} joue le coup ?"
-- "Droit au but. Le charme, assumé." → `posture = charme`
-- "Doucement. Observer d'abord." → `posture = prudence`
+- **Aucun texte n'accorde sur `{amour}`.** Son genre est l'opposé de celui du joueur et
+  n'est notable nulle part. Concrètement : jamais de pronom `il`/`elle` pour `{amour}`,
+  jamais de « je suis venu » dans sa bouche, jamais d'adjectif variable pour le qualifier.
+  Présent de narration, verbes pleins, prénom répété.
+- **La troisième personne — celle du prénom sur l'écran — n'est jamais nommée ni genrée.**
+  Un prénom fixe imposerait un genre que le parcours ne connaît pas.
 
-→ N3
+Personnages récurrents, tous de genre fixe et donc libres d'accord : **Rachida** (l'amie
+qui voit clair), **Tantine Véronique** (la voisine qui commente), **Gildas** (l'ami qui
+savait), et **la mère de {amour}**.
 
-**N3 — Montée de la relation** (texte varie selon `posture`)
 
-- Si `charme` :
-  > {prenom} n'a pas perdu de temps.
-  >
-  > Trois semaines, et ils sont de toutes les sorties. Les baptêmes, les anniversaires, les dimanches au maquis. Tout le quartier a compris.
-  >
-  > « Vous formez un beau couple hein. » {prenom} sourit. {prenom} y croit.
-
-- Si `prudence` :
-  > {prenom} a pris son temps.
-  >
-  > Des messages jusqu'à deux heures du matin. Des « tu dors ? » auxquels on répond toujours non.
-  >
-  > Personne ne sait rien. Et c'est justement ça qui rend la chose si bonne.
-
-→ N4
-
-**N4 — Événement aléatoire (50/50)**
-
-- Résultat A → `doute = true` :
-  > Un soir, chez {amour}, le téléphone se met à vibrer. Une fois. Deux fois. Six fois.
-  >
-  > {prenom} ne cherchait rien. L'écran s'allume tout seul, posé là sur la table.
-  >
-  > Un prénom. Encore. Et encore.
-  >
-  > {amour} retourne le téléphone, l'air de rien. « C'est le boulot. » À onze heures du soir.
-
-- Résultat B → `doute = false` :
-  > Les semaines passent, et rien ne cloche.
-  >
-  > {amour} appelle le matin, écrit le soir, présente {prenom} à sa mère un dimanche.
-  >
-  > {prenom} n'a jamais été aussi tranquille dans une histoire. Vraiment jamais.
-  >
-  > C'est peut-être ça, le problème.
-
-→ N5
-
-**N5 — Choix B (immersion, sans impact sur les variables)**
-
-> Rachida n'a rien demandé. Elle a juste regardé {prenom} et lâché :
->
-> « Je dis rien. Je dis juste : ouvre les yeux. »
-
-Question : "Que fait {prenom} ?"
-- "Balayer. Faire confiance."
-- "Poser des questions, mine de rien."
-
-→ N6 (les deux options mènent au même nœud)
-
-**N6 — Le secret éclate** (texte varie selon `doute`)
-
-- Si `doute = true` :
-  > Le prénom sur l'écran avait un visage.
-  >
-  > Une amie les a vus sortir d'un maquis, un mardi, en plein après-midi. Elle a pris la photo avant même de réfléchir.
-  >
-  > Six mois. Ça durait depuis six mois.
-  >
-  > Et tout le monde savait, sauf {prenom}.
-
-- Si `doute = false` :
-  > Une conversation restée ouverte. Un téléphone posé, un écran qui ne s'éteint pas assez vite.
-  >
-  > {prenom} n'a lu que trois lignes. Trois lignes ont suffi.
-  >
-  > Aucun signe, aucun soupçon, rien. {amour} avait juste été très, très [fort/forte].
-
-→ N7
-
-**N7 — Choix C (confrontation)**
-
-> {prenom} pose le téléphone. {amour} ne dit rien. Il n'y a plus rien à expliquer.
-
-Question : "Face à la vérité, que fait {prenom} ?"
-- "Pardonner. Essayer de recoller." → `verdict = pardon`
-- "Rompre. Ce soir. Définitif." → `verdict = rupture`
-
-→ N8
-
-**N8 — Fin (calculée sur `posture` × `doute` × `verdict`)**
+**Fin (calculée sur `posture` × `doute` × `verdict`)**
 
 | `posture` | `doute` | `verdict` | `fin_id` | Titre | Morale |
 |---|---|---|---|---|---|
@@ -249,7 +187,7 @@ Le risque l'est moins : un lien public qui nomme une personne réelle comme l'in
 
 ## 10. Ordre de construction
 
-1. **Écrire les huit nœuds et les huit fins.** Relecture à voix haute. C'est le vrai risque du sprint.
+1. **Écrire les douze épisodes et les huit fins.** Relecture à voix haute. C'est le vrai risque du sprint.
 2. Moteur de nœuds + écrans accueil / prénom / histoire.
 3. Écran de fin + insertion Supabase + page `/chronique/[id]`.
 4. Image OG dynamique, partage natif, CTA de retour de boucle.

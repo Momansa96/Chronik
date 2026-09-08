@@ -32,7 +32,7 @@ partagé. Tout ce qui suit en découle.
 | Image d'aperçu | `/chronique/[id]/opengraph-image`, `/opengraph-image` | Serveur (`docs/BACKEND.md` §4) |
 
 Le parcours entier (prénom → histoire → fin) vit dans **une seule route**, `/jouer`, avec
-un état local. Pas de route par nœud : une navigation par nœud ajouterait huit
+un état local. Pas de route par nœud : une navigation par nœud ajouterait douze
 allers-retours sur une connexion lente pour afficher du texte déjà présent.
 
 `/chronique/[id]` est en Server Component pour une raison précise : les métadonnées Open
@@ -60,7 +60,7 @@ type Noeud = {
   id: string
   titre: string                             // titre d'episode, affiche dans le rail
   chapitre: number                          // une nuit (docs/DIRECTION-ARTISTIQUE.md §7)
-  episode: number                           // repere "03 / 07"
+  episode: number                           // repere "03 / 12"
   texte: Texte
   question?: string
   choix?: Choix[]                           // absent = noeud de lecture simple
@@ -97,18 +97,21 @@ la règle. Un test unitaire vérifie qu'aucun texte rendu ne contient plus de `[
 ## 4. État du parcours
 
 Un `useReducer`, un objet `{ noeudCourant, variables }`. Pas de gestionnaire d'état
-externe : le parcours dure quatre-vingt-dix secondes et ne survit pas à un rechargement,
-volontairement.
+externe : le parcours ne survit pas à un rechargement, volontairement — mais cette
+décision a été prise pour un parcours de quatre-vingt-dix secondes, et elle est
+maintenant à revoir (voir plus bas).
 
 Ce qui est conservé, et uniquement ça : après création d'une chronique, l'`id` et le
 `jeton_suppression` vont dans `localStorage` pour permettre la suppression plus tard.
 **Enveloppé dans un `try/catch`** — `localStorage` peut lever une exception en navigation
 privée et dans certaines webviews, et cette exception ne doit jamais casser l'écran de fin.
 
-Ce choix tient tant que le parcours reste court. `docs/DIRECTION-ARTISTIQUE.md` §7 le dit :
+**Ce choix ne tient plus tout à fait.** `docs/DIRECTION-ARTISTIQUE.md` §7 fixait le seuil :
 au-delà d'une quinzaine de minutes de lecture, perdre sa progression sur un rechargement
-devient éliminatoire, et une reprise locale devra être ajoutée. Ce n'est pas encore le cas
-— l'histoire fait sept épisodes.
+devient éliminatoire. Depuis le passage au format chronique, l'histoire fait douze épisodes
+de 300 à 500 mots, soit dix à quinze minutes. Une sortie vers WhatsApp et un retour
+suffisent à tout perdre, et c'est exactement le geste que fait la cible. La reprise locale
+est la première chose à ajouter après cette réécriture ; elle n'y est pas encore.
 
 ## 5. Typographie et poids
 
@@ -130,14 +133,22 @@ référencés par le HTML de la page :
 |---|---|---|---|
 | Socle Next.js + React | 173,2 Ko | 176,9 Ko | incompressible |
 | Polices | 128,7 Ko | 128,7 Ko | **< 135 Ko** |
+| Textes du parcours | — | 10,3 Ko | voir ci-dessous |
 | CSS | 4,9 Ko | 4,9 Ko | < 15 Ko |
 | HTML | 3,4 Ko | 2,9 Ko | — |
-| **Total premier affichage** | **310,0 Ko** | **313,4 Ko** | **< 330 Ko** |
+| **Total premier affichage** | **310,0 Ko** | **324,0 Ko** | **< 330 Ko** |
 
-**La contrainte a changé de camp.** Le code applicatif du parcours pèse environ 4 Ko :
-`/jouer` charge 176,9 Ko de JavaScript contre 172,7 Ko mesurés sur une page vide avant la
-refonte. Le budget de 40 Ko qui pilotait toutes les décisions n'est plus le facteur
-limitant — il reste consommé au dixième.
+**La contrainte a changé deux fois de camp.** Le code applicatif du parcours pèse toujours
+environ 4 Ko : ce n'est pas lui qui a bougé. Ce sont les **textes**. Le passage au format
+chronique — douze épisodes de 300 à 500 mots, dialogués — fait passer le chunk du récit de
+7,5 Ko à 18 Ko compressés, et `/jouer` de 313 à 324 Ko.
+
+Il reste donc **six kilo-octets** sous le plafond, et la conséquence est à prendre
+maintenant plutôt qu'au moment où elle cassera : `contenu/` est importé statiquement par
+`/jouer`, donc **la deuxième catégorie ne peut pas être ajoutée au même import**. Elle
+devra arriver par `import()` dynamique, chargé après le choix de la catégorie. Un
+`import` de plus dans `lib/parcours.ts` suffirait à faire sauter le budget sans qu'aucun
+test ne le voie.
 
 Ce sont les **polices** qui coûtent, et elles seules : 37,8 Ko avant la refonte, 128,7 Ko
 après, soit la quasi-totalité de l'augmentation. Trois fichiers sont préchargés et **le
@@ -191,7 +202,7 @@ lecteur d'écran doit savoir où il en est, pas seulement voir un filet.
 
 Deux mouvements, et deux seulement.
 
-**Le révélé mot à mot** porte le texte de chaque épisode : 34 ms par mot, 280 ms par mot,
+**Le révélé mot à mot** porte le texte de chaque épisode : 14 ms par mot, 280 ms par mot,
 opacité et translation verticale, sans flou. Le découpage se fait une fois au rendu ;
 chaque mot porte son index en variable CSS et la cascade est portée par
 `animation-delay`. **Aucune boucle d'animation en JavaScript** : animer des dizaines
