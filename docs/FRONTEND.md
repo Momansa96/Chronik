@@ -129,25 +129,31 @@ référencés par le HTML de la page :
 | Poste | `/` | `/jouer` | Cible |
 |---|---|---|---|
 | Socle Next.js + React | 173,2 Ko | 176,9 Ko | incompressible |
-| Polices | 165,5 Ko | 165,5 Ko | **< 170 Ko** |
+| Polices | 128,7 Ko | 128,7 Ko | **< 135 Ko** |
 | CSS | 4,9 Ko | 4,9 Ko | < 15 Ko |
 | HTML | 3,4 Ko | 2,9 Ko | — |
-| **Total premier affichage** | **347,0 Ko** | **350,3 Ko** | **< 360 Ko** |
+| **Total premier affichage** | **310,0 Ko** | **313,4 Ko** | **< 330 Ko** |
 
 **La contrainte a changé de camp.** Le code applicatif du parcours pèse environ 4 Ko :
 `/jouer` charge 176,9 Ko de JavaScript contre 172,7 Ko mesurés sur une page vide avant la
 refonte. Le budget de 40 Ko qui pilotait toutes les décisions n'est plus le facteur
 limitant — il reste consommé au dixième.
 
-Ce sont les **polices** qui coûtent, et elles seules : 37,8 Ko avant, 165,5 Ko après, soit
-la quasi-totalité de l'augmentation. Trois fichiers sont préchargés et **le plus gros en
-pèse 88 à lui seul**. C'est donc contre ce chiffre que se pèse toute décision
+Ce sont les **polices** qui coûtent, et elles seules : 37,8 Ko avant la refonte, 128,7 Ko
+après, soit la quasi-totalité de l'augmentation. Trois fichiers sont préchargés et **le
+plus gros en pèse 88 à lui seul**. C'est donc contre ce chiffre que se pèse toute décision
 typographique, exactement comme on pesait les dépendances contre les 40 Ko applicatifs.
 
-**Réduction identifiée, non appliquée** : la graisse 600 de Literata n'est utilisée nulle
-part dans l'application — aucun `font-narration` n'est associé à une graisse forte. La
-retirer de `app/layout.tsx` économiserait un fichier. À traiter dans un commit dédié, avec
-une mesure avant et après : ce fichier documente ce qui est, pas ce qui devrait être.
+Ce chiffre a déjà servi une fois. La graisse 600 de Literata était chargée sans être
+jamais posée — aucun texte narratif n'est en gras, les titres et le mobilier étant portés
+par Archivo. La retirer a fait tomber les polices de 165,5 à 128,7 Ko, soit **36,8 Ko sur
+un plafond de 330** : une graisse inutilisée coûtait plus cher que tout le code applicatif
+du parcours.
+
+**Piste suivante, non chiffrée** : Archivo est chargée en variable sur l'axe de largeur,
+sans graisse déclarée, donc sur toute sa plage. C'est vraisemblablement le fichier de
+88 Ko. Restreindre la plage se mesure avant de se décider — l'attribution fichier par
+famille n'a pas été vérifiée, elle est déduite des tailles.
 
 **`next build` n'affiche pas les tailles** depuis le passage à Turbopack. La mesure se
 fait sur le serveur de production : lancer `next start`, extraire du HTML les `/_next/...`
