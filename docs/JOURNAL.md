@@ -12,7 +12,7 @@ pas celles qu'on suppose.
 
 ---
 
-## État au 8 septembre 2026, 09h00
+## État au 8 septembre 2026, 09h15
 
 | Section | État | Preuve |
 |---|---|---|
@@ -20,11 +20,11 @@ pas celles qu'on suppose.
 | S2 — Moteur et écrans | Livré | parcours jouable, 17 tests |
 | S3 — Base et lien | Livré et **vérifié contre la vraie base** | insertion, lecture, suppression, 30 tests |
 | S4 — Boucle de partage | Livré côté serveur, **jamais vu dans un navigateur** | images d'aperçu, métadonnées, CTA, 34 tests |
-| S5 — Terrain | **En cours** | déploiement vivant, poids mesurés, mesure de boucle corrigée |
+| S5 — Terrain | **En cours** | chaîne complète vérifiée **en production**, poids mesurés |
 
-**Bloqué chez Ednord :** les variables Supabase à déclarer sur Vercel (sans elles, aucune
-chronique ne s'enregistre en production), le test sur un vrai téléphone, la relecture des
-textes à voix haute.
+**Bloqué chez Ednord :** le test sur un vrai téléphone dans les webviews de WhatsApp et
+Facebook — la dernière chose que personne d'autre ne peut faire — et la relecture des textes
+à voix haute.
 
 **Décidé le 8 septembre :** la réinitialisation du mot de passe PostgreSQL est reportée à
 la fin du projet. Le risque est assumé et connu — il ne disparaît pas d'être reporté.
@@ -295,6 +295,31 @@ Conclusion : `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` ne sont pas déclaré
 fausses) dans Vercel. Conséquence concrète : aucune chronique ne s'enregistre, l'écran de
 fin affiche son message d'échec, et toute page partagée répond 500. **Le test terrain n'a
 aucun sens tant que ce n'est pas réglé** — c'est la première ligne de `docs/TEST-TERRAIN.md`.
+
+**Réglé à 09h10** par Ednord ; la sonde rend `404`. Vérification complète ci-dessous.
+
+### La chaîne entière, vérifiée en production
+
+Une chronique créée par l'API de production, `JYQ3F8V7` :
+
+| Vérification | Résultat |
+|---|---|
+| Insertion | `201`, identifiant rendu |
+| Fin recalculée serveur | le `fin_id` mensonger envoyé par le client est ignoré — « La rupture au grand jour » |
+| Page partagée | `200`, `noindex, nofollow` |
+| Image d'aperçu | `200`, prénom et titre corrects, `max-age=31536000, immutable` |
+| Vue du robot Facebook | `og:title`, `og:description`, `og:url`, `og:image` absolus et complets |
+| CTA | `/jouer?depuis=JYQ3F8V7` |
+| Les quatre événements | `fin_atteinte`, `lecture_partagee`, `demarrage`, `partage_clique` — tous en base |
+| Retour de boucle | le `demarrage` porte bien sa chronique d'origine : la conversion est mesurable |
+| Poids de la page partagée | **227,6 Ko**, dont environ 13 Ko de code applicatif |
+
+Le budget est tenu sur les trois pages : accueil 222,9 Ko, `/jouer` 225,4 Ko, page partagée
+227,6 Ko — plafond à 260 Ko.
+
+**Ce qui reste, et qui ne se prouve pas en `curl` :** l'aperçu réel dans WhatsApp et
+Facebook, le parcours dans un navigateur intégré, et l'apparence des écrans, que personne
+n'a encore vue. `docs/TEST-TERRAIN.md` déroule tout cela.
 
 ### Poids mesurés en production
 
