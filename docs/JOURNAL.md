@@ -79,12 +79,8 @@ tombent si l'un des deux est oublié.
   calculer. L'écran de pause ne propose donc pas de lien — la boucle de partage, qui est
   le cœur du sprint (`SPEC.md` §2), ne redevient vivante qu'avec le chapitre 7. C'est un
   vrai coût du feuilleton, pas un oubli.
-- **La migration `002` est destructive et n'a pas été jouée.** Elle supprime les
-  chroniques existantes — leurs `fin_id` désignent des fins qui n'existent plus, la page
-  `/chronique/[id]` lèverait à chaque ouverture. Elle attend un accord explicite d'Ednord
-  avant d'être passée dans l'éditeur SQL Supabase.
 - Nouvel événement `pause_atteinte` : le seul indicateur qui dise si une chronique
-  publiée en plusieurs fois retient. Il est dans la migration `002` aussi.
+  publiée en plusieurs fois retient. Il fait partie de la migration `002`.
 
 ### Les chapitres à venir, en Markdown relisible
 
@@ -163,6 +159,35 @@ système. C'est assumé : l'alternative était d'ajouter une bibliothèque d'ima
 pour redimensionner six fichiers une fois par an. Les icônes sont versionnées ; le script
 ne sert qu'à les refaire si le logo change.
 
+
+### La migration 002, jouée et vérifiée
+
+Passée dans l'éditeur SQL Supabase par Ednord le 11 septembre. Elle était destructive à
+dessein : les cinq chroniques en base portaient des `fin_id` désignant des fins qui
+n'existent plus, `/chronique/[id]` aurait levé à chaque ouverture. Ce sont celles que
+l'entrée du 8 septembre marquait déjà « à purger après le test terrain ».
+
+L'agent n'a pas exécuté la migration lui-même : la commande a été refusée, s'agissant
+d'une suppression en production. Bien vu — la décision revenait à un humain.
+
+État constaté après coup, par lecture de la base et non sur parole :
+
+- `chroniques` : **0 ligne**. Les cinq sont parties.
+- `evenements` : **17 lignes**, toutes conservées. Le `chronique_id` est passé à `NULL`
+  tout seul (`on delete set null`), le dénominateur des taux est donc intact.
+- La colonne `appui` répond, l'ancienne `doute` ne répond plus.
+
+Et surtout, l'essai qui prouve que la migration sert à quelque chose, plutôt qu'à
+paraître passée : une insertion `pause_atteinte` renvoie **201**, alors qu'elle était
+rejetée avant. Un type inventé renvoie toujours **400** — la contrainte a été élargie, pas
+supprimée. La ligne de test a été retirée, la base est revenue à dix-sept événements. Sans
+ce second contrôle, on aurait pu confondre « contrainte élargie » et « contrainte
+tombée ».
+
+À savoir : la migration ayant été passée à la main, la table d'historique de Supabase n'en
+sait rien. `supabase migration list` continuera d'afficher 001 et 002 comme non
+appliquées. C'était déjà le cas de 001, posée à la main elle aussi. Ce n'est pas une
+alerte, c'est un décalage à connaître avant de faire confiance à cette commande.
 
 ### Vérifié dans ce tour
 
