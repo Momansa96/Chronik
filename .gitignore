@@ -45,3 +45,8 @@ next-env.d.ts
 
 # ide
 .idea/
+
+# Etat local de la CLI Supabase : reference de projet, URL du pooler, versions
+# des services. Rien qui doive etre partage, et le fichier pooler-url est le
+# genre d'endroit ou une chaine de connexion finit par apparaitre.
+supabase/.temp/
