@@ -109,7 +109,7 @@ Node sur le `.ts` importé. Ça changerait la résolution de modules de tout le 
 commencer par les fichiers de configuration de Next. Le motif est consigné en tête du
 script, pour que personne ne le « corrige » plus tard.
 
-### Identité visuelle : un logo orphelin, aucun favicon
+### Identité visuelle : ce qui manquait
 
 Constaté en vérifiant, pas supposé :
 
@@ -126,8 +126,42 @@ Ce que ça coûte, vu la cible : le lien partagé s'ouvre dans les webviews de W
 Facebook, où l'icône du site est un des rares signaux de sérieux avant le clic. Et un
 produit qui se présente comme installable sans manifeste ne s'installe pas.
 
-Rien n'a été créé : le logo est un JPEG sans transparence, et dériver des icônes demande
-de trancher les formats, les tailles et la couleur de thème. À faire avant le lancement.
+### Icônes et manifeste dérivés du logo
+
+Fait dans la foulée. `scripts/fabriquer-icones.py` produit `app/icon.png`,
+`app/apple-icon.png`, `app/favicon.ico` et les trois icônes du manifeste depuis
+`public/logo.jpeg` — qui n'est donc plus orphelin, il est devenu la source.
+
+Trois choses que le JPEG imposait, et qui ne se devinent pas :
+
+- **Le logo a des coins blancs.** Le carré arrondi est posé sur du blanc, sans
+  transparence. Tel quel, l'icône montrait quatre coins blancs sur toute surface sombre,
+  et les plateformes qui arrondissent d'elles-mêmes auraient arrondi un carré déjà
+  arrondi. Les coins sont donc remplis pour obtenir un carré plein bord à bord.
+- **Un remplissage à plat ne marchait pas.** Le bordeaux n'est pas uniforme : une couleur
+  constante laissait un liseré en arc, plus voyant que le problème qu'il corrigeait. Le
+  script prolonge le bord — pour un pixel hors de la forme, il reprend la couleur du
+  pixel frontière dans la même direction. La jointure disparaît.
+- **L'icône maskable est une image à part**, réduite à 72 % sur fond plein. Android rogne
+  jusqu'à 20 % du bord : réutiliser l'icône pleine aurait coupé le livre.
+
+Incident : le build échouait sur `Format error decoding Ico: The PNG is not in RGBA
+format`. Next refuse un `.ico` dont les images ne sont pas en RGBA, alors que les miennes
+étaient en RGB. Un canal alpha entièrement opaque a été ajouté — inutile visuellement,
+indispensable au décodeur.
+
+**Poids.** L'icône d'onglet est téléchargée par tout le monde. En 512 elle pesait 120 Ko,
+soit un tiers du budget de premier affichage pour une vignette de seize pixels ; en 192,
+encore 26. Elle est à **96 (8,7 Ko)**, ce qui reste net à 32 points sur un écran à trois
+fois la densité, et l'écran d'accueil ne passe pas par là — il lit le manifeste, qui
+porte ses propres tailles. Le `favicon.ico` fait 5,5 Ko pour trois tailles.
+
+Le premier affichage est inchangé : 310 Ko sur l'accueil, 324 Ko sur `/jouer`.
+
+Le script ne tourne que sur macOS — le rééchantillonnage passe par `sips`, livré avec le
+système. C'est assumé : l'alternative était d'ajouter une bibliothèque d'images au projet
+pour redimensionner six fichiers une fois par an. Les icônes sont versionnées ; le script
+ne sert qu'à les refaire si le logo change.
 
 
 ### Vérifié dans ce tour
@@ -140,7 +174,10 @@ Le mode `--verifier` de l'export a été éprouvé dans les deux sens : code 1 s
 document modifié à la main, code 0 après régénération.
 
 L'absence de favicon et de manifeste a été constatée par recherche dans `app/`, `public/`
-et les métadonnées, pas déduite de la mémoire.
+et les métadonnées, pas déduite de la mémoire. Après correction, les balises servies ont
+été relues sur `next start` : `<meta name="theme-color">`, `<link rel="manifest">`,
+`<link rel="icon">` en 48 et 96, `<link rel="apple-touch-icon">` en 180. Les sept URL
+(icônes et manifeste) répondent en 200, et le manifeste a été relu.
 
 **Pas vérifié :** rien n'a été ouvert dans un navigateur — l'extension Chrome n'a pas
 répondu, deux tentatives. La definition of done du dépôt n'est donc pas atteinte pour

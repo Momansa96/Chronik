@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Literata } from "next/font/google";
 import { origineSite } from "@/lib/site";
 import "./globals.css";
@@ -40,6 +40,14 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image" },
+};
+
+/* Colore la barre du navigateur sur Android, y compris dans les webviews de
+   WhatsApp et Facebook ou arrive la plupart du trafic : sans elle, une bande
+   claire surmonte un fond de nuit. Meme valeur que le manifeste et que le corps
+   de la page, sinon la bascule se voit. */
+export const viewport: Viewport = {
+  themeColor: "#0f0d0c",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
