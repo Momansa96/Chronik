@@ -86,14 +86,65 @@ tombent si l'un des deux est oublié.
 - Nouvel événement `pause_atteinte` : le seul indicateur qui dise si une chronique
   publiée en plusieurs fois retient. Il est dans la migration `002` aussi.
 
+### Les chapitres à venir, en Markdown relisible
+
+`contenu/le-poids-d-un-mariage-suite.ts` est écrit pour le moteur : chaînes
+concaténées, sauts de ligne échappés, embranchements imbriqués. Personne ne relit
+dix-huit épisodes dans cette forme, et ces textes doivent être relus avant d'être
+publiés.
+
+`docs/CHAPITRES_A_VENIR.md` est donc **généré**, jamais recopié — `npm run chapitres`.
+Un Markdown écrit à la main aurait été une seconde version des mêmes textes, et de deux
+versions il y en a toujours une qu'on corrige et une qu'on oublie : la relecture aurait
+alors porté sur un texte que le moteur n'affiche plus. `node
+scripts/exporter-chapitres.mjs --verifier` sort en 1 quand le document a pris du retard,
+au lieu de laisser croire qu'il est à jour — testé dans les deux sens.
+
+Les marqueurs `{prenom}`, `[m/f]` et `<m/f>` sont laissés en place : ce sont eux qu'une
+relecture doit vérifier. Les résoudre pour un joueur imaginaire cacherait précisément les
+accords à contrôler.
+
+Écarté : ajouter `"type": "module"` au `package.json` pour faire taire l'avertissement de
+Node sur le `.ts` importé. Ça changerait la résolution de modules de tout le projet, à
+commencer par les fichiers de configuration de Next. Le motif est consigné en tête du
+script, pour que personne ne le « corrige » plus tard.
+
+### Identité visuelle : un logo orphelin, aucun favicon
+
+Constaté en vérifiant, pas supposé :
+
+- **`public/logo.jpeg` existe** — 1024 × 1024, 69 Ko, un livre ouvert dont les pages
+  portent un arbre à embranchements et un C. Il colle au produit.
+- **Il n'est référencé nulle part.** Aucun `<Image>`, aucun `icons` dans les métadonnées,
+  aucune balise. Soixante-neuf kilo-octets versionnés que personne ne sert.
+- **Aucun favicon.** Ni `app/icon.png`, ni `app/favicon.ico`, ni `app/apple-icon.png`.
+  L'onglet du navigateur affiche l'icône par défaut.
+- **Aucun manifeste**, alors que le produit se décrit comme une PWA. Pas d'installation
+  sur l'écran d'accueil, pas d'icône, pas de couleur de thème.
+
+Ce que ça coûte, vu la cible : le lien partagé s'ouvre dans les webviews de WhatsApp et
+Facebook, où l'icône du site est un des rares signaux de sérieux avant le clic. Et un
+produit qui se présente comme installable sans manifeste ne s'installe pas.
+
+Rien n'a été créé : le logo est un JPEG sans transparence, et dériver des icônes demande
+de trancher les formats, les tailles et la couleur de thème. À faire avant le lancement.
+
+
 ### Vérifié dans ce tour
 
 `npx vitest run` → 48 tests, 5 fichiers, tout passe. `npx next build` → succès.
 `npx eslint .` → aucun avertissement. Poids mesurés sur `next start`, en octets
 transférés : accueil 310 Ko, `/jouer` 324 Ko.
 
-**Pas vérifié :** rien n'a été ouvert dans un navigateur. Les textes n'ont pas été relus
-à voix haute par un humain.
+Le mode `--verifier` de l'export a été éprouvé dans les deux sens : code 1 sur un
+document modifié à la main, code 0 après régénération.
+
+L'absence de favicon et de manifeste a été constatée par recherche dans `app/`, `public/`
+et les métadonnées, pas déduite de la mémoire.
+
+**Pas vérifié :** rien n'a été ouvert dans un navigateur — l'extension Chrome n'a pas
+répondu, deux tentatives. La definition of done du dépôt n'est donc pas atteinte pour
+cette livraison. Les textes n'ont pas été relus à voix haute par un humain.
 
 ---
 
