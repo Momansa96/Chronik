@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "chapitres": "node scripts/exporter-chapitres.mjs"
   },
   "dependencies": {
     "next": "16.3.4",
