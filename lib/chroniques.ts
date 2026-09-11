@@ -10,7 +10,7 @@ export type Chronique = {
   genre: Genre;
   amour: string;
   posture: Posture;
-  doute: boolean;
+  appui: boolean;
   verdict: Verdict;
   fin_id: string;
 };
@@ -30,7 +30,7 @@ export async function creerChronique(
       amour: entree.amour,
       amour_saisi: entree.amourSaisi,
       posture: entree.posture,
-      doute: entree.doute,
+      appui: entree.appui,
       verdict: entree.verdict,
       fin_id: entree.finId,
       jeton_suppression: jeton,
@@ -42,7 +42,7 @@ export async function creerChronique(
 
 export async function lireChronique(id: string): Promise<Chronique | null> {
   const reponse = await requete(
-    `chroniques?id=eq.${encodeURIComponent(id)}&select=id,prenom,genre,amour,posture,doute,verdict,fin_id`,
+    `chroniques?id=eq.${encodeURIComponent(id)}&select=id,prenom,genre,amour,posture,appui,verdict,fin_id`,
     { methode: "GET" },
   );
   const lignes = (await reponse.json()) as Chronique[];
@@ -88,7 +88,7 @@ export function variablesDe(chronique: Chronique): Variables {
     genre: chronique.genre,
     amour: chronique.amour,
     posture: chronique.posture,
-    doute: chronique.doute,
+    appui: chronique.appui,
     verdict: chronique.verdict,
   };
 }

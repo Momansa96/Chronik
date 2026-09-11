@@ -6,14 +6,6 @@
    le chiffre donne le repere. Un compteur seul decourage, un nom seul perd le
    lecteur qui revient. */
 
-const NUITS = [
-  "Première nuit",
-  "Deuxième nuit",
-  "Troisième nuit",
-  "Quatrième nuit",
-  "Cinquième nuit",
-];
-
 type Props = {
   chapitre: number;
   nomChapitre: string;
@@ -51,7 +43,7 @@ export default function RailEpisode({
         </span>
 
         <span className="text-right font-mobilier text-[10px] uppercase leading-[1.5] tracking-[0.18em] text-craie-basse">
-          {NUITS[chapitre - 1] ?? `Nuit ${chapitre}`}
+          {`Chapitre ${chapitre}`}
           <span className="block text-[color:var(--encre)]">{nomChapitre}</span>
         </span>
       </div>

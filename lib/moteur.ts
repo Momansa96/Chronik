@@ -13,36 +13,57 @@ import type {
 /* Le moteur ne connait aucun texte : il ne sait que resoudre, interpoler et
    avancer. Tout ce qui se lit vit dans contenu/. */
 
-const MARQUEURS = /\{(prenom|amour)\}|\[([^/\]]+)\/([^/\]]+)\]/g;
+const MARQUEURS =
+  /\{(prenom|amour)\}|\[([^/\]]*)\/([^/\]]*)\]|<([^/>]*)\/([^/>]*)>/g;
 
-/* Remplace {prenom}, {amour} et les accords [masculin/feminin].
-   L'accord porte toujours sur le joueur, jamais sur {amour} : son genre est
-   l'oppose de celui du joueur (contenu/amour-et-trahison.ts). */
+/* Remplace {prenom}, {amour} et les deux notations d'accord.
+
+   Deux notations, parce qu'une seule obligeait a inverser mentalement l'ordre
+   des variantes des qu'on parlait de l'epoux, et qu'une inversion mentale finit
+   toujours par etre oubliee quelque part :
+
+   - [masculin/feminin] accorde sur le JOUEUR  — « je suis [pret/prete] »
+     Une variante peut etre vide : « reveille[/e] » donne reveille ou reveillee.
+   - <masculin/feminin> accorde sur {amour}    — « <il/elle> ne repond pas »
+
+   Le genre de {amour} est toujours l'oppose de celui du joueur : il n'est donc
+   pas stocke, il se deduit. Une scene qui differe par plus qu'un accord ne
+   passe pas par ces notations mais par `selon: "genre"`. */
 export function interpoler(texte: string, variables: Variables): string {
-  return texte.replace(MARQUEURS, (_, cle, masculin, feminin) => {
-    if (cle === "prenom") return variables.prenom;
-    if (cle === "amour") return variables.amour;
-    return variables.genre === "h" ? masculin : feminin;
-  });
+  const joueurMasculin = variables.genre === "h";
+  return texte.replace(
+    MARQUEURS,
+    (_, cle, joueurM, joueurF, amourM, amourF) => {
+      if (cle === "prenom") return variables.prenom;
+      if (cle === "amour") return variables.amour;
+      if (joueurM !== undefined) return joueurMasculin ? joueurM : joueurF;
+      return joueurMasculin ? amourF : amourM;
+    },
+  );
 }
 
-/* Un texte declare sa dependance a une variable ; le moteur la resout ici.
+/* Un texte declare sa dependance a une variable ; le moteur la resout ici, en
+   descendant tant que la forme reste un embranchement.
    Une variable manquante est une erreur de parcours, pas un cas a rattraper :
    afficher la mauvaise branche serait pire que de tomber. */
 export function resoudreTexte(texte: Texte, variables: Variables): string {
   if (typeof texte === "string") return interpoler(texte, variables);
 
+  if (texte.selon === "genre") {
+    return resoudreTexte(texte.cas[variables.genre], variables);
+  }
+
   if (texte.selon === "posture") {
     if (!variables.posture) {
       throw new Error("resoudreTexte : posture attendue mais non posee");
     }
-    return interpoler(texte.cas[variables.posture], variables);
+    return resoudreTexte(texte.cas[variables.posture], variables);
   }
 
-  if (variables.doute === undefined) {
-    throw new Error("resoudreTexte : doute attendu mais non tire");
+  if (variables.appui === undefined) {
+    throw new Error("resoudreTexte : appui attendu mais non tire");
   }
-  return interpoler(texte.cas[variables.doute ? "oui" : "non"], variables);
+  return resoudreTexte(texte.cas[variables.appui ? "oui" : "non"], variables);
 }
 
 export function trouverNoeud(categorie: Categorie, id: string): Noeud {
@@ -55,18 +76,18 @@ export function trouverNoeud(categorie: Categorie, id: string): Noeud {
    pour recalculer fin_id (docs/BACKEND.md §3) : aucune divergence possible. */
 export function calculerFinId(
   posture: Posture,
-  doute: boolean,
+  appui: boolean,
   verdict: Verdict,
 ): string {
-  return `${posture}_${doute ? "doute" : "serein"}_${verdict}`;
+  return `${posture}_${appui ? "appui" : "solitude"}_${verdict}`;
 }
 
 export function trouverFin(categorie: Categorie, variables: Variables): Fin {
-  const { posture, doute, verdict } = variables;
-  if (!posture || doute === undefined || !verdict) {
+  const { posture, appui, verdict } = variables;
+  if (!posture || appui === undefined || !verdict) {
     throw new Error("trouverFin : parcours incomplet");
   }
-  const id = calculerFinId(posture, doute, verdict);
+  const id = calculerFinId(posture, appui, verdict);
   const fin = categorie.fins.find((f) => f.id === id);
   if (!fin) throw new Error(`trouverFin : fin inconnue "${id}"`);
   return fin;
@@ -85,7 +106,7 @@ export function tirerAmour(
   return pool[Math.floor(alea() * pool.length)];
 }
 
-export function tirerDoute(alea: Alea = Math.random): boolean {
+export function tirerAppui(alea: Alea = Math.random): boolean {
   return alea() < 0.5;
 }
 
@@ -96,8 +117,8 @@ export function appliquerTirage(
   variables: Variables,
   alea: Alea = Math.random,
 ): Variables {
-  if (noeud.tirage !== "doute" || variables.doute !== undefined) return variables;
-  return { ...variables, doute: tirerDoute(alea) };
+  if (noeud.tirage !== "appui" || variables.appui !== undefined) return variables;
+  return { ...variables, appui: tirerAppui(alea) };
 }
 
 export function appliquerChoix(variables: Variables, choix: Choix): Variables {

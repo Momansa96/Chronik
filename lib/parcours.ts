@@ -1,4 +1,4 @@
-import { amourEtTrahison as categorie } from "@/contenu/amour-et-trahison";
+import { poidsDuMariage as categorie } from "@/contenu/le-poids-d-un-mariage";
 import { appliquerChoix, appliquerTirage, trouverNoeud } from "@/lib/moteur";
 import type { Choix, Variables } from "@/types/narration";
 
@@ -8,6 +8,7 @@ import type { Choix, Variables } from "@/types/narration";
 export type Etat =
   | { etape: "prenom" }
   | { etape: "histoire"; noeudId: string; variables: Variables }
+  | { etape: "pause"; variables: Variables }
   | { etape: "fin"; variables: Variables };
 
 /* Les tirages sont faits par l'appelant et passes dans l'action : le reducteur
@@ -19,6 +20,13 @@ export type Action =
   | { type: "recommencer" };
 
 export const ETAT_INITIAL: Etat = { etape: "prenom" };
+
+/* Se lit sur le noeud qu'on quitte, jamais sur celui ou l'on va : celui-la
+   n'existe pas encore dans le bundle, et l'y chercher confondrait « pas encore
+   publie » avec « identifiant faux ». */
+function aAtteintLaBorne(noeudId: string): boolean {
+  return categorie.livraison.derniers.includes(noeudId);
+}
 
 function entrer(noeudId: string, variables: Variables, tirage: number): Etat {
   if (noeudId === "fin") return { etape: "fin", variables };
@@ -37,6 +45,7 @@ export function reducteur(etat: Etat, action: Action): Etat {
 
     case "choisir":
       if (etat.etape !== "histoire") return etat;
+      if (aAtteintLaBorne(etat.noeudId)) return { etape: "pause", variables: etat.variables };
       return entrer(
         action.choix.suivant,
         appliquerChoix(etat.variables, action.choix),
@@ -45,6 +54,7 @@ export function reducteur(etat: Etat, action: Action): Etat {
 
     case "avancer": {
       if (etat.etape !== "histoire") return etat;
+      if (aAtteintLaBorne(etat.noeudId)) return { etape: "pause", variables: etat.variables };
       const suivant = trouverNoeud(categorie, etat.noeudId).suivant;
       if (!suivant) return etat;
       return entrer(suivant, etat.variables, action.tirage);

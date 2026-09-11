@@ -12,6 +12,91 @@ pas celles qu'on suppose.
 
 ---
 
+## 11 septembre 2026 — nouvelle histoire, livrée en feuilleton
+
+**Ce qui change.** « Amour et trahison » (12 épisodes) est remplacée par « Le poids d'un
+mariage » (25 épisodes, 7 chapitres), adaptée d'une chronique Facebook fournie par
+Ednord. Le moteur ne change pas de principe ; ce sont les variables, la forme des textes
+et le mode de livraison qui changent.
+
+**Quatre arbitrages d'Ednord**, dans l'ordre où ils ont été pris :
+
+1. `{prenom}` remplace l'héroïne — le lecteur est l'époux trahi, à la première personne.
+2. On garde les embranchements et les huit fins, greffés sur cette trame.
+3. Le sélecteur de genre est conservé, donc **une version masculine complète est
+   écrite** : le coût (volume doublé) a été signalé avant, pas après.
+4. Livraison **chapitre par chapitre** : chapitres 1 et 2 en production, pause de
+   suspense à la fin du chapitre 2 pour faire revenir le lendemain.
+
+**Le miroir masculin ne se fait pas par accord.** Transposer les coups de ceinture à une
+épouse qui fouette son mari bascule dans un autre registre et casse le chapitre 4. Côté
+masculin, c'est donc l'épouse qui rapporte l'argent, le joueur est le parent au foyer
+dépendant, et la violence est économique et publique. Le piège reste identique — pas
+d'argent, pas de travail, trois enfants — donc la sortie du chapitre 6 fonctionne sans
+retouche.
+
+**Deux notations d'accord au lieu d'une.** `[m/f]` accorde sur le joueur, `<m/f>` sur
+l'époux. La raison est bête et décisive : avec une seule notation, parler de l'époux
+obligeait à inverser mentalement l'ordre des variantes à chaque fois, et une inversion
+mentale finit par être oubliée. Elle l'a été une dizaine de fois pendant l'écriture,
+toutes rattrapées à la relecture — ce qui prouve surtout qu'on ne peut pas compter
+dessus. Le test qui interdit tout `{}`, `[]` ou `<>` dans le rendu couvre maintenant les
+25 épisodes × 2 genres × 8 combinaisons.
+
+### Incidents
+
+**Un épisode sauté pendant deux heures.** `l-hotel` (10) pointait sur `la-promesse` (12)
+au lieu de `dalanda-devine` (11), parce que l'épisode 11 a été inséré après coup sans
+rebrancher le précédent. Aucun test ne le voyait : le parcours atteignait quand même une
+fin, et le contrôle de progression des épisodes ne tournait que sur la plage publiée.
+Trouvé en relisant le câblage à la main pour rédiger la table de `SPEC.md`. Corrigé, et
+un test d'atteignabilité ajouté — il échoue désormais dès qu'un nœud n'est sur aucun
+chemin.
+
+**La borne de livraison se lisait du mauvais côté.** Premier jet : le parcours regardait
+le chapitre du nœud *d'arrivée* pour décider de basculer sur la pause. Ça marchait tant
+que tout le récit était dans le même fichier ; dès que les chapitres non publiés en sont
+sortis, le nœud d'arrivée n'existait plus et `trouverNoeud` levait « nœud inconnu » au
+milieu du récit. La tentation était de traiter « nœud introuvable » comme « pas encore
+publié » — ce qui aurait transformé toute faute de frappe dans un `suivant` en pause
+silencieuse. La frontière est donc **déclarée** (`livraison.derniers`), lue sur le nœud
+qu'on quitte, et un test vérifie qu'elle décrit exactement les nœuds qui sortent de la
+plage publiée.
+
+**346 Ko au premier build, seize au-dessus du plafond.** Les 25 épisodes partaient dans
+le bundle dans les deux genres, alors que 7 sont jouables. Un tableau de données ne se
+secoue pas à la compilation : les chapitres 3 à 7 vivent donc dans
+`contenu/le-poids-d-un-mariage-suite.ts`, que l'application n'importe pas et que seuls
+les tests lisent. Retour à **324 Ko** — le chiffre d'avant, pour un récit trois fois et
+demie plus long. Contrepartie assumée : publier un chapitre demande deux gestes
+solidaires (déplacer le bloc, bouger les deux nombres de `livraison`), et trois tests
+tombent si l'un des deux est oublié.
+
+### Conséquences à ne pas oublier
+
+- **Aucune chronique n'est enregistrée ni partageable dans cette livraison.** `appui` et
+  `verdict` ne sont pas posés avant les chapitres 5 et 7 : il n'existe pas de `fin_id` à
+  calculer. L'écran de pause ne propose donc pas de lien — la boucle de partage, qui est
+  le cœur du sprint (`SPEC.md` §2), ne redevient vivante qu'avec le chapitre 7. C'est un
+  vrai coût du feuilleton, pas un oubli.
+- **La migration `002` est destructive et n'a pas été jouée.** Elle supprime les
+  chroniques existantes — leurs `fin_id` désignent des fins qui n'existent plus, la page
+  `/chronique/[id]` lèverait à chaque ouverture. Elle attend un accord explicite d'Ednord
+  avant d'être passée dans l'éditeur SQL Supabase.
+- Nouvel événement `pause_atteinte` : le seul indicateur qui dise si une chronique
+  publiée en plusieurs fois retient. Il est dans la migration `002` aussi.
+
+### Vérifié dans ce tour
+
+`npx vitest run` → 48 tests, 5 fichiers, tout passe. `npx next build` → succès.
+`npx eslint .` → aucun avertissement. Poids mesurés sur `next start`, en octets
+transférés : accueil 310 Ko, `/jouer` 324 Ko.
+
+**Pas vérifié :** rien n'a été ouvert dans un navigateur. Les textes n'ont pas été relus
+à voix haute par un humain.
+
+---
+
 ## État au 8 septembre 2026, 09h30
 
 | Section | État | Preuve |

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { amourEtTrahison as categorie } from "@/contenu/amour-et-trahison";
-import { interpoler, trouverFin } from "@/lib/moteur";
+import { poidsDuMariage as categorie } from "@/contenu/le-poids-d-un-mariage";
+import { interpoler, resoudreTexte, trouverFin } from "@/lib/moteur";
 import type { Variables } from "@/types/narration";
 import BoutonPartage from "./BoutonPartage";
 import ReveleTexte from "./ReveleTexte";
@@ -91,13 +91,19 @@ export default function EcranFin({ variables, amourSaisi, onRecommencer }: Props
         </div>
 
         <ReveleTexte
-          texte={interpoler(fin.texte, variables)}
+          texte={resoudreTexte(fin.texte, variables)}
           onFini={() => setLu(true)}
           className="flex flex-col gap-4 font-narration text-[17px] leading-[1.68]"
         />
 
         <p className="border-t border-craie/20 pt-5 font-narration text-[17px] italic leading-[1.6] text-craie-basse">
-          {interpoler(fin.morale, variables)}
+          {resoudreTexte(fin.morale, variables)}
+        </p>
+
+        {/* Une chronique qui met en scene des violences et n'indique aucun
+            recours laisse le lecteur concerne sans rien. */}
+        <p className="font-narration text-[13.5px] leading-relaxed text-craie-basse">
+          {categorie.aide}
         </p>
       </div>
 

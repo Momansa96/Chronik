@@ -21,12 +21,36 @@ Pas de compte utilisateur, pas de plusieurs catégories actives.
 Cible : Afrique francophone, mobile, Android d'entrée de gamme, data chère et lente. Conséquences qui portent des décisions techniques réelles :
 
 - Le lien partagé s'ouvrira le plus souvent dans le **navigateur intégré de Facebook ou WhatsApp**, pas dans Chrome. C'est là qu'il faut tester.
-- Objectif de poids : **moins de 330 Ko** au premier affichage. Mesuré le 8 septembre 2026, après la réécriture des textes au format chronique : 310 Ko sur l'accueil, **324 Ko sur `/jouer`** — les 4 800 mots de récit pèsent 18 Ko compressés, contre 7 avant. Il reste six kilo-octets sous le plafond : la prochaine catégorie ne pourra pas être chargée avec la première, elle devra arriver en `import()` séparé. Le plafond a été relevé de 260 à 330 Ko en connaissance de cause, avec la direction artistique (`docs/DIRECTION-ARTISTIQUE.md`) — sur une 3G, cela reporte le premier texte de trois à six secondes environ. Ce qui contraint désormais n'est plus le code applicatif, qui pèse environ 4 Ko, mais les **polices** : 129 Ko à elles seules. Aucune ne bloque l'affichage du premier texte (`font-display: swap`).
+- Objectif de poids : **moins de 330 Ko** au premier affichage. Mesuré le 11 septembre 2026, après le passage à « Le poids d'un mariage » : 310 Ko sur l'accueil, **324 Ko sur `/jouer`**. Le récit est trois fois et demie plus long qu'avant et pèse le même poids, pour une seule raison : seuls les chapitres publiés partent dans le bundle (SPEC §3, *Livraison en feuilleton*). Sans ce découpage, `/jouer` faisait 346 Ko — seize au-dessus du plafond, pour dix-huit épisodes que personne ne pouvait encore lire. Ce qui contraint n'est toujours pas le code applicatif mais les **polices** : 129 Ko à elles seules, dont aucune ne bloque l'affichage du premier texte (`font-display: swap`).
 - Tester au moins une fois en connexion bridée (3G) sur un vrai téléphone.
 
-## 3. Catégorie retenue pour le MVP : "Amour et trahison"
+## 3. Catégorie retenue pour le MVP : "Le poids d'un mariage"
 
 Les autres catégories (Action, Success story, Piquant) apparaissent en grisé sur l'écran d'accueil avec la mention "Bientôt" — visibles mais non cliquables.
+
+Abidjan. Un couple, trois enfants en cinq ans, un anniversaire oublié et une carte
+d'hôtel qui tombe d'une poche. Le lecteur est l'époux trahi, du premier matin jusqu'à
+six ans plus tard.
+
+### Livraison en feuilleton
+
+**Le récit entier est écrit — 25 épisodes, 7 chapitres — mais il se publie chapitre par
+chapitre.** C'est ce qui fait revenir le lendemain, et c'est la seule raison d'être de la
+pause : elle n'est pas une fin, c'est un rendez-vous.
+
+La borne est une donnée, pas du code : `livraison` dans
+`contenu/le-poids-d-un-mariage.ts` déclare le dernier chapitre publié, le nombre
+d'épisodes correspondant, et les nœuds depuis lesquels la suite n'existe pas encore.
+Le parcours bascule alors sur l'écran de pause.
+
+Les chapitres non publiés vivent dans `contenu/le-poids-d-un-mariage-suite.ts`, que
+l'application **n'importe pas** : un tableau de données ne se secoue pas à la
+compilation, et les laisser dans le fichier principal enverrait dix-huit épisodes
+inutiles sur chaque connexion 3G. Publier un chapitre, c'est donc deux gestes
+solidaires — déplacer son bloc de nœuds, et augmenter les deux nombres de `livraison`.
+Trois tests tombent si l'un des deux est oublié.
+
+**Livraison en cours : chapitres 1 et 2, sept épisodes.**
 
 ### Variables du parcours
 
@@ -34,86 +58,119 @@ Les autres catégories (Action, Success story, Piquant) apparaissent en grisé s
 |---|---|---|
 | `prenom` | texte | saisi par l'utilisateur |
 | `genre` | `h` / `f` | choisi par l'utilisateur, sur l'écran du prénom |
-| `amour` | texte | saisi par l'utilisateur (facultatif) ; à défaut, tiré dans un pool de 6-8 prénoms |
-| `posture` | `charme` / `prudence` | choix A — **compte dans la fin** |
-| `doute` | booléen | événement aléatoire (tirage 50/50) |
-| `verdict` | `pardon` / `rupture` | choix C |
+| `amour` | texte | saisi par l'utilisateur (facultatif) ; à défaut, tiré dans un pool de sept prénoms |
+| `posture` | `face` / `silence` | choix A, épisode 2 — **compte dans la fin** |
+| `appui` | booléen | tirage 50/50 à l'épisode 16 : la famille répond, ou pas |
+| `verdict` | `justice` / `oubli` | choix C, épisode 25 |
+
+`posture` est la seule variable posée dans la livraison en cours. `appui` et `verdict`
+arrivent avec les chapitres 5 et 7 ; **aucune chronique n'est donc enregistrée ni
+partagée tant que le dernier chapitre n'est pas publié** — il n'y a pas de fin à
+calculer, et on ne montre pas un partage qui n'aurait rien de personnel à montrer.
 
 ### Conventions d'écriture
 
-- Les textes sont écrits **au présent de narration ou au passé composé**, en phrases courtes, avec du dialogue. Ton oral, direct. On relit à voix haute : si ça ne se dit pas, ça se réécrit.
-- **Pas de parenthèses d'accord** à l'écran : jamais `serein(e)`, jamais `il/elle`. On écrit d'abord pour éviter l'accord ; quand c'est impossible, on note les deux variantes `[masculin/féminin]` et le moteur choisit selon `genre`.
-- `{prenom}` et `{amour}` sont interpolés à l'affichage.
+- **Première personne.** Le lecteur *est* le personnage : « je me lève », pas « {prenom} se lève ». Les répliques portent une étiquette de locuteur, comme dans les chroniques Facebook dont le format est repris. `{prenom}` n'apparaît donc que dans la bouche des autres.
+- Présent de narration, phrases courtes, beaucoup de dialogue. On relit à voix haute : si ça ne se dit pas, ça se réécrit.
+- **Pas de parenthèses d'accord** à l'écran : jamais `serein(e)`, jamais `il/elle`.
+- **Deux notations d'accord, qui se lisent dans des sens opposés** — c'est délibéré, une notation unique obligeait à inverser mentalement l'ordre des variantes dès qu'on parlait de l'époux, et une inversion mentale finit toujours par être oubliée quelque part :
+  - `[masculin/féminin]` accorde sur le **joueur** — « je suis [prêt/prête] »
+  - `<masculin/féminin>` accorde sur **{amour}** — « <il/elle> ne répond pas »
+  - Une variante peut être vide : `réveillé[/e]`.
+- **Une scène qui diffère par plus qu'un accord passe par `selon: "genre"`.** Le récit parle d'un corps qui a porté des enfants et d'une dépendance économique : deux choses qui ne se transposent pas en changeant une lettre. Côté féminin, l'époux est riche et la violence devient physique ; côté masculin, c'est l'épouse qui rapporte l'argent, et la violence reste économique et publique — une épouse qui fouette son mari à la ceinture bascule dans un registre que le reste du récit ne tient pas.
+- Conséquence heureuse : **à l'intérieur d'une branche de genre, le genre de {amour} est connu**, on écrit donc « il » ou « elle » librement.
+- Un test rend le tout mécanique : aucun marqueur `{}`, `[]` ni `<>` ne doit survivre au rendu, sur les 25 épisodes, dans les deux genres et les huit combinaisons de variables.
 
 ### Arbre narratif
 
-Douze épisodes, cinq chapitres (une nuit par chapitre), trois variables. **Les textes
-eux-mêmes vivent dans `contenu/amour-et-trahison.ts` et nulle part ailleurs** : les
-recopier ici garantirait qu'une des deux versions devienne fausse à la première
-réécriture. Ce qui se spécifie ici, c'est la structure — ce que chaque nœud fait, pas ce
-qu'il raconte.
+**Les textes vivent dans `contenu/` et nulle part ailleurs** : les recopier ici
+garantirait qu'une des deux versions devienne fausse à la première réécriture. Ce qui se
+spécifie ici, c'est la structure — ce que chaque nœud fait, pas ce qu'il raconte.
 
-Le format visé est celui de la chronique Facebook : **300 à 500 mots par épisode, portés
-par du dialogue**, pas un résumé de scène. Un épisode de soixante mots se lit comme un
-synopsis, et un synopsis ne se partage pas.
+Format visé : **400 à 900 mots par épisode, portés par du dialogue**. Un épisode de
+soixante mots se lit comme un synopsis, et un synopsis ne se partage pas.
 
-| # | Nœud | Chapitre | Rôle | Suite |
+| # | Nœud | Ch. | Varie | Rôle |
 |---|---|---|---|---|
-| 1 | `intro` | 1 | Le mariage de cour, le regard. Fixe. | → 2 |
-| 2 | `posture` | 1 | **Choix A** — pose `posture` (`charme` / `prudence`) | → 3 |
-| 3 | `approche` | 1 | Le premier échange, entièrement dialogué. Varie selon `posture`. | → 4 |
-| 4 | `montee` | 2 | Trois semaines de relation. Varie selon `posture`. | → 5 |
-| 5 | `dimanche` | 2 | Le déjeuner chez la mère, et son avertissement. **Choix d'immersion**, sans variable. | → 6 |
-| 6 | `installation` | 2 | La routine qui s'installe. Fixe. | → 7 |
-| 7 | `signal` | 3 | **Tirage 50/50 de `doute`.** Le prénom sur l'écran, ou la tranquillité suspecte. | → 8 |
-| 8 | `lendemain` | 3 | Ce que le lendemain confirme ou pas. Varie selon `doute`. | → 9 |
-| 9 | `avertissement` | 4 | Rachida : « ouvre les yeux ». **Choix d'immersion**, sans variable. | → 10 |
-| 10 | `revelation` | 4 | Le secret éclate. Varie selon `doute`. | → 11 |
-| 11 | `la-nuit` | 5 | La nuit blanche avant la confrontation. Fixe. | → 12 |
-| 12 | `confrontation` | 5 | Le face-à-face. **Choix C** — pose `verdict` | → fin |
+| 1 | `matin` | 1 | genre | La routine, le bébé, « Prends le bébé, je veux dormir » |
+| 2 | `gateau` | 1 | — | Dalanda, le gâteau en avance. **Choix A** → `posture` |
+| 3 | `la-dispute` | 1 | posture | « Tu n'as pas l'air heureux » |
+| 4 | `la-carte` | 1 | — | Le retour à 23 h, la carte du Sofitel dans la poche |
+| 5 | `le-jour` | 2 | — | « Un jour pas comme les autres », l'attente, le silence |
+| 6 | `l-appel` | 2 | posture | Minuit, le retour |
+| 7 | `trois-femmes` | 2 | genre | Le téléphone, la voix, les trois conversations |
+| | | | | *— fin de la livraison en cours : écran de pause —* |
+| 8 | `le-lendemain` | 3 | posture | « Tu as touché à mon téléphone » |
+| 9 | `ce-qui-est-ecrit` | 3 | genre | Ce qu'il pense vraiment. Le départ |
+| 10 | `l-hotel` | 3 | — | De l'autre côté. Point de vue extérieur |
+| 11 | `dalanda-devine` | 3 | — | Les yeux rouges, et le mensonge à sa cousine |
+| 12 | `la-promesse` | 3 | genre | Le corps, la fausse réconciliation. **Choix d'immersion** |
+| 13 | `quatre-mois` | 4 | genre | La privation, le contrôle, les retours tardifs |
+| 14 | `l-intruse` | 4 | posture | La maîtresse dans le salon |
+| 15 | `la-ceinture` | 4 | genre | Le point de bascule |
+| 16 | `maman` | 5 | appui | L'appel à la mère. **Tirage 50/50** → `appui` |
+| 17 | `la-nuit` | 5 | appui | Une heure du matin |
+| 18 | `dalanda-revient` | 5 | appui | Ce qu'elle voit en entrant |
+| 19 | `les-excuses` | 5 | — | Dalanda chassée, les excuses arrachées |
+| 20 | `le-plan` | 6 | appui | Disparaître une seule journée |
+| 21 | `depasse` | 6 | — | Sept heures du matin, seul avec trois enfants |
+| 22 | `le-depart` | 6 | — | Le retour, le discours, le départ avec les enfants |
+| 23 | `la-loterie` | 6 | — | Les résultats de la loterie des visas |
+| 24 | `retour` | 7 | — | Six ans plus tard |
+| 25 | `la-fete` | 7 | — | « C'est bien toi ? » **Choix C** → `verdict` → fin |
 
-Deux règles d'écriture non négociables, parce qu'elles sont invisibles à la lecture et
-coûteuses à réparer après coup :
+Personnages récurrents, de genre fixe et donc libres d'accord : **Dalanda** (la cousine
+qui voit clair), **la mère**, et les trois enfants **Soukeyna**, **Rahim**, **Ayana**.
+La maîtresse porte le genre du joueur — `[Landry/Sarah]`.
 
-- **Aucun texte n'accorde sur `{amour}`.** Son genre est l'opposé de celui du joueur et
-  n'est notable nulle part. Concrètement : jamais de pronom `il`/`elle` pour `{amour}`,
-  jamais de « je suis venu » dans sa bouche, jamais d'adjectif variable pour le qualifier.
-  Présent de narration, verbes pleins, prénom répété.
-- **La troisième personne — celle du prénom sur l'écran — n'est jamais nommée ni genrée.**
-  Un prénom fixe imposerait un genre que le parcours ne connaît pas.
+**Fin (calculée sur `posture` × `appui` × `verdict`)**
 
-Personnages récurrents, tous de genre fixe et donc libres d'accord : **Rachida** (l'amie
-qui voit clair), **Tantine Véronique** (la voisine qui commente), **Gildas** (l'ami qui
-savait), et **la mère de {amour}**.
+L'enjeu du dernier épisode n'est pas une vengeance abstraite : c'est **l'autorisation
+parentale** sans laquelle les enfants ne peuvent pas rejoindre leur parent. `justice`
+l'arrache, `oubli` passe par le tribunal sans jamais revoir personne.
 
+| `posture` | `appui` | `verdict` | `fin_id` | Titre |
+|---|---|---|---|---|
+| face | oui | justice | `face_appui_justice` | Devant toute la cour |
+| face | oui | oubli | `face_appui_oubli` | Deux mots, pas un de plus |
+| face | non | justice | `face_solitude_justice` | Le dossier que personne n'a jamais vu |
+| face | non | oubli | `face_solitude_oubli` | Je n'ai plus rien à te dire |
+| silence | oui | justice | `silence_appui_justice` | La signature |
+| silence | oui | oubli | `silence_appui_oubli` | Le dos que je lui tourne |
+| silence | non | justice | `silence_solitude_justice` | Ce que j'avais gardé |
+| silence | non | oubli | `silence_solitude_oubli` | La sortie par la cour |
 
-**Fin (calculée sur `posture` × `doute` × `verdict`)**
+Les huit fins partagent la structure du parcours mais pas leur formulation : `posture`
+doit se **sentir** dans la fin, sinon le premier choix — le plus engageant — n'a servi à
+rien. Un test le vérifie.
 
-| `posture` | `doute` | `verdict` | `fin_id` | Titre | Morale |
-|---|---|---|---|---|---|
-| charme | false | pardon | `charme_serein_pardon` | Une seconde chance, en public | "{prenom} a tout vécu devant les autres, y compris ça. Recommencer, c'est encore une façon d'y croire." |
-| charme | false | rupture | `charme_serein_rupture` | Le prix de la confiance | "Aimer fort et vite, ça ne protège de rien. {prenom} l'a appris en une soirée." |
-| charme | true | pardon | `charme_doute_pardon` | Le pardon devant tout le monde | "{prenom} pardonne. Le quartier jugera, comme toujours. Mais le doute, lui, ne repart jamais vraiment." |
-| charme | true | rupture | `charme_doute_rupture` | La rupture au grand jour | "{prenom} avait vu venir la trahison, et n'a pas fait semblant. La rupture est nette. Presque libératrice." |
-| prudence | false | pardon | `prudence_serein_pardon` | Recommencer en silence | "{prenom} a construit cette histoire loin des regards. {prenom} la répare de la même façon, sans rien demander à personne." |
-| prudence | false | rupture | `prudence_serein_rupture` | Le calme d'après | "Personne ne savait pour eux. Personne ne saura pour la rupture. {prenom} referme l'histoire comme {prenom} l'avait ouverte : en silence." |
-| prudence | true | pardon | `prudence_doute_pardon` | Le doute qu'on garde pour soi | "{prenom} pardonne en silence, comme {prenom} a aimé : sans témoin. Le doute reste, lui aussi, sans témoin." |
-| prudence | true | rupture | `prudence_doute_rupture` | La sortie discrète | "{prenom} n'avait rien dit à personne. Il n'y a donc rien à expliquer. C'est ce qui rend la rupture si simple." |
+### Contenu sensible
 
-Les huit fins partagent la structure du parcours mais pas leur formulation : `posture` doit se **sentir** dans la fin, sinon le premier choix — le plus engageant — n'a servi à rien.
+Le récit contient des violences conjugales explicites, à partir du chapitre 4. Deux
+conséquences non négociables :
+
+- Un **avertissement** s'affiche sur l'écran du prénom, avant d'entrer. Le lecteur doit
+  pouvoir refuser, pas découvrir au chapitre 4 qu'il lit une scène de coups avec son
+  propre prénom dedans.
+- Une **ligne d'aide** (numéro national, gratuit) s'affiche sur l'écran de fin. Une
+  chronique qui met en scène des violences et n'indique aucun recours laisse le lecteur
+  concerné sans rien.
+
+Les deux textes vivent dans les données, pas dans un composant.
 
 ## 4. Écrans (flux UI/UX)
 
 1. **Accueil** — nom de l'app, grille de catégories (2 colonnes), une seule active, bouton "Commencer"
 2. **Prénom** — champ prénom, sélecteur de genre (2 boutons), champ facultatif "le prénom de l'autre", bouton "Démarrer l'histoire"
-3. **Histoire** — rail d'épisode (numéro, nuit, nom de chapitre), titre d'épisode, texte narratif révélé mot à mot, boutons de choix quand applicable
-4. **Fin** — titre de la fin, morale en italique, bouton principal "Partager ma chronique", bouton secondaire "Recommencer"
-5. **Chronique partagée** (`/chronique/[id]`) — lecture seule, puis **CTA "Et toi, ça finit comment ?"** qui lance une nouvelle partie
+3. **Histoire** — rail d'épisode (numéro, numéro de chapitre, nom de chapitre), titre d'épisode, texte narratif révélé mot à mot, boutons de choix quand applicable
+4. **Pause** — atteinte à la fin du dernier chapitre publié. Titre, texte de rendez-vous, et un seul bouton : "Relire autrement". Ni chronique enregistrée, ni lien — il n'y a pas encore de fin à calculer. Ce qui est offert à la place, c'est la relecture : la posture choisie au chapitre 1 change trois des sept épisodes
+5. **Fin** — titre de la fin, morale en italique, ligne d'aide, bouton principal "Partager ma chronique", bouton secondaire "Recommencer". *Inatteignable tant que le chapitre 7 n'est pas publié*
+6. **Chronique partagée** (`/chronique/[id]`) — lecture seule, puis **CTA "Et toi, ça finit comment ?"** qui lance une nouvelle partie
 
 ### Principes UI/UX retenus
 
 - Distinction visuelle claire entre le texte narratif (serif) et les éléments d'interface (grotesque condensé)
-- Rail d'épisode visible pendant toute l'histoire pour renforcer la sensation de feuilleton plutôt que de simple lecture. La numérotation est double — nuit et numéro d'épisode : le nom donne l'ambiance, le chiffre donne le repère
+- Rail d'épisode visible pendant toute l'histoire pour renforcer la sensation de feuilleton plutôt que de simple lecture. La numérotation est double — nom de chapitre et numéro d'épisode : le nom donne l'ambiance, le chiffre donne le repère. Le total affiché est celui de la **livraison**, pas du récit complet : annoncer 25 épisodes quand 7 sont jouables se paie au moment où le lecteur bute sur la pause
 - Le texte de chaque épisode se révèle mot à mot, et le révélé est **toujours sautable d'un tap**
 - Le nombre de fins restantes s'affiche sur l'écran de fin, jamais à l'accueil où il éventre le suspense
 - Catégories non disponibles visibles mais grisées, avec mention "Bientôt" — donne une impression de contenu à débloquer
@@ -200,7 +257,7 @@ Le risque l'est moins : un lien public qui nomme une personne réelle comme l'in
 
 **Tranché — les prénoms de l'intérêt amoureux** sont tirés dans deux pools de sept,
 choisis selon le genre du joueur : on tire toujours dans le pool opposé
-(`contenu/amour-et-trahison.ts`).
+(`contenu/le-poids-d-un-mariage.ts`).
 
 **En attente — la direction artistique complète** (palette, typographies, ton visuel).
 
