@@ -1,12 +1,13 @@
 "use client";
 
 import { useReducer, useState } from "react";
-import { amourEtTrahison as categorie } from "@/contenu/amour-et-trahison";
+import { poidsDuMariage as categorie } from "@/contenu/le-poids-d-un-mariage";
 import { tirerAmour, trouverNoeud } from "@/lib/moteur";
 import { origineDuParcours, signaler } from "@/lib/mesure";
 import { ETAT_INITIAL, reducteur } from "@/lib/parcours";
 import EcranFin from "./EcranFin";
 import EcranHistoire from "./EcranHistoire";
+import EcranPause from "./EcranPause";
 import EcranPrenom from "./EcranPrenom";
 
 /* Le parcours entier tient dans une seule route : une navigation par noeud
@@ -35,6 +36,15 @@ export default function Jouer() {
             tirage: Math.random(),
           });
         }}
+      />
+    );
+  }
+
+  if (etat.etape === "pause") {
+    return (
+      <EcranPause
+        variables={etat.variables}
+        onRecommencer={() => envoyer({ type: "recommencer" })}
       />
     );
   }

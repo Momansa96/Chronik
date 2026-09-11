@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { amourEtTrahison as categorie } from "@/contenu/amour-et-trahison";
+import { poidsDuMariage as categorie } from "@/contenu/le-poids-d-un-mariage";
 import { lireChronique, variablesDe } from "@/lib/chroniques";
-import { interpoler, trouverFin } from "@/lib/moteur";
+import { interpoler, resoudreTexte, trouverFin } from "@/lib/moteur";
 import SignalLecture from "./SignalLecture";
 
 /* Server Component : les metadonnees de partage doivent exister dans le HTML
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const fin = trouverFin(categorie, variables);
 
   const titre = interpoler(fin.titre, variables);
-  const morale = interpoler(fin.morale, variables);
+  const morale = resoudreTexte(fin.morale, variables);
 
   /* og:image est ajoute par le fichier opengraph-image de cette route. Le titre
      et la morale sont repris tels quels dans l'apercu : c'est le texte que le
@@ -80,7 +80,7 @@ export default async function ChroniquePartagee({ params }: Params) {
         </div>
 
         <div className="flex flex-col gap-4 font-narration text-[17px] leading-[1.68]">
-          {interpoler(fin.texte, variables)
+          {resoudreTexte(fin.texte, variables)
             .split("\n\n")
             .map((paragraphe, index) => (
               <p key={index}>{paragraphe}</p>
@@ -88,7 +88,7 @@ export default async function ChroniquePartagee({ params }: Params) {
         </div>
 
         <p className="border-t border-craie/20 pt-5 font-narration text-[17px] italic leading-[1.6] text-craie-basse">
-          {interpoler(fin.morale, variables)}
+          {resoudreTexte(fin.morale, variables)}
         </p>
       </div>
 

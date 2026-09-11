@@ -45,13 +45,17 @@ L'arbre vit dans `contenu/`, en données pures. Le moteur, dans `lib/`, ne conna
 texte.
 
 ```ts
+// Recursif : un episode varie d'abord selon le genre, puis, dans chaque branche,
+// selon la posture. Une forme plate obligerait a recopier la variante de genre
+// dans chaque cas de posture, donc a la corriger deux fois.
 type Texte =
   | string
-  | { selon: "posture"; cas: Record<Posture, string> }
-  | { selon: "doute"; cas: { oui: string; non: string } }
+  | { selon: "genre"; cas: Record<Genre, Texte> }
+  | { selon: "posture"; cas: Record<Posture, Texte> }
+  | { selon: "appui"; cas: { oui: Texte; non: Texte } }
 
 type Choix = {
-  libelle: string
+  libelle: Texte
   pose?: { posture: Posture } | { verdict: Verdict }   // pose la variable
   suivant: string
 }
@@ -59,12 +63,12 @@ type Choix = {
 type Noeud = {
   id: string
   titre: string                             // titre d'episode, affiche dans le rail
-  chapitre: number                          // une nuit (docs/DIRECTION-ARTISTIQUE.md §7)
-  episode: number                           // repere "03 / 12"
+  chapitre: number
+  episode: number                           // repere "03 / 07"
   texte: Texte
-  question?: string
+  question?: Texte
   choix?: Choix[]                           // absent = noeud de lecture simple
-  tirage?: "doute"                          // N4 : l'aleatoire, isole ici
+  tirage?: "appui"                          // l'aleatoire, isole ici
   suivant?: string                          // "fin" designe la fin calculee
 }
 ```
@@ -78,10 +82,10 @@ Quatre règles qui évitent les ennuis :
   composants rend le parcours intestable et provoque des rendus incohérents entre serveur
   et client.
 - **`contenu/` ne contient ni JSX, ni appel réseau, ni fonction.** Un texte qui dépend
-  d'une variable le *déclare* (`{ selon: "doute", cas: { ... } }`) au lieu de l'exprimer
+  d'une variable le *déclare* (`{ selon: "appui", cas: { ... } }`) au lieu de l'exprimer
   en code. Le contenu reste ainsi relisible et modifiable par quelqu'un qui n'écrit pas
   de code — et on peut réécrire les textes dix fois sans toucher au moteur.
-- **La fin est calculée par une fonction pure** `calculerFin(posture, doute, verdict)`,
+- **La fin est calculée par une fonction pure** `calculerFinId(posture, appui, verdict)`,
   partagée avec le serveur. Le serveur la recalcule de son côté (`docs/BACKEND.md` §3) :
   la même fonction, deux appels, aucune divergence possible.
 
@@ -187,13 +191,12 @@ La numérotation est double à dessein. Le nom de chapitre donne l'ambiance, le 
 donne le repère : un compteur seul décourage sur un récit long, un nom seul perd le
 lecteur qui revient.
 
-| Chapitre | Nom | Nœuds |
-|---|---|---|
-| 1 | Le premier soir | intro · posture |
-| 2 | Les semaines d'après | montee |
-| 3 | Le signal | signal |
-| 4 | Ce que tout le monde savait | avertissement · revelation |
-| 5 | La confrontation | confrontation |
+La liste des chapitres et des nœuds n'est pas recopiée ici : elle vit dans `SPEC.md` §3,
+et une table recopiée devient fausse à la première réécriture.
+
+Le total affiché à droite du numéro d'épisode est celui de la **livraison en cours**, pas
+du récit complet. Annoncer « 03 / 25 » quand sept épisodes sont jouables se paie au
+moment où le lecteur bute sur l'écran de pause.
 
 Le rail porte `role="progressbar"` avec `aria-valuenow` sur le numéro d'épisode : un
 lecteur d'écran doit savoir où il en est, pas seulement voir un filet.

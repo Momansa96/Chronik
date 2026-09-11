@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { amourEtTrahison as categorie } from "@/contenu/amour-et-trahison";
-import { trouverNoeud } from "@/lib/moteur";
+import { poidsDuMariage as categorie } from "@/contenu/le-poids-d-un-mariage";
+import { resoudreTexte, trouverNoeud } from "@/lib/moteur";
 import type { Genre } from "@/types/narration";
 
 /* Mêmes bornes que la validation serveur (docs/BACKEND.md §3). Les espaces sont
@@ -18,19 +18,22 @@ type Props = {
   onDemarrer: (prenom: string, genre: Genre, amourSaisi: string) => void;
 };
 
-/* La premiere phrase du recit qui ne depend que du prenom : ni de {amour}, pas
-   encore tire, ni d'un accord, le genre n'etant pas encore choisi. Lue dans le
-   contenu et non recopiee ici — une phrase recopiee mentirait le jour ou le
-   texte serait reecrit. */
-function phraseDAmorce(): string | null {
+/* Les premieres lignes du recit, lues dans le contenu et non recopiees ici :
+   une phrase recopiee mentirait le jour ou le texte serait reecrit.
+
+   Le premier episode se dedouble par genre, et le genre n'est pas encore
+   choisi a cet ecran. On ne devine donc pas : on ne montre l'ouverture que si
+   les deux versions disent exactement la meme chose. Sinon rien — un ecran sans
+   amorce vaut mieux qu'une amorce prise dans la mauvaise branche. */
+function ouvertureDuRecit(): string | null {
   const intro = trouverNoeud(categorie, categorie.noeudInitial);
-  if (typeof intro.texte !== "string") return null;
-  return (
-    intro.texte
-      .split("\n\n")
-      .find((p) => p.includes("{prenom}") && !p.includes("{amour}") && !p.includes("[")) ??
-    null
-  );
+  const base = { prenom: "", amour: "" };
+  const premierParagraphe = (genre: Genre) =>
+    resoudreTexte(intro.texte, { ...base, genre }).split("\n\n")[0];
+
+  const masculin = premierParagraphe("h");
+  if (masculin !== premierParagraphe("f")) return null;
+  return masculin;
 }
 
 export default function EcranPrenom({ onDemarrer }: Props) {
@@ -39,7 +42,7 @@ export default function EcranPrenom({ onDemarrer }: Props) {
   const [genre, setGenre] = useState<Genre | null>(null);
   const [amour, setAmour] = useState("");
 
-  const amorce = useMemo(() => phraseDAmorce(), []);
+  const amorce = useMemo(() => ouvertureDuRecit(), []);
 
   const prenomValide = PRENOM.test(prenom.trim());
   const amourValide = amour.trim() === "" || PRENOM.test(amour.trim());
@@ -52,7 +55,7 @@ export default function EcranPrenom({ onDemarrer }: Props) {
   return (
     <main className="halo mx-auto flex min-h-[100dvh] max-w-md flex-col justify-center gap-7 px-6 py-10">
       <p className="font-mobilier text-[10px] uppercase tracking-[0.18em] text-craie-basse">
-        Avant la première nuit
+        Avant le premier chapitre
       </p>
 
       {/* Ce qui est deja repondu se replie ici : le lecteur voit ce qu'il a
@@ -90,14 +93,20 @@ export default function EcranPrenom({ onDemarrer }: Props) {
             />
           </label>
 
-          {/* La personnalisation devient tangible avant de commencer : c'est le
-              meilleur levier de conversion du parcours, et le moteur sait deja
-              interpoler (docs/DIRECTION-ARTISTIQUE.md §8). */}
+          {/* Un extrait du recit avant d'y entrer : c'est le meilleur levier de
+              conversion du parcours (docs/DIRECTION-ARTISTIQUE.md §8). */}
           {prenomValide && amorce && (
             <p className="border-l-2 border-[color:var(--encre)] pl-4 font-narration text-[17px] italic leading-[1.6] text-craie-basse">
-              {amorce.replace("{prenom}", prenom.trim())}
+              {amorce}
             </p>
           )}
+
+          {/* Le lecteur doit pouvoir refuser d'entrer, pas decouvrir au
+              chapitre 4 qu'il lit des violences conjugales avec son propre
+              prenom dans la scene (SPEC.md §8). */}
+          <p className="border-t border-craie/20 pt-4 font-narration text-[13.5px] leading-relaxed text-craie-basse">
+            {categorie.avertissement}
+          </p>
 
           <button
             type="button"
@@ -171,7 +180,7 @@ export default function EcranPrenom({ onDemarrer }: Props) {
             disabled={!amourValide}
             className="bg-craie px-6 py-4 font-mobilier text-sm font-semibold uppercase tracking-[0.14em] text-nuit disabled:opacity-25 active:opacity-80"
           >
-            Commencer la première nuit
+            Commencer le chapitre 1
           </button>
         </form>
       )}

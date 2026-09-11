@@ -10,9 +10,9 @@ const CORPS = {
   genre: "h",
   amour: "Chimène",
   amourSaisi: true,
-  posture: "charme",
-  doute: true,
-  verdict: "rupture",
+  posture: "face",
+  appui: true,
+  verdict: "oubli",
 };
 
 describe("validation d'une chronique", () => {
@@ -23,10 +23,10 @@ describe("validation d'une chronique", () => {
 
   /* Le coeur de la validation serveur : le client ne choisit pas sa fin. */
   it("recalcule fin_id et ignore celui envoyé par le client", () => {
-    const resultat = validerChronique({ ...CORPS, finId: "charme_serein_pardon" });
+    const resultat = validerChronique({ ...CORPS, finId: "silence_solitude_justice" });
     expect(resultat.ok).toBe(true);
     if (!resultat.ok) return;
-    expect(resultat.valeur.finId).toBe("charme_doute_rupture");
+    expect(resultat.valeur.finId).toBe("face_appui_oubli");
   });
 
   /* Espace refusé = pas de nom complet, donc pas de personne réelle
@@ -51,7 +51,7 @@ describe("validation d'une chronique", () => {
     expect(validerChronique({ ...CORPS, genre: "x" }).ok).toBe(false);
     expect(validerChronique({ ...CORPS, posture: "vengeance" }).ok).toBe(false);
     expect(validerChronique({ ...CORPS, verdict: "peut-être" }).ok).toBe(false);
-    expect(validerChronique({ ...CORPS, doute: "oui" }).ok).toBe(false);
+    expect(validerChronique({ ...CORPS, appui: "oui" }).ok).toBe(false);
   });
 
   it("refuse un corps absent ou d'un autre type", () => {

@@ -37,9 +37,9 @@ create table chroniques (
   genre             text not null check (genre in ('h', 'f')),
   amour             text not null check (char_length(amour) between 2 and 20),
   amour_saisi       boolean not null default false,
-  posture           text not null check (posture in ('charme', 'prudence')),
-  doute             boolean not null,
-  verdict           text not null check (verdict in ('pardon', 'rupture')),
+  posture           text not null check (posture in ('face', 'silence')),
+  appui             boolean not null,
+  verdict           text not null check (verdict in ('justice', 'oubli')),
   fin_id            text not null,
   jeton_suppression text not null,
   created_at        timestamptz not null default now()
@@ -48,7 +48,7 @@ create table chroniques (
 create table evenements (
   id           bigserial primary key,
   type         text not null check (type in
-                 ('demarrage', 'fin_atteinte', 'partage_clique', 'lecture_partagee')),
+                 ('demarrage', 'pause_atteinte', 'fin_atteinte', 'partage_clique', 'lecture_partagee')),
   chronique_id text references chroniques(id) on delete set null,
   created_at   timestamptz not null default now()
 );
@@ -94,9 +94,9 @@ page qui doit être la plus rapide du produit.
 - `prenom` et `amour` : 2 à 20 caractères, lettres, apostrophe et tiret uniquement.
   **Espaces refusés** — c'est ce qui empêche de saisir un nom complet (`SPEC.md` §8).
 - `genre`, `posture`, `verdict` : valeurs de la liste, rien d'autre.
-- `doute` : booléen.
+- `appui` : booléen.
 - `fin_id` : **jamais lu depuis la requête**, recalculé à partir de
-  `posture` × `doute` × `verdict`.
+  `posture` × `appui` × `verdict`.
 
 Toute entrée invalide renvoie 400. On n'essaie pas de « réparer » une valeur douteuse :
 échouer bruyamment plutôt que silencieusement.

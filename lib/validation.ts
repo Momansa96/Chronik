@@ -11,8 +11,8 @@ import type { Genre, Posture, Verdict } from "@/types/narration";
 const PRENOM = /^[\p{L}'’-]{2,20}$/u;
 
 const GENRES: Genre[] = ["h", "f"];
-const POSTURES: Posture[] = ["charme", "prudence"];
-const VERDICTS: Verdict[] = ["pardon", "rupture"];
+const POSTURES: Posture[] = ["face", "silence"];
+const VERDICTS: Verdict[] = ["justice", "oubli"];
 
 export type EntreeChronique = {
   prenom: string;
@@ -20,7 +20,7 @@ export type EntreeChronique = {
   amour: string;
   amourSaisi: boolean;
   posture: Posture;
-  doute: boolean;
+  appui: boolean;
   verdict: Verdict;
   finId: string;
 };
@@ -45,7 +45,7 @@ export function validerChronique(corps: unknown): Validation {
   if (!estDans(GENRES, c.genre)) return { ok: false, motif: "genre invalide" };
   if (!estDans(POSTURES, c.posture)) return { ok: false, motif: "posture invalide" };
   if (!estDans(VERDICTS, c.verdict)) return { ok: false, motif: "verdict invalide" };
-  if (typeof c.doute !== "boolean") return { ok: false, motif: "doute invalide" };
+  if (typeof c.appui !== "boolean") return { ok: false, motif: "appui invalide" };
 
   const amour = typeof c.amour === "string" ? c.amour.trim() : "";
   if (!PRENOM.test(amour)) return { ok: false, motif: "amour invalide" };
@@ -58,17 +58,20 @@ export function validerChronique(corps: unknown): Validation {
       amour,
       amourSaisi: c.amourSaisi === true,
       posture: c.posture,
-      doute: c.doute,
+      appui: c.appui,
       verdict: c.verdict,
       /* Jamais lu depuis la requete : recalcule ici, sinon le client
          choisirait sa fin (docs/BACKEND.md §3). */
-      finId: calculerFinId(c.posture, c.doute, c.verdict),
+      finId: calculerFinId(c.posture, c.appui, c.verdict),
     },
   };
 }
 
 const TYPES_EVENEMENT = [
   "demarrage",
+  /* Fin de la livraison en cours, pas fin de l'histoire : c'est le seul
+     indicateur qui dise si une chronique publiee en plusieurs fois retient. */
+  "pause_atteinte",
   "fin_atteinte",
   "partage_clique",
   "lecture_partagee",

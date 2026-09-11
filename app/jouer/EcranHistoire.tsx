@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { amourEtTrahison as categorie } from "@/contenu/amour-et-trahison";
+import { poidsDuMariage as categorie } from "@/contenu/le-poids-d-un-mariage";
 import { interpoler, resoudreTexte } from "@/lib/moteur";
 import type { Choix, Noeud, Variables } from "@/types/narration";
 import RailEpisode from "./RailEpisode";
@@ -39,7 +39,7 @@ export default function EcranHistoire({ noeud, variables, onChoisir, onAvancer }
         chapitre={noeud.chapitre}
         nomChapitre={categorie.chapitres[noeud.chapitre - 1]}
         episode={noeud.episode}
-        episodes={categorie.episodes}
+        episodes={categorie.livraison.episodes}
       />
 
       {/* aria-live : un lecteur d'ecran doit entendre le nouveau texte, pas
@@ -54,7 +54,7 @@ export default function EcranHistoire({ noeud, variables, onChoisir, onAvancer }
 
         <ReveleTexte
           key={noeud.id}
-          texte={interpoler(texte, variables)}
+          texte={texte}
           onFini={() => setLuPour(noeud.id)}
           className="flex flex-col gap-4 font-narration text-[17px] leading-[1.68]"
         />
@@ -69,14 +69,14 @@ export default function EcranHistoire({ noeud, variables, onChoisir, onAvancer }
       >
         {noeud.question && (
           <p className="border-t border-craie/20 pt-3 font-mobilier text-[10px] uppercase tracking-[0.16em] text-craie-basse">
-            {interpoler(noeud.question, variables)}
+            {resoudreTexte(noeud.question, variables)}
           </p>
         )}
 
         {noeud.choix ? (
           noeud.choix.map((choix, index) => (
             <button
-              key={choix.libelle}
+              key={index}
               onClick={() => onChoisir(choix)}
               disabled={!lu}
               className="flex items-baseline gap-3 border border-craie/25 px-4 py-3.5 text-left font-narration text-[15.5px] text-craie active:border-[color:var(--encre)] active:bg-nuit-carte"
@@ -87,7 +87,7 @@ export default function EcranHistoire({ noeud, variables, onChoisir, onAvancer }
               >
                 {String.fromCharCode(65 + index)}
               </b>
-              <span>{interpoler(choix.libelle, variables)}</span>
+              <span>{resoudreTexte(choix.libelle, variables)}</span>
             </button>
           ))
         ) : (

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import ApercuPartage, { TAILLE_APERCU, optionsApercu } from "@/components/ApercuPartage";
-import { amourEtTrahison as categorie } from "@/contenu/amour-et-trahison";
+import { poidsDuMariage as categorie } from "@/contenu/le-poids-d-un-mariage";
 import { lireChronique, variablesDe } from "@/lib/chroniques";
 import { interpoler, trouverFin } from "@/lib/moteur";
 
