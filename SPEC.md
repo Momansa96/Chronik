@@ -45,12 +45,12 @@ Le parcours bascule alors sur l'écran de pause.
 
 Les chapitres non publiés vivent dans `contenu/le-poids-d-un-mariage-suite.ts`, que
 l'application **n'importe pas** : un tableau de données ne se secoue pas à la
-compilation, et les laisser dans le fichier principal enverrait dix-huit épisodes
-inutiles sur chaque connexion 3G. Publier un chapitre, c'est donc deux gestes
+compilation, et les laisser dans le fichier principal enverrait les treize épisodes
+non publiés sur chaque connexion 3G. Publier un chapitre, c'est donc deux gestes
 solidaires — déplacer son bloc de nœuds, et augmenter les deux nombres de `livraison`.
 Trois tests tombent si l'un des deux est oublié.
 
-**Livraison en cours : chapitres 1 et 2, sept épisodes.**
+**Livraison en cours : chapitres 1 à 3, douze épisodes.**
 
 ### Variables du parcours
 
@@ -63,7 +63,8 @@ Trois tests tombent si l'un des deux est oublié.
 | `appui` | booléen | tirage 50/50 à l'épisode 16 : la famille répond, ou pas |
 | `verdict` | `justice` / `oubli` | choix C, épisode 25 |
 
-`posture` est la seule variable posée dans la livraison en cours. `appui` et `verdict`
+`posture` est la seule variable posée dans la livraison en cours — le choix de l'épisode
+12 ne pose rien, ses deux branches se rejoignent. `appui` et `verdict`
 arrivent avec les chapitres 5 et 7 ; **aucune chronique n'est donc enregistrée ni
 partagée tant que le dernier chapitre n'est pas publié** — il n'y a pas de fin à
 calculer, et on ne montre pas un partage qui n'aurait rien de personnel à montrer.
@@ -99,12 +100,12 @@ soixante mots se lit comme un synopsis, et un synopsis ne se partage pas.
 | 5 | `le-jour` | 2 | — | « Un jour pas comme les autres », l'attente, le silence |
 | 6 | `l-appel` | 2 | posture | Minuit, le retour |
 | 7 | `trois-femmes` | 2 | genre | Le téléphone, la voix, les trois conversations |
-| | | | | *— fin de la livraison en cours : écran de pause —* |
 | 8 | `le-lendemain` | 3 | posture | « Tu as touché à mon téléphone » |
 | 9 | `ce-qui-est-ecrit` | 3 | genre | Ce qu'il pense vraiment. Le départ |
 | 10 | `l-hotel` | 3 | — | De l'autre côté. Point de vue extérieur |
 | 11 | `dalanda-devine` | 3 | — | Les yeux rouges, et le mensonge à sa cousine |
 | 12 | `la-promesse` | 3 | genre | Le corps, la fausse réconciliation. **Choix d'immersion** |
+| | | | | *— fin de la livraison en cours : écran de pause —* |
 | 13 | `quatre-mois` | 4 | genre | La privation, le contrôle, les retours tardifs |
 | 14 | `l-intruse` | 4 | posture | La maîtresse dans le salon |
 | 15 | `la-ceinture` | 4 | genre | Le point de bascule |
@@ -170,7 +171,7 @@ Les deux textes vivent dans les données, pas dans un composant.
 ### Principes UI/UX retenus
 
 - Distinction visuelle claire entre le texte narratif (serif) et les éléments d'interface (grotesque condensé)
-- Rail d'épisode visible pendant toute l'histoire pour renforcer la sensation de feuilleton plutôt que de simple lecture. La numérotation est double — nom de chapitre et numéro d'épisode : le nom donne l'ambiance, le chiffre donne le repère. Le total affiché est celui de la **livraison**, pas du récit complet : annoncer 25 épisodes quand 7 sont jouables se paie au moment où le lecteur bute sur la pause
+- Rail d'épisode visible pendant toute l'histoire pour renforcer la sensation de feuilleton plutôt que de simple lecture. La numérotation est double — nom de chapitre et numéro d'épisode : le nom donne l'ambiance, le chiffre donne le repère. Le total affiché est celui de la **livraison**, pas du récit complet : annoncer 25 épisodes quand 12 sont jouables se paie au moment où le lecteur bute sur la pause
 - Le texte de chaque épisode se révèle mot à mot, et le révélé est **toujours sautable d'un tap**
 - Le nombre de fins restantes s'affiche sur l'écran de fin, jamais à l'accueil où il éventre le suspense
 - Catégories non disponibles visibles mais grisées, avec mention "Bientôt" — donne une impression de contenu à débloquer

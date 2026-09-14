@@ -12,6 +12,40 @@ pas celles qu'on suppose.
 
 ---
 
+## 14 septembre 2026 — publication du chapitre 3
+
+Deuxième livraison du feuilleton. Les cinq épisodes du chapitre 3 (8 à 12, de
+« Tu as touché à mon téléphone » à « Une dernière chance ») passent de
+`contenu/le-poids-d-un-mariage-suite.ts` au fichier joué, et la borne de livraison suit :
+`{ chapitres: 3, episodes: 12, derniers: ["la-promesse"] }`.
+
+La procédure en deux gestes a tenu telle qu'elle était écrite, sans surprise. Le seul
+point qui ne se déduit pas du fichier : `derniers` change de valeur, il ne s'allonge pas.
+`trois-femmes` n'est plus une frontière — sa suite est publiée — et le test qui exige
+*exactement* les nœuds sortants l'aurait dit si on avait simplement ajouté `la-promesse`
+à la liste.
+
+Le texte de la pause était écrit pour la fin du chapitre 2 : il annonçait « ce qui se dit
+le lendemain matin », qui vient d'être publié. Réécrit pour annoncer les chapitres 4 à 7.
+Un écran de pause qui promet ce que le lecteur vient de lire coûte exactement la visite du
+lendemain qu'il est censé produire.
+
+**Poids mesuré, avant et après, même méthode** (HTML plus tous les `/_next/` référencés,
+en octets transférés, `next start` en local, `develop` construite dans un arbre de travail
+séparé pour la comparaison) : accueil **181,7 Ko inchangé**, `/jouer` **196,2 → 201,8 Ko**.
+Les cinq épisodes coûtent **5,6 Ko** dans les deux genres. À ce tarif, les quatre chapitres
+restants tiennent dans le budget sans arbitrage — ce qui ne dispense pas de remesurer à
+chaque livraison.
+
+### Vérifié dans ce tour
+
+`npx vitest run` → 48 tests, 5 fichiers, tout passe. `npx tsc --noEmit` → aucune erreur.
+`npx eslint .` → aucun avertissement. `npm run build` → succès. `node
+scripts/exporter-chapitres.mjs` régénéré : `docs/CHAPITRES_A_VENIR.md` annonce 13 épisodes
+restants.
+
+---
+
 ## 11 septembre 2026 — nouvelle histoire, livrée en feuilleton
 
 **Ce qui change.** « Amour et trahison » (12 épisodes) est remplacée par « Le poids d'un
