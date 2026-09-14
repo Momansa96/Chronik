@@ -195,7 +195,7 @@ La liste des chapitres et des nœuds n'est pas recopiée ici : elle vit dans `SP
 et une table recopiée devient fausse à la première réécriture.
 
 Le total affiché à droite du numéro d'épisode est celui de la **livraison en cours**, pas
-du récit complet. Annoncer « 03 / 25 » quand sept épisodes sont jouables se paie au
+du récit complet. Annoncer « 03 / 25 » quand douze épisodes sont jouables se paie au
 moment où le lecteur bute sur l'écran de pause.
 
 Le rail porte `role="progressbar"` avec `aria-valuenow` sur le numéro d'épisode : un
