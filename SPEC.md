@@ -38,19 +38,30 @@ six ans plus tard.
 chapitre.** C'est ce qui fait revenir le lendemain, et c'est la seule raison d'être de la
 pause : elle n'est pas une fin, c'est un rendez-vous.
 
-La borne est une donnée, pas du code : `livraison` dans
-`contenu/le-poids-d-un-mariage.ts` déclare le dernier chapitre publié, le nombre
-d'épisodes correspondant, et les nœuds depuis lesquels la suite n'existe pas encore.
-Le parcours bascule alors sur l'écran de pause.
+**Un chapitre s'ouvre tout seul à sa date.** Chaque entrée de `chapitres`, dans
+`contenu/le-poids-d-un-mariage.ts`, porte son nom, son instant d'ouverture et le teaser
+affiché quand on le termine. Publier la suite, c'est écrire une date — il n'y a pas de
+geste le matin, donc pas de matin où le geste est oublié.
 
-Les chapitres non publiés vivent dans `contenu/le-poids-d-un-mariage-suite.ts`, que
-l'application **n'importe pas** : un tableau de données ne se secoue pas à la
-compilation, et les laisser dans le fichier principal enverrait les treize épisodes
-non publiés sur chaque connexion 3G. Publier un chapitre, c'est donc deux gestes
-solidaires — déplacer son bloc de nœuds, et augmenter les deux nombres de `livraison`.
-Trois tests tombent si l'un des deux est oublié.
+Les dates sont en UTC, qui est l'heure d'Abidjan, et **elles sont lues sur le serveur** :
+`/jouer` et l'accueil sont des Server Components qui calculent la borne du jour et la
+descendent en props. Sur l'horloge du téléphone, un Android d'entrée de gamme mal réglé
+ouvrirait le dernier chapitre le premier jour, et il n'y aurait plus de feuilleton. Les
+deux pages se régénèrent toutes les quinze minutes, pour qu'un lecteur arrivé à 06h05 ne
+lise pas une version mise en cache la veille.
 
-**Livraison en cours : chapitres 1 à 3, douze épisodes.**
+Le récit entier est donc dans le bundle, y compris ce qui n'est pas encore ouvert. C'était
+impossible quand les 25 épisodes coûtaient 22 Ko sur un budget déjà dépassé ; la mesure du
+14 septembre donne **17 Ko** pour les treize épisodes qui restaient, et `/jouer` à
+**219 Ko**, sous le plafond. Le jour où un deuxième récit fera déborder ce budget, la
+sortie est le chargement à la demande par chapitre — pas le retour au geste manuel.
+
+Ce qui arrête le parcours n'est plus une frontière déclarée mais le numéro de chapitre du
+nœud **où l'on va** : un chapitre pas encore ouvert existe dans le bundle, on peut donc
+lire son numéro. Un identifiant faux reste une erreur bruyante, et ne se déguise plus en
+pause au milieu du récit.
+
+**Rythme actuel : un chapitre par jour à 06h00 UTC, du 11 au 18 septembre 2026.**
 
 ### Variables du parcours
 
@@ -63,11 +74,11 @@ Trois tests tombent si l'un des deux est oublié.
 | `appui` | booléen | tirage 50/50 à l'épisode 16 : la famille répond, ou pas |
 | `verdict` | `justice` / `oubli` | choix C, épisode 25 |
 
-`posture` est la seule variable posée dans la livraison en cours — le choix de l'épisode
-12 ne pose rien, ses deux branches se rejoignent. `appui` et `verdict`
-arrivent avec les chapitres 5 et 7 ; **aucune chronique n'est donc enregistrée ni
-partagée tant que le dernier chapitre n'est pas publié** — il n'y a pas de fin à
-calculer, et on ne montre pas un partage qui n'aurait rien de personnel à montrer.
+`posture` est la seule variable posée avant le chapitre 5 — le choix de l'épisode 12 ne
+pose rien, ses deux branches se rejoignent. `appui` et `verdict` arrivent avec les
+chapitres 5 et 7 ; **aucune chronique n'est donc enregistrée ni partagée tant que le
+dernier chapitre n'est pas ouvert** — il n'y a pas de fin à calculer, et on ne montre pas
+un partage qui n'aurait rien de personnel à montrer.
 
 ### Conventions d'écriture
 
@@ -105,7 +116,6 @@ soixante mots se lit comme un synopsis, et un synopsis ne se partage pas.
 | 10 | `l-hotel` | 3 | — | De l'autre côté. Point de vue extérieur |
 | 11 | `dalanda-devine` | 3 | — | Les yeux rouges, et le mensonge à sa cousine |
 | 12 | `la-promesse` | 3 | genre | Le corps, la fausse réconciliation. **Choix d'immersion** |
-| | | | | *— fin de la livraison en cours : écran de pause —* |
 | 13 | `quatre-mois` | 4 | genre | La privation, le contrôle, les retours tardifs |
 | 14 | `l-intruse` | 4 | posture | La maîtresse dans le salon |
 | 15 | `la-ceinture` | 4 | genre | Le point de bascule |
@@ -171,7 +181,7 @@ Les deux textes vivent dans les données, pas dans un composant.
 ### Principes UI/UX retenus
 
 - Distinction visuelle claire entre le texte narratif (serif) et les éléments d'interface (grotesque condensé)
-- Rail d'épisode visible pendant toute l'histoire pour renforcer la sensation de feuilleton plutôt que de simple lecture. La numérotation est double — nom de chapitre et numéro d'épisode : le nom donne l'ambiance, le chiffre donne le repère. Le total affiché est celui de la **livraison**, pas du récit complet : annoncer 25 épisodes quand 12 sont jouables se paie au moment où le lecteur bute sur la pause
+- Rail d'épisode visible pendant toute l'histoire pour renforcer la sensation de feuilleton plutôt que de simple lecture. La numérotation est double — nom de chapitre et numéro d'épisode : le nom donne l'ambiance, le chiffre donne le repère. Le total affiché est celui des **chapitres ouverts du jour**, pas du récit complet : annoncer 25 épisodes quand 12 sont jouables se paie au moment où le lecteur bute sur la pause
 - Le texte de chaque épisode se révèle mot à mot, et le révélé est **toujours sautable d'un tap**
 - Le nombre de fins restantes s'affiche sur l'écran de fin, jamais à l'accueil où il éventre le suspense
 - Catégories non disponibles visibles mais grisées, avec mention "Bientôt" — donne une impression de contenu à débloquer

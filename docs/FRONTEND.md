@@ -194,9 +194,10 @@ lecteur qui revient.
 La liste des chapitres et des nœuds n'est pas recopiée ici : elle vit dans `SPEC.md` §3,
 et une table recopiée devient fausse à la première réécriture.
 
-Le total affiché à droite du numéro d'épisode est celui de la **livraison en cours**, pas
-du récit complet. Annoncer « 03 / 25 » quand douze épisodes sont jouables se paie au
-moment où le lecteur bute sur l'écran de pause.
+Le total affiché à droite du numéro d'épisode est celui des **chapitres ouverts du jour**,
+pas du récit complet. Annoncer « 03 / 25 » quand douze épisodes sont jouables se paie au
+moment où le lecteur bute sur l'écran de pause. Ce total ne se compte pas dans l'écran : il
+descend en props depuis le Server Component, seul endroit où l'horloge est lue.
 
 Le rail porte `role="progressbar"` avec `aria-valuenow` sur le numéro d'épisode : un
 lecteur d'écran doit savoir où il en est, pas seulement voir un filet.

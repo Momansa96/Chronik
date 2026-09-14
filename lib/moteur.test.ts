@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { poidsDuMariage as publie } from "@/contenu/le-poids-d-un-mariage";
-import { chapitresSuivants } from "@/contenu/le-poids-d-un-mariage-suite";
+import { poidsDuMariage as categorie } from "@/contenu/le-poids-d-un-mariage";
 import type { Genre, Posture, Variables, Verdict } from "@/types/narration";
 import {
   appliquerChoix,
@@ -17,10 +16,10 @@ const POSTURES: Posture[] = ["face", "silence"];
 const VERDICTS: Verdict[] = ["justice", "oubli"];
 const GENRES: Genre[] = ["h", "f"];
 
-/* Les tests de contenu portent sur le recit entier : un chapitre pas encore
-   publie doit rester relisible et resolvable, sinon il pourrit en attendant son
-   tour. Les tests de borne, eux, interrogent `publie`. */
-const categorie = { ...publie, noeuds: [...publie.noeuds, ...chapitresSuivants] };
+/* Les tests de contenu portent sur le recit entier, pas sur les chapitres
+   ouverts du jour : un chapitre qui attend sa date doit rester relisible et
+   resolvable, sinon il pourrit en attendant son tour. Ce qui depend de la date
+   est teste dans livraison.test.ts, ou la date est fournie. */
 
 function variables(partiel: Partial<Variables> = {}): Variables {
   return { prenom: "Ednord", genre: "h", amour: "Chimène", ...partiel };
@@ -84,7 +83,7 @@ describe("textes du contenu", () => {
                 n.question ? resoudreTexte(n.question, v) : "",
                 ...(n.choix ?? []).map((c) => resoudreTexte(c.libelle, v)),
               ]),
-              resoudreTexte(categorie.pause.texte, v),
+              ...categorie.chapitres.flatMap((c) => (c.suite ? [resoudreTexte(c.suite, v)] : [])),
               fin.titre,
               resoudreTexte(fin.texte, v),
               resoudreTexte(fin.morale, v),
@@ -180,50 +179,12 @@ describe("arbre narratif", () => {
     }
   });
 
-  /* La borne de livraison est un chiffre facile a bouger seul. Ces deux tests
-     disent tout de suite que le repere "EPISODE 03 / 07" a cesse d'etre vrai. */
-  it("déclare une borne de livraison qui existe dans les chapitres", () => {
-    expect(publie.livraison.chapitres).toBeGreaterThanOrEqual(1);
-    expect(publie.livraison.chapitres).toBeLessThanOrEqual(publie.chapitres.length);
-  });
-
-  /* Le piege du decoupage en deux fichiers : deplacer un bloc sans bouger les
-     nombres, ou l'inverse. Ces deux tests disent lequel des deux a ete oublie. */
-  it("n'embarque dans l'application que les chapitres publiés", () => {
-    for (const noeud of publie.noeuds) {
-      expect(noeud.chapitre, `${noeud.id} dépasse la borne`).toBeLessThanOrEqual(
-        publie.livraison.chapitres,
-      );
-    }
-    for (const noeud of chapitresSuivants) {
-      expect(noeud.chapitre, `${noeud.id} devrait être publié`).toBeGreaterThan(
-        publie.livraison.chapitres,
-      );
-    }
-  });
-
-  /* Le garde-fou de la borne : `derniers` doit decrire exactement la frontiere.
-     Trop court, un lecteur tombe sur « noeud inconnu » au milieu du recit ;
-     trop long, une erreur de cablage se deguise en pause. */
-  it("déclare exactement les nœuds dont la suite n'est pas publiée", () => {
-    const publies = new Set(publie.noeuds.map((n) => n.id));
-    const sortants = publie.noeuds
-      .filter((n) =>
-        [...(n.suivant ? [n.suivant] : []), ...(n.choix ?? []).map((c) => c.suivant)].some(
-          (cible) => cible !== "fin" && !publies.has(cible),
-        ),
-      )
-      .map((n) => n.id);
-
-    expect([...publie.livraison.derniers].sort()).toEqual(sortants.sort());
-    for (const id of publie.livraison.derniers) {
-      expect(publies.has(id), `nœud de borne inconnu : ${id}`).toBe(true);
-    }
-  });
-
-  it("annonce autant d'épisodes que le plus long parcours publié", () => {
-    const dernier = Math.max(...publie.noeuds.map((n) => n.episode));
-    expect(publie.livraison.episodes).toBe(dernier);
+  /* Le nom de chapitre affiche sur le rail se lit a l'index `chapitre - 1` :
+     une table plus courte que le recit rendrait ce rail vide sans rien casser
+     ailleurs. */
+  it("nomme autant de chapitres que le récit en compte", () => {
+    const dernier = Math.max(...categorie.noeuds.map((n) => n.chapitre));
+    expect(categorie.chapitres.length).toBe(dernier);
   });
 });
 

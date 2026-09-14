@@ -63,6 +63,19 @@ export type Fin = {
   morale: Texte;
 };
 
+export type Chapitre = {
+  nom: string;
+  /* Instant d'ouverture, ISO 8601 avec fuseau explicite. Compare a une date
+     FOURNIE par l'appelant, jamais a un Date.now() lu au fond du moteur : c'est
+     ce qui rend la borne testable a n'importe quelle date, et ce qui empeche
+     l'horloge du telephone de decider a la place du serveur. */
+  ouverture: string;
+  /* Teaser affiche sur l'ecran de pause quand ce chapitre se termine et que le
+     suivant n'est pas encore ouvert. Absent sur le dernier chapitre : apres
+     lui il y a une fin, pas un rendez-vous. */
+  suite?: string;
+};
+
 export type Categorie = {
   id: string;
   titre: string;
@@ -75,31 +88,21 @@ export type Categorie = {
      rien. */
   aide: string;
   /* Un chapitre porte un nom : un compteur seul decourage, un nom seul perd le
-     lecteur qui revient (docs/DIRECTION-ARTISTIQUE.md §7). */
-  chapitres: string[];
-  /* Bornes de la livraison en cours. Le recit complet vit dans contenu/ ;
-     seuls les chapitres jusqu'a `chapitres` sont jouables, et le parcours
-     s'arrete sur l'ecran de pause en arrivant au suivant.
-     Publier la suite se fait en changeant ces deux nombres — c'est pour ca
-     qu'ils sont cote a cote : un seul des deux qui bouge, et le repere
-     "EPISODE 03 / 07" ment.
-     `episodes` compte le parcours le plus long DANS ces chapitres ; il se
-     declare au lieu de se compter, puisque les branches sautent des noeuds. */
-  livraison: {
-    chapitres: number;
-    episodes: number;
-    /* Noeuds depuis lesquels la suite n'est pas encore publiee. Declares, pas
-       deduits : le noeud d'arrivee ne figure pas dans ce fichier, on ne peut
-       donc pas lire son chapitre pour decider. Le declarer garde la propriete
-       qui compte — un `suivant` inconnu qui n'est pas liste ici reste une
-       erreur bruyante, et non une pause silencieuse au milieu du recit. */
-    derniers: string[];
-  };
+     lecteur qui revient (docs/DIRECTION-ARTISTIQUE.md §7). Il porte aussi la
+     date a laquelle il s'ouvre, ce qui est desormais la seule chose a ecrire
+     pour publier la suite : plus de geste le matin, donc plus de matin ou le
+     geste est oublie. L'ordre du tableau est l'ordre des chapitres, et un test
+     exige des dates croissantes. */
+  chapitres: Chapitre[];
 
-  /* Affiche quand le parcours atteint un chapitre non publie. Ce n'est pas une
-     fin : aucune variable n'est encore posee, il n'y a donc rien a calculer ni
-     a partager d'une chronique. C'est un rendez-vous. */
-  pause: { titre: string; texte: Texte; relance: string };
+  /* Affiche quand le parcours atteint un chapitre pas encore ouvert. Ce n'est
+     pas une fin : aucune variable n'est encore posee, il n'y a donc rien a
+     calculer ni a partager d'une chronique. C'est un rendez-vous.
+     Seul le titre est ici. Le corps depend du chapitre qu'on vient de terminer
+     et vit sur ce chapitre (`Chapitre.suite`) ; la relance depend de la date du
+     prochain et se calcule (lib/livraison). Ecrire « Nouveau chapitre demain »
+     en dur serait un mensonge le jour ou le rythme change. */
+  pause: { titre: string };
   noeudInitial: string;
   noeuds: Noeud[];
   fins: Fin[];

@@ -1,70 +1,33 @@
-"use client";
-
-import { useReducer, useState } from "react";
 import { poidsDuMariage as categorie } from "@/contenu/le-poids-d-un-mariage";
-import { tirerAmour, trouverNoeud } from "@/lib/moteur";
-import { origineDuParcours, signaler } from "@/lib/mesure";
-import { ETAT_INITIAL, reducteur } from "@/lib/parcours";
-import EcranFin from "./EcranFin";
-import EcranHistoire from "./EcranHistoire";
-import EcranPause from "./EcranPause";
-import EcranPrenom from "./EcranPrenom";
+import {
+  chapitresOuverts,
+  episodesOuverts,
+  episodesSelonPosture,
+  etiquetteProchainChapitre,
+} from "@/lib/livraison";
+import Parcours from "./Parcours";
 
-/* Le parcours entier tient dans une seule route : une navigation par noeud
-   ajouterait huit allers-retours pour afficher du texte deja charge
-   (docs/FRONTEND.md §2). La logique d'avancement, elle, vit dans lib/parcours. */
+/* Server Component mince, dont le seul travail est de dater la borne. C'est ici
+   que l'horloge est lue, et nulle part ailleurs : sur le client, ce serait celle
+   du telephone, et un appareil mal regle ouvrirait le dernier chapitre le
+   premier jour.
+
+   Un chapitre s'ouvre a 06h00 UTC — l'heure d'Abidjan. La page est donc
+   regeneree au plus toutes les quinze minutes : un lecteur qui arrive a 06h05
+   ne doit pas lire une version mise en cache la veille, et quatre-vingt-seize
+   rendus par jour ne coutent rien (SPEC.md §2). */
+export const revalidate = 900;
 
 export default function Jouer() {
-  const [etat, envoyer] = useReducer(reducteur, ETAT_INITIAL);
-  /* Hors du reducteur : ce n'est pas une variable narrative, seulement une
-     information de mesure transmise a l'enregistrement. */
-  const [amourSaisi, setAmourSaisi] = useState(false);
-
-  if (etat.etape === "prenom") {
-    return (
-      <EcranPrenom
-        onDemarrer={(prenom, genre, amourDuJoueur) => {
-          setAmourSaisi(amourDuJoueur !== "");
-          signaler("demarrage", origineDuParcours(window.location.search));
-          envoyer({
-            type: "demarrer",
-            variables: {
-              prenom,
-              genre,
-              amour: amourDuJoueur || tirerAmour(categorie, genre),
-            },
-            tirage: Math.random(),
-          });
-        }}
-      />
-    );
-  }
-
-  if (etat.etape === "pause") {
-    return (
-      <EcranPause
-        variables={etat.variables}
-        onRecommencer={() => envoyer({ type: "recommencer" })}
-      />
-    );
-  }
-
-  if (etat.etape === "fin") {
-    return (
-      <EcranFin
-        variables={etat.variables}
-        amourSaisi={amourSaisi}
-        onRecommencer={() => envoyer({ type: "recommencer" })}
-      />
-    );
-  }
+  const maintenant = new Date();
+  const ouverts = chapitresOuverts(categorie, maintenant);
 
   return (
-    <EcranHistoire
-      noeud={trouverNoeud(categorie, etat.noeudId)}
-      variables={etat.variables}
-      onChoisir={(choix) => envoyer({ type: "choisir", choix, tirage: Math.random() })}
-      onAvancer={() => envoyer({ type: "avancer", tirage: Math.random() })}
+    <Parcours
+      chapitresOuverts={ouverts}
+      episodesOuverts={episodesOuverts(categorie, ouverts)}
+      episodesSelonPosture={episodesSelonPosture(categorie, ouverts)}
+      relance={etiquetteProchainChapitre(categorie, ouverts, maintenant)}
     />
   );
 }

@@ -12,20 +12,42 @@ import ReveleTexte from "./ReveleTexte";
    il n'existe pas de fin a calculer — et on ne montre pas un partage qui
    n'aurait rien de personnel a montrer. Le partage revient avec le dernier
    chapitre. Ce qui est offert a la place, c'est la relecture : la posture
-   choisie au chapitre 1 change trois des sept episodes. */
+   choisie au chapitre 1 change plusieurs episodes, et leur nombre se compte sur
+   les chapitres ouverts du jour plutot que de s'ecrire en dur — un chapitre qui
+   s'ouvre tout seul rendrait faux un chiffre ecrit a la main. */
 
 type Props = {
   variables: Variables;
+  /* Le chapitre qu'on vient de terminer : c'est lui qui porte le teaser. */
+  chapitre: number;
+  episodes: number;
+  episodesSelonPosture: number;
+  relance: string;
   onRecommencer: () => void;
 };
 
-export default function EcranPause({ variables, onRecommencer }: Props) {
+export default function EcranPause({
+  variables,
+  chapitre,
+  episodes,
+  episodesSelonPosture,
+  relance,
+  onRecommencer,
+}: Props) {
+  /* Un teaser manquant ne se rattrape pas en affichant du vide : seul le dernier
+     chapitre n'en porte pas, et apres lui il n'y a pas de pause. Y arriver
+     signifie que le cablage est faux, et ca doit s'entendre. */
+  const suite = categorie.chapitres[chapitre - 1]?.suite;
+  if (!suite) {
+    throw new Error(`pause atteinte apres le chapitre ${chapitre}, qui n'annonce pas de suite`);
+  }
+
   const [lu, setLu] = useState(false);
   const dejaSignale = useRef(false);
 
   useEffect(() => {
     /* Le double rendu de StrictMode compterait deux fois. C'est la mesure qui
-       dit si la livraison en deux chapitres fait revenir : elle doit etre
+       dit si une chronique publiee en feuilleton fait revenir : elle doit etre
        juste. */
     if (dejaSignale.current) return;
     dejaSignale.current = true;
@@ -34,13 +56,13 @@ export default function EcranPause({ variables, onRecommencer }: Props) {
 
   return (
     <main
-      data-chapitre={categorie.livraison.chapitres}
+      data-chapitre={chapitre}
       className="halo mx-auto flex min-h-[100dvh] max-w-md flex-col justify-center gap-8 px-6 py-12"
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
           <p className="font-mobilier text-[10px] uppercase tracking-[0.18em] text-craie-basse">
-            {categorie.pause.relance}
+            {relance}
           </p>
           <h1
             className="text-[34px] uppercase leading-[0.98] text-craie"
@@ -56,7 +78,10 @@ export default function EcranPause({ variables, onRecommencer }: Props) {
         </div>
 
         <ReveleTexte
-          texte={resoudreTexte(categorie.pause.texte, variables)}
+          texte={resoudreTexte(
+            `Vous venez de terminer le chapitre ${chapitre}.\n\n${suite}`,
+            variables,
+          )}
           onFini={() => setLu(true)}
           className="flex flex-col gap-4 font-narration text-[17px] leading-[1.68]"
         />
@@ -68,7 +93,7 @@ export default function EcranPause({ variables, onRecommencer }: Props) {
         }`}
       >
         <p className="font-mobilier text-[10px] uppercase tracking-[0.16em] text-craie-basse">
-          Le choix du chapitre 1 change trois épisodes sur sept
+          Le choix du chapitre 1 change {episodesSelonPosture} épisodes sur {episodes}
         </p>
 
         <button

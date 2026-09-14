@@ -1,11 +1,15 @@
-/* Exporte les chapitres pas encore publies en Markdown relisible.
+/* Exporte le recit entier en Markdown relisible.
    Usage : node scripts/exporter-chapitres.mjs
 
    Pourquoi un script plutot qu'un fichier ecrit a la main : le Markdown serait
    alors une seconde version des memes textes, et deux versions d'un meme texte
    finissent toujours par diverger — celle qu'on corrige et celle qu'on oublie.
-   Ici la source reste contenu/le-poids-d-un-mariage-suite.ts, et le document se
+   Ici la source reste contenu/le-poids-d-un-mariage.ts, et le document se
    regenere.
+
+   Il exporte TOUT le recit, pas seulement ce qui n'est pas encore ouvert : un
+   document dont le contenu depend du jour ou on le regenere ferait echouer
+   --verifier tout seul, un matin, sans que rien n'ait change.
 
    Les marqueurs {prenom}, {amour}, [m/f] et <m/f> sont laisses tels quels :
    c'est ce qu'une relecture doit voir. Les resoudre pour un joueur imaginaire
@@ -17,20 +21,9 @@
    configuration de Next. Le bruit est le moindre des deux maux. */
 
 import { readFileSync, writeFileSync } from "node:fs";
-import { chapitresSuivants } from "../contenu/le-poids-d-un-mariage-suite.ts";
+import { poidsDuMariage } from "../contenu/le-poids-d-un-mariage.ts";
 
-const SOURCE = "contenu/le-poids-d-un-mariage.ts";
-const SORTIE = "docs/CHAPITRES_A_VENIR.md";
-
-/* Les noms de chapitres vivent dans le fichier publie, qu'on ne veut pas
-   importer pour ca : il embarque les sept episodes en ligne. Une lecture
-   textuelle suffit, et son echec se voit tout de suite. */
-function nomsDeChapitres() {
-  const fichier = readFileSync(SOURCE, "utf8");
-  const bloc = fichier.match(/chapitres: \[([\s\S]*?)\],/);
-  if (!bloc) throw new Error(`chapitres introuvables dans ${SOURCE}`);
-  return [...bloc[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-}
+const SORTIE = "docs/HISTOIRE.md";
 
 const ETIQUETTES = {
   genre: { h: "joueur : homme", f: "joueuse : femme" },
@@ -56,13 +49,13 @@ function rendreTexte(texte) {
     .join("\n---\n\n");
 }
 
-const chapitres = nomsDeChapitres();
+const { chapitres, noeuds } = poidsDuMariage;
 const lignes = [
-  "# Le poids d'un mariage — chapitres à venir",
+  "# Le poids d'un mariage — le récit entier",
   "",
   "**Document généré. Ne pas le modifier à la main.**",
   "",
-  "La source des textes est `contenu/le-poids-d-un-mariage-suite.ts` ; ce fichier",
+  "La source des textes est `contenu/le-poids-d-un-mariage.ts` ; ce fichier",
   "n'est là que pour se relire. Après toute réécriture :",
   "",
   "```",
@@ -73,17 +66,26 @@ const lignes = [
   "doit vérifier : `{prenom}` et `{amour}` sont remplacés à l'affichage,",
   "`[masculin/féminin]` s'accorde sur le joueur, `<masculin/féminin>` sur l'époux.",
   "",
-  "Publier un chapitre demande deux gestes solidaires : déplacer son bloc de nœuds",
-  "vers `contenu/le-poids-d-un-mariage.ts`, et augmenter les deux nombres de",
-  "`livraison`. Trois tests tombent si l'un des deux est oublié.",
+  "Un chapitre s'ouvre tout seul à la date écrite dans `chapitres`. Ce document",
+  "montre donc aussi ce qui n'est pas encore en ligne : c'est le seul endroit où",
+  "relire un chapitre avant le matin où il s'ouvrira sans prévenir.",
   "",
 ];
 
 let chapitreCourant = null;
-for (const noeud of chapitresSuivants) {
+for (const noeud of noeuds) {
   if (noeud.chapitre !== chapitreCourant) {
     chapitreCourant = noeud.chapitre;
-    lignes.push("", "---", "", `## Chapitre ${chapitreCourant} — ${chapitres[chapitreCourant - 1]}`, "");
+    const chapitre = chapitres[chapitreCourant - 1];
+    lignes.push(
+      "",
+      "---",
+      "",
+      `## Chapitre ${chapitreCourant} — ${chapitre.nom}`,
+      "",
+      `*Ouvre le ${chapitre.ouverture}.*`,
+      "",
+    );
   }
 
   lignes.push(`### Épisode ${noeud.episode} — ${noeud.titre}`, "");
@@ -114,5 +116,5 @@ if (process.argv.includes("--verifier")) {
   console.log(`${SORTIE} — a jour`);
 } else {
   writeFileSync(SORTIE, rendu);
-  console.log(`${SORTIE} — ${chapitresSuivants.length} épisodes`);
+  console.log(`${SORTIE} — ${noeuds.length} épisodes`);
 }

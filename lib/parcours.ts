@@ -8,7 +8,9 @@ import type { Choix, Variables } from "@/types/narration";
 export type Etat =
   | { etape: "prenom" }
   | { etape: "histoire"; noeudId: string; variables: Variables }
-  | { etape: "pause"; variables: Variables }
+  /* Le chapitre qu'on vient de terminer, pas celui qui s'ouvrira : c'est lui
+     qui porte le teaser a afficher sur la pause. */
+  | { etape: "pause"; variables: Variables; chapitre: number }
   | { etape: "fin"; variables: Variables };
 
 /* Les tirages sont faits par l'appelant et passes dans l'action : le reducteur
@@ -21,46 +23,54 @@ export type Action =
 
 export const ETAT_INITIAL: Etat = { etape: "prenom" };
 
-/* Se lit sur le noeud qu'on quitte, jamais sur celui ou l'on va : celui-la
-   n'existe pas encore dans le bundle, et l'y chercher confondrait « pas encore
-   publie » avec « identifiant faux ». */
-function aAtteintLaBorne(noeudId: string): boolean {
-  return categorie.livraison.derniers.includes(noeudId);
-}
+/* Le reducteur est fabrique pour un nombre de chapitres ouverts, calcule sur le
+   serveur et descendu jusqu'ici. Il reste donc pur, et deux tests peuvent jouer
+   le meme parcours a deux dates differentes sans toucher a l'horloge.
 
-function entrer(noeudId: string, variables: Variables, tirage: number): Etat {
-  if (noeudId === "fin") return { etape: "fin", variables };
-  const noeud = trouverNoeud(categorie, noeudId);
-  return {
-    etape: "histoire",
-    noeudId,
-    variables: appliquerTirage(noeud, variables, () => tirage),
-  };
-}
-
-export function reducteur(etat: Etat, action: Action): Etat {
-  switch (action.type) {
-    case "demarrer":
-      return entrer(categorie.noeudInitial, action.variables, action.tirage);
-
-    case "choisir":
-      if (etat.etape !== "histoire") return etat;
-      if (aAtteintLaBorne(etat.noeudId)) return { etape: "pause", variables: etat.variables };
-      return entrer(
-        action.choix.suivant,
-        appliquerChoix(etat.variables, action.choix),
-        action.tirage,
-      );
-
-    case "avancer": {
-      if (etat.etape !== "histoire") return etat;
-      if (aAtteintLaBorne(etat.noeudId)) return { etape: "pause", variables: etat.variables };
-      const suivant = trouverNoeud(categorie, etat.noeudId).suivant;
-      if (!suivant) return etat;
-      return entrer(suivant, etat.variables, action.tirage);
+   La borne se lit maintenant sur le noeud OU L'ON VA, alors qu'elle se lisait
+   sur celui qu'on quitte : le recit entier est dans le bundle, un chapitre pas
+   encore ouvert existe donc, et on peut lire son numero. Un identifiant faux,
+   lui, reste une erreur bruyante de trouverNoeud — il ne se deguise pas en
+   pause au milieu du recit. */
+export function creerReducteur(chapitresOuverts: number) {
+  function entrer(noeudId: string, variables: Variables, tirage: number, quitte: number): Etat {
+    if (noeudId === "fin") return { etape: "fin", variables };
+    const noeud = trouverNoeud(categorie, noeudId);
+    if (noeud.chapitre > chapitresOuverts) {
+      return { etape: "pause", variables, chapitre: quitte };
     }
-
-    case "recommencer":
-      return ETAT_INITIAL;
+    return {
+      etape: "histoire",
+      noeudId,
+      variables: appliquerTirage(noeud, variables, () => tirage),
+    };
   }
+
+  return function reducteur(etat: Etat, action: Action): Etat {
+    switch (action.type) {
+      case "demarrer":
+        return entrer(categorie.noeudInitial, action.variables, action.tirage, 0);
+
+      case "choisir": {
+        if (etat.etape !== "histoire") return etat;
+        const quitte = trouverNoeud(categorie, etat.noeudId).chapitre;
+        return entrer(
+          action.choix.suivant,
+          appliquerChoix(etat.variables, action.choix),
+          action.tirage,
+          quitte,
+        );
+      }
+
+      case "avancer": {
+        if (etat.etape !== "histoire") return etat;
+        const noeud = trouverNoeud(categorie, etat.noeudId);
+        if (!noeud.suivant) return etat;
+        return entrer(noeud.suivant, etat.variables, action.tirage, noeud.chapitre);
+      }
+
+      case "recommencer":
+        return ETAT_INITIAL;
+    }
+  };
 }
