@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { poidsDuMariage as categorie } from "@/contenu/le-poids-d-un-mariage";
-import { chapitresSuivants } from "@/contenu/le-poids-d-un-mariage-suite";
 import {
   appliquerChoix,
   appliquerTirage,
@@ -8,7 +7,7 @@ import {
   resoudreTexte,
   trouverNoeud,
 } from "@/lib/moteur";
-import { ETAT_INITIAL, reducteur, type Etat } from "@/lib/parcours";
+import { ETAT_INITIAL, creerReducteur, type Etat } from "@/lib/parcours";
 import type { Choix, Genre, Posture, Variables, Verdict } from "@/types/narration";
 
 type Intentions = {
@@ -37,9 +36,10 @@ function choixVoulu(noeudId: string, choix: Choix[], i: Intentions): Choix {
   return choix[i.immersion];
 }
 
-/* Parcours joue a travers le reducteur, donc soumis a la borne de livraison :
-   c'est ce que voit reellement un lecteur aujourd'hui. */
-function jouer(i: Intentions): { etat: Etat; episodes: number[] } {
+/* Parcours joue a travers le reducteur, donc soumis a la borne : c'est ce que
+   voit reellement un lecteur le jour ou `ouverts` chapitres sont ouverts. */
+function jouer(i: Intentions, ouverts: number): { etat: Etat; episodes: number[] } {
+  const reducteur = creerReducteur(ouverts);
   const variables: Variables = { prenom: "Ednord", genre: i.genre, amour: "Chimène" };
   const tirage = tirageDe(i.appui);
   let etat = reducteur(ETAT_INITIAL, { type: "demarrer", variables, tirage });
@@ -67,21 +67,17 @@ function jouer(i: Intentions): { etat: Etat; episodes: number[] } {
   return { etat, episodes };
 }
 
-/* Le recit entier, chapitres publies et suite reunis. Il n'existe que dans les
-   tests : c'est precisement ce qui permet a l'application de ne pas l'embarquer. */
-const recitComplet = { ...categorie, noeuds: [...categorie.noeuds, ...chapitresSuivants] };
-
-/* Meme traversee, mais sans la borne : elle prouve que les chapitres deja
-   ecrits et pas encore publies mènent bien quelque part. Sans ce test, une
-   erreur de cablage au chapitre 6 ne se decouvrirait que le jour de sa mise en
-   ligne. */
+/* Meme traversee, mais sans la borne : elle prouve que les chapitres pas encore
+   ouverts mènent bien quelque part. Sans ce test, une erreur de cablage au
+   chapitre 6 ne se decouvrirait que le matin de son ouverture — et il n'y aurait
+   alors personne pour la voir avant les lecteurs. */
 function traverserToutLArbre(i: Intentions): { finId: string; variables: Variables } {
   let variables: Variables = { prenom: "Ednord", genre: i.genre, amour: "Chimène" };
   const alea = () => tirageDe(i.appui);
-  let id = recitComplet.noeudInitial;
+  let id = categorie.noeudInitial;
 
   for (let pas = 0; pas < 40; pas++) {
-    const noeud = trouverNoeud(recitComplet, id);
+    const noeud = trouverNoeud(categorie, id);
     variables = appliquerTirage(noeud, variables, alea);
     expect(() => resoudreTexte(noeud.texte, variables)).not.toThrow();
 
@@ -132,25 +128,50 @@ describe("récit complet, hors borne de livraison", () => {
   });
 });
 
-describe("parcours publié", () => {
-  it("s'arrête sur la pause en entrant dans le premier chapitre non publié", () => {
+describe("parcours borné par la date", () => {
+  const TOUS = categorie.chapitres.length;
+
+  /* Le test est joue a CHAQUE borne possible, pas seulement a celle du jour :
+     un chapitre s'ouvre desormais tout seul, et personne ne sera devant l'ecran
+     le matin ou il s'ouvre. Une erreur de cablage au chapitre 6 doit tomber
+     aujourd'hui, pas le 17 a six heures. */
+  it("s'arrête sur la pause en entrant dans le premier chapitre non ouvert", () => {
+    for (let ouverts = 1; ouverts < TOUS; ouverts++) {
+      for (const i of toutesLesIntentions()) {
+        const { etat, episodes } = jouer(i, ouverts);
+        expect(etat.etape, `pause manquée à ${ouverts} chapitres (${i.genre}/${i.posture})`).toBe(
+          "pause",
+        );
+        if (etat.etape !== "pause") throw new Error("état inattendu");
+
+        /* Le teaser affiche est celui du chapitre qu'on QUITTE. S'il annoncait
+           le chapitre suivant, l'ecran promettrait ce que le lecteur vient de
+           lire. */
+        expect(etat.chapitre).toBe(ouverts);
+        expect(categorie.chapitres[ouverts - 1].suite, `teaser manquant (${ouverts})`).toBeTruthy();
+
+        const dernier = Math.max(
+          ...categorie.noeuds.filter((n) => n.chapitre <= ouverts).map((n) => n.episode),
+        );
+        expect(episodes.at(-1)).toBe(dernier);
+      }
+    }
+  });
+
+  /* Le dernier chapitre ouvert, il n'y a plus de rendez-vous : une pause
+     afficherait un teaser qui n'existe pas, et le partage ne viendrait jamais. */
+  it("mène à la fin quand tous les chapitres sont ouverts", () => {
     for (const i of toutesLesIntentions()) {
-      const { etat, episodes } = jouer(i);
-      expect(etat.etape, `le parcours n'atteint pas la pause (${i.genre}/${i.posture})`).toBe(
-        "pause",
-      );
-      expect(episodes.at(-1)).toBe(categorie.livraison.episodes);
+      const { etat } = jouer(i, TOUS);
+      expect(etat.etape, `fin manquée (${i.genre}/${i.posture})`).toBe("fin");
     }
   });
 
   it("pose la posture avant la pause, et rien d'autre", () => {
-    const { etat } = jouer({
-      genre: "f",
-      posture: "silence",
-      appui: true,
-      verdict: "oubli",
-      immersion: 0,
-    });
+    const { etat } = jouer(
+      { genre: "f", posture: "silence", appui: true, verdict: "oubli", immersion: 0 },
+      3,
+    );
     if (etat.etape !== "pause") throw new Error("état inattendu");
     expect(etat.variables.posture).toBe("silence");
     expect(etat.variables.appui).toBeUndefined();
@@ -158,27 +179,23 @@ describe("parcours publié", () => {
   });
 
   it("fait progresser les épisodes sans jamais reculer", () => {
-    const { episodes } = jouer({
-      genre: "f",
-      posture: "face",
-      appui: false,
-      verdict: "justice",
-      immersion: 0,
-    });
-    expect(episodes[0]).toBe(1);
-    for (let n = 1; n < episodes.length; n++) {
-      expect(episodes[n]).toBeGreaterThan(episodes[n - 1]);
+    for (let ouverts = 1; ouverts <= TOUS; ouverts++) {
+      const { episodes } = jouer(
+        { genre: "f", posture: "face", appui: false, verdict: "justice", immersion: 0 },
+        ouverts,
+      );
+      expect(episodes[0]).toBe(1);
+      for (let n = 1; n < episodes.length; n++) {
+        expect(episodes[n]).toBeGreaterThan(episodes[n - 1]);
+      }
     }
   });
 
   it("revient à l'écran du prénom quand on recommence", () => {
-    const { etat } = jouer({
-      genre: "h",
-      posture: "face",
-      appui: false,
-      verdict: "justice",
-      immersion: 0,
-    });
-    expect(reducteur(etat, { type: "recommencer" })).toEqual(ETAT_INITIAL);
+    const { etat } = jouer(
+      { genre: "h", posture: "face", appui: false, verdict: "justice", immersion: 0 },
+      3,
+    );
+    expect(creerReducteur(3)(etat, { type: "recommencer" })).toEqual(ETAT_INITIAL);
   });
 });

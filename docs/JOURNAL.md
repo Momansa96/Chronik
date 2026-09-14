@@ -12,6 +12,74 @@ pas celles qu'on suppose.
 
 ---
 
+## 14 septembre 2026 — la publication ne dépend plus de personne
+
+Écrit dans la foulée de la publication du chapitre 3 (entrée suivante), et pour la même
+raison : Ednord a fait remarquer qu'un chapitre par jour à la main ne tiendrait pas. Il
+avait raison, et la procédure en deux gestes n'aurait pas survécu à un dimanche.
+
+**Ce qui décide, c'est une mesure.** Le mécanisme des deux fichiers existait pour un
+problème de poids : en septembre, les 25 épisodes coûtaient 22 Ko sur un budget déjà
+dépassé. Mesure refaite le 14, même méthode avant/après, `develop` construite dans un
+arbre de travail séparé : le récit entier coûte **17 Ko de plus** que les trois chapitres
+ouverts, et `/jouer` passe de 201,8 à **219,0 Ko** — sous le plafond. Le problème que
+résolvait la corvée n'existait plus ; il ne restait que la corvée.
+
+**Ce qui change.** `contenu/le-poids-d-un-mariage-suite.ts` disparaît, ses treize épisodes
+rejoignent le fichier joué. `livraison: { chapitres, episodes, derniers }` est remplacé
+par une date d'ouverture et un teaser sur chaque entrée de `chapitres`. Tout le reste se
+calcule (`lib/livraison.ts`) : le nombre d'épisodes du rail, le nombre d'épisodes que la
+posture fait varier, et la relance « Nouveau chapitre demain » — qui était écrite en dur
+et serait devenue fausse au premier changement de rythme.
+
+**La borne change de côté, et c'est le contraire de septembre.** Elle se lisait alors sur
+le nœud qu'on quitte, précisément parce que le nœud d'arrivée n'existait pas dans le
+bundle. Il existe maintenant : la borne se lit donc sur le nœud **où l'on va**, et la
+liste `derniers` disparaît avec le problème qui l'avait justifiée. La propriété qui compte
+survit — un identifiant faux reste une erreur bruyante de `trouverNoeud`, jamais une pause
+silencieuse.
+
+**L'horloge est le vrai piège.** Lue sur le client, c'est celle du téléphone : un Android
+d'entrée de gamme mal réglé ouvre le dernier chapitre le premier jour, et il n'y a plus de
+feuilleton. Aucune fonction de `lib/livraison.ts` ne lit l'heure — elles la reçoivent
+toutes en paramètre. `/jouer` devient un Server Component mince qui la lit une fois et
+descend la borne en props, et le parcours client passe dans `app/jouer/Parcours.tsx`. Les
+deux pages se régénèrent toutes les quinze minutes : un lecteur arrivé à 06h05 ne doit pas
+lire une page mise en cache la veille, et 96 rendus par jour ne coûtent rien.
+
+**Le test ne peut plus être joué le jour J par un humain.** Personne ne sera devant
+l'écran le 17 à six heures. `parcours.test.ts` joue donc les 32 parcours à **chaque borne
+possible**, pas seulement à celle du jour : une erreur de câblage au chapitre 6 tombe
+aujourd'hui. Les quatre garde-fous ont été vérifiés par mutation — date qui recule, teaser
+retiré, pause qui annonce le mauvais chapitre, borne lue une minute trop tôt : chacun fait
+tomber entre 1 et 2 tests.
+
+### Incident — deux fichiers écrasés par mes propres `git checkout`
+
+Pour prouver que les nouveaux tests pouvaient échouer, j'ai muté un fichier, lancé les
+tests, puis restauré avec `git checkout -- <fichier>`. Sur un fichier **non commité**,
+cette commande ne défait pas la mutation : elle restaure la version de `HEAD` et jette tout
+le travail en cours. `contenu/le-poids-d-un-mariage.ts` et `lib/parcours.ts` ont été perdus
+et refaits.
+
+La parade est bête : copier le fichier ailleurs avant de le muter, et le recopier après.
+C'est ce que fait la seconde passe, et c'est elle qui a servi à vérifier les quatre
+garde-fous ci-dessus.
+
+### Vérifié dans ce tour
+
+`npx vitest run` → 60 tests, 6 fichiers, tout passe. `npx tsc --noEmit` → aucune erreur.
+`npx eslint .` → aucun avertissement. `npm run build` → succès, `/` et `/jouer` en
+`Revalidate 15m`. Poids sur `next start` : accueil 181,7 Ko inchangé, `/jouer` 219,0 Ko.
+`docs/CHAPITRES_A_VENIR.md` devient `docs/HISTOIRE.md` (le récit entier, 25 épisodes) :
+un document qui ne contenait que le non-publié aurait changé de contenu tout seul au fil
+des dates, et fait échouer `--verifier` un matin sans que rien n'ait changé.
+
+**Pas vérifié : le rendu à l'écran.** L'extension Chrome ne répond pas depuis ce poste.
+Personne n'a encore vu l'écran de pause afficher un teaser de chapitre.
+
+---
+
 ## 14 septembre 2026 — publication du chapitre 3
 
 Deuxième livraison du feuilleton. Les cinq épisodes du chapitre 3 (8 à 12, de

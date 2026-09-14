@@ -1,8 +1,8 @@
-# Le poids d'un mariage — chapitres à venir
+# Le poids d'un mariage — le récit entier
 
 **Document généré. Ne pas le modifier à la main.**
 
-La source des textes est `contenu/le-poids-d-un-mariage-suite.ts` ; ce fichier
+La source des textes est `contenu/le-poids-d-un-mariage.ts` ; ce fichier
 n'est là que pour se relire. Après toute réécriture :
 
 ```
@@ -13,14 +13,1571 @@ Les marqueurs sont laissés en place, parce que ce sont eux qu'une relecture
 doit vérifier : `{prenom}` et `{amour}` sont remplacés à l'affichage,
 `[masculin/féminin]` s'accorde sur le joueur, `<masculin/féminin>` sur l'époux.
 
-Publier un chapitre demande deux gestes solidaires : déplacer son bloc de nœuds
-vers `contenu/le-poids-d-un-mariage.ts`, et augmenter les deux nombres de
-`livraison`. Trois tests tombent si l'un des deux est oublié.
+Un chapitre s'ouvre tout seul à la date écrite dans `chapitres`. Ce document
+montre donc aussi ce qui n'est pas encore en ligne : c'est le seul endroit où
+relire un chapitre avant le matin où il s'ouvrira sans prévenir.
+
+
+---
+
+## Chapitre 1 — Six heures trente
+
+*Ouvre le 2026-09-11T06:00:00Z.*
+
+### Épisode 1 — Six heures trente
+
+**joueuse : femme**
+
+Abidjan ne dort jamais vraiment. À six heures, Cocody est déjà debout : les klaxons sur la grande route, le balai de la voisine sur son carrelage, une radio quelque part qui parle de la pluie.
+
+Mais dans cette maison, ce n'est jamais la ville qui me réveille.
+
+C'est ma fille.
+
+J'ouvre les yeux, je tourne la tête vers le berceau posé contre le lit. Elle pleure. Deux mois, et déjà une voix qui porte.
+
+Je la prends, je la serre contre moi.
+
+Moi : Tu es réveillée, mon cœur ? Salut, toi...
+
+Je l'embrasse sur le front et je m'installe pour lui donner le sein.
+
+Mon réveil sonne pendant qu'elle tète. Six heures trente. Je regarde l'écran par-dessus sa tête et je souffle.
+
+Moi : C'est l'heure du petit déjeuner de ton papa.
+
+Je la berce jusqu'à ce qu'elle se rendorme, je la repose, je descends. Douche, pagne propre, cuisine. La maison est encore silencieuse. J'ai peut-être quarante minutes devant moi.
+
+J'en ai dix.
+
+{amour} : {prenom} ! {prenom} !
+
+Je m'arrête net, le couteau en l'air. Deux secondes plus tard, le bébé pleure à l'étage. Je monte en courant.
+
+Il est allongé sur le lit, un bras sur les yeux. Le berceau hurle à côté de lui.
+
+{amour} : Prends le bébé. Je veux dormir.
+
+Je ne réponds rien. Je prends ma fille.
+
+Moi : Chut... maman est là.
+
+Je la berce debout, au milieu de la chambre, pendant que son père se rendort. Quand elle se calme, je la repose et je redescends.
+
+Dans l'escalier, des petits pas. Mon fils, deux ans, qui pleure sans rien expliquer.
+
+Moi : Qu'est-ce qu'il y a, mon cœur ?
+
+Il pleure encore. Je comprends avant qu'il parle. Je le remonte, je le change, je le rhabille, je le recouche.
+
+Moi : Rendors-toi. Maman doit finir le petit déjeuner.
+
+Il tend les bras. Il ne veut pas rester seul.
+
+L'enfant : Maman.
+
+Moi : Bon. Viens. Mais on ne réveille pas ta sœur.
+
+Je le noue sur mon dos avec un pagne et je redescends finir la cuisine avec lui contre moi. Il se rendort avant que l'eau bouille.
+
+Vers sept heures et demie, {amour} descend, le bébé dans les bras.
+
+Moi : Bonjour, chéri.
+
+{amour} : Bonjour. Elle ne fait que pleurer. Prends-la, je dois me préparer.
+
+Je détache mon fils endormi, je l'allonge sur le canapé, je prends la petite. Il remonte.
+
+Une heure plus tard, tout le monde est lavé, habillé, assis. Les deux grands devant leurs assiettes, la petite contre moi. La table est mise.
+
+{amour} redescend en costume.
+
+{amour} : J'y vais. Je déjeune au bureau.
+
+Moi : Pourquoi ? J'ai préparé.
+
+{amour} : Je suis pressé.
+
+Moi : Alors attends, je t'emballe ça.
+
+{amour} : Ce n'est pas la peine.
+
+Moi : Ça ne me dérange pas.
+
+Je mets tout dans une boîte, je reviens, je lui tends. Il la prend sans discuter.
+
+Moi : Bonne journée.
+
+{amour} : Merci.
+
+Moi : Tu ne dis pas bonjour aux enfants ?
+
+{amour} : Ah. Oui.
+
+Il les embrasse un par un, vite. La porte claque.
+
+Je reste deux secondes à regarder cette porte. Puis je me retourne vers mes enfants.
+
+Voilà. Vingt-cinq ans, cinq ans de mariage, trois enfants en cinq ans. La grande a trois ans, le garçon deux, la petite deux mois. J'ai arrêté mes études à la première.
+
+Et toutes mes matinées ressemblent à celle-là.
+
+---
+
+**joueur : homme**
+
+Abidjan ne dort jamais vraiment. À six heures, Cocody est déjà debout : les klaxons sur la grande route, le balai de la voisine sur son carrelage, une radio quelque part qui parle de la pluie.
+
+Mais dans cette maison, ce n'est jamais la ville qui me réveille.
+
+C'est ma fille.
+
+J'ouvre les yeux, je tourne la tête vers le berceau posé contre le lit. Elle pleure. Deux mois, et déjà une voix qui porte.
+
+Je la prends, je la serre contre moi.
+
+Moi : Tu es réveillée, mon cœur ? Salut, toi...
+
+Je l'embrasse sur le front et je descends chauffer un biberon, elle contre mon épaule, en tenant la rampe d'une main.
+
+Mon téléphone sonne pendant qu'elle boit. Six heures trente. Je regarde l'écran par-dessus sa tête et je souffle.
+
+Moi : C'est l'heure du petit déjeuner de ta maman.
+
+Je la berce jusqu'à ce qu'elle se rendorme, je la remonte, je la repose. Puis je redescends à la cuisine. La maison est encore silencieuse. J'ai peut-être quarante minutes devant moi.
+
+J'en ai dix.
+
+{amour} : {prenom} ! {prenom} !
+
+Je m'arrête net, le couteau en l'air. Deux secondes plus tard, le bébé pleure à l'étage. Je monte en courant.
+
+Elle est allongée sur le lit, un bras sur les yeux. Le berceau hurle à côté d'elle.
+
+{amour} : Prends le bébé. Je veux dormir.
+
+Je ne réponds rien. Je prends ma fille.
+
+Moi : Chut... papa est là.
+
+Je la berce debout, au milieu de la chambre, pendant que sa mère se rendort. Quand elle se calme, je la repose et je redescends.
+
+Dans l'escalier, des petits pas. Mon fils, deux ans, qui pleure sans rien expliquer.
+
+Moi : Qu'est-ce qu'il y a, mon cœur ?
+
+Il pleure encore. Je comprends avant qu'il parle. Je le remonte, je le change, je le rhabille, je le recouche.
+
+Moi : Rendors-toi. Papa doit finir le petit déjeuner.
+
+Il tend les bras. Il ne veut pas rester seul.
+
+L'enfant : Papa.
+
+Moi : Bon. Viens. Mais on ne réveille pas ta sœur.
+
+Je le cale sur ma hanche et je redescends finir la cuisine avec lui contre moi. Il se rendort avant que l'eau bouille.
+
+Vers sept heures et demie, {amour} descend, le bébé dans les bras.
+
+Moi : Bonjour, chérie.
+
+{amour} : Bonjour. Elle ne fait que pleurer. Prends-la, je dois me préparer.
+
+Je pose mon fils endormi sur le canapé, je prends la petite. Elle remonte.
+
+Une heure plus tard, tout le monde est lavé, habillé, assis. Les deux grands devant leurs assiettes, la petite contre moi. La table est mise.
+
+{amour} redescend en tailleur.
+
+{amour} : J'y vais. Je déjeune au bureau.
+
+Moi : Pourquoi ? J'ai préparé.
+
+{amour} : Je suis pressée.
+
+Moi : Alors attends, je t'emballe ça.
+
+{amour} : Ce n'est pas la peine.
+
+Moi : Ça ne me dérange pas.
+
+Je mets tout dans une boîte, je reviens, je lui tends. Elle la prend sans discuter.
+
+Moi : Bonne journée.
+
+{amour} : Merci.
+
+Moi : Tu ne dis pas bonjour aux enfants ?
+
+{amour} : Ah. Oui.
+
+Elle les embrasse un par un, vite. La porte claque.
+
+Je reste deux secondes à regarder cette porte. Puis je me retourne vers mes enfants.
+
+Voilà. Vingt-huit ans, cinq ans de mariage, trois enfants en cinq ans. La grande a trois ans, le garçon deux, la petite deux mois.
+
+J'ai arrêté de travailler à la naissance de la première. On avait calculé ensemble : sa paie couvrait tout, la mienne aurait à peine payé la nounou dont on n'aurait alors plus eu besoin. C'était logique. Tout le monde a trouvé ça logique.
+
+Et toutes mes matinées ressemblent à celle-là.
+
+### Épisode 2 — Un gâteau en avance
+
+Les deux grands mangent tranquillement devant moi. La petite dort. Je les regarde et je souris toute seule, bêtement.
+
+On frappe à la porte.
+
+Moi : C'est {amour} ? <Il/Elle> a oublié ses clés ?
+
+J'ouvre. C'est ma cousine, un grand gâteau dans les mains.
+
+Moi : Dalanda !
+
+Elle se met à chanter avant même d'entrer.
+
+Dalanda : Joyeux anniversaire ! Joyeux anniversaire !
+
+Moi : Merci, cousine... Mais mon anniversaire, c'est demain.
+
+Dalanda : Je sais. J'ai pris de l'avance. Il n'y a aucun mal à ça, non ?
+
+Elle embrasse les trois enfants un par un avant de poser le gâteau sur la table. On le coupe, on en goûte une part debout, comme des voleuses.
+
+Moi : Merci vraiment. Ça me fait plaisir.
+
+Dalanda : Je n'allais quand même pas laisser passer ton anniversaire sans rien faire.
+
+Je dresse la table pendant qu'elle regarde autour d'elle.
+
+Dalanda : {amour} est là ?
+
+Moi : Non. <Parti/Partie> au travail.
+
+Dalanda : Ah.
+
+On s'installe. Elle mange trois bouchées, puis elle me regarde avec ce petit sourire qu'elle a quand elle a décidé d'attaquer.
+
+Dalanda : Je me demande bien ce que ton <mari/épouse> avare a prévu pour demain.
+
+Moi : Dalanda.
+
+Dalanda : Quoi ? C'est la vérité. <Il est riche, il est/Elle est riche, elle est> avare.
+
+Moi : Tu dis ça à cause de l'histoire de la nounou. Mais c'est moi qui n'en veux pas.
+
+Dalanda : Tu dis ça aujourd'hui pour me donner tort. Je me souviens très bien de ce que tu m'as dit quand tu en avais deux. Tu m'as dit que tu prendrais quelqu'un pour t'aider parce que tu n'y arrivais plus. Et maintenant tu en as trois.
+
+Elle regarde les enfants.
+
+Dalanda : La grande ne parle pas encore correctement. Le deuxième est un bébé. Et la troisième, n'en parlons même pas.
+
+Moi : J'ai changé d'avis. Je veux m'occuper de mes enfants moi-même. Et puis, je n'ai rien d'autre à faire.
+
+Dalanda : Rien d'autre à faire. Tu t'entends ?
+
+Elle pose sa fourchette.
+
+Dalanda : Quelqu'un pour t'aider, ça te permettrait aussi de reprendre là où tu t'es [arrêté/arrêtée].
+
+Moi : Avec trois enfants ? Non. J'ai tout ce qu'il me faut ici. Je me suis [marié/mariée] jeune, d'accord, mais je l'ai fait avec la personne que j'aime. Je suis [heureux/heureuse].
+
+Dalanda me regarde une seconde de trop.
+
+Dalanda : En tout cas, tu n'en as pas l'air.
+
+Le mot tombe au milieu de la table et personne ne le ramasse. Les enfants mâchent. Le ventilateur tourne.
+
+Et moi, je sens quelque chose monter — je ne sais même pas si c'est de la colère ou de la fatigue.
+
+
+**Question :** Qu'est-ce que je réponds ?
+
+- **A.** Je lui dis qu'elle n'a pas à parler de mon couple. → pose `{"posture":"face"}`
+- **B.** Je laisse passer. Je parle d'autre chose. → pose `{"posture":"silence"}`
+
+### Épisode 3 — Ce qu'elle vient de dire
+
+**posture : face**
+
+Moi : Répète ce que tu viens de dire.
+
+Dalanda : {prenom}...
+
+Moi : Non. On a grandi ensemble, on est cousines, on est plus que ça. Mais ça ne te donne pas le droit de parler de mon couple comme ça.
+
+Dalanda : Je n'ai rien dit de mal.
+
+Moi : Tu as dit que je n'avais pas l'air [heureux/heureuse]. Ça veut dire quoi, exactement ? Tu ne l'aimes pas à cause de cette vieille histoire, c'est ça ?
+
+Dalanda ne baisse pas les yeux. C'est ce qui m'énerve le plus chez elle : elle ne baisse jamais les yeux.
+
+Dalanda : Tu as raison, je ne l'aime pas. Mais je <le/la> respecte. Ce qui s'est passé il y a quelques mois, tu m'as dit toi-même que c'était une fausse information, et que <c'était sa collègue/c'était son collègue>. J'ai accepté ta parole. C'est pour ça que je n'en ai plus jamais reparlé jusqu'à aujourd'hui.
+
+Elle marque une pause.
+
+Dalanda : Alors pourquoi c'est toi qui remets ça sur la table maintenant ? Je n'en parlais même pas.
+
+Je m'arrête net. Elle a raison. Elle n'en parlait pas.
+
+Je pose mes deux mains sur mon visage et je reste comme ça quelques secondes.
+
+Dalanda : Qu'est-ce qui ne va pas ? Vous vous êtes disputés ?
+
+Moi : Non. Pas du tout.
+
+Je relève la tête.
+
+Moi : C'est les enfants. Ils courent partout, ils mettent tout par terre, je passe mes journées à parler, à surveiller, à ramasser. Je ne dors plus correctement. Je suis devenue nerveuse. Et je viens de m'en prendre à toi alors que tu n'as rien fait.
+
+Moi : Pardon, ma chérie.
+
+Dalanda : Ce n'est rien. Je comprends.
+
+Elle réfléchit quelques secondes.
+
+Dalanda : J'ai une idée. Tu vas dormir autant que tu veux. Moi, je m'occupe d'eux.
+
+Moi : Tu ferais ça ?
+
+Dalanda : Tu es ma sœur. Donc ce sont aussi mes enfants. Allez, file.
+
+---
+
+**posture : silence**
+
+Je ne réponds pas tout de suite.
+
+Je prends le plat au milieu de la table et je le rapproche d'elle, alors qu'elle n'a rien demandé.
+
+Moi : Tu reprends un peu de riz ?
+
+Dalanda : {prenom}.
+
+Moi : Il en reste beaucoup. Ça va se perdre.
+
+Elle me regarde. Elle sait exactement ce que je suis en train de faire, et je sais qu'elle le sait, et on continue quand même.
+
+Dalanda : D'accord. Un peu.
+
+Je la sers. Elle mange. Les enfants font tomber une cuillère et on se lève toutes les deux en même temps, ce qui nous donne quelque chose à faire.
+
+Quand on se rassoit, elle a changé de sujet elle-même.
+
+Dalanda : La grande ressemble de plus en plus à ta mère. Tu as vu ça ?
+
+Moi : Tout le monde me le dit.
+
+Dalanda : Parce que c'est vrai.
+
+On parle de sa mère à elle, du marché de Cocody qui a encore augmenté, d'une histoire de mariage dans la famille. Une heure passe. Le mot qu'elle a lâché tout à l'heure reste posé quelque part entre nous, et aucune de nous deux n'y touche.
+
+Je commence à débarrasser. Elle m'arrête.
+
+Dalanda : Laisse.
+
+Moi : Mais...
+
+Dalanda : Pas de mais. Je débarrasse, je m'occupe des enfants, et toi tu vas dormir. Tu as une tête à faire peur.
+
+Moi : Je vais bien.
+
+Dalanda : Je n'ai pas dit le contraire. J'ai dit que tu allais dormir.
+
+Elle me pousse vers l'escalier avec le dos de la main, comme on chasse une poule.
+
+Dalanda : File.
+
+### Épisode 4 — Ce qui tombe de la poche
+
+Je m'allonge sur le lit et je regarde le plafond. Demain, c'est mon anniversaire. Je me demande ce que {amour} a prévu. Un cadeau ? Une sortie ? Une surprise ?
+
+Je souris toute seule à cette idée. Et je m'endors.
+
+Quand je rouvre les yeux, j'attrape mon téléphone sur la table de chevet.
+
+Dix-huit heures.
+
+Moi : Quoi ?
+
+Je me redresse d'un coup. Je me suis [couché/couchée] à dix heures. J'ai dormi huit heures d'affilée, en plein jour, pour la première fois depuis trois ans.
+
+Je descends en courant. Les trois enfants dorment sur le canapé. Dalanda est devant la télévision, les pieds repliés sous elle.
+
+Dalanda : Déjà [réveillé/réveillée] ?
+
+Moi : Tu ne m'as même pas réveillée !
+
+Dalanda : Pourquoi je t'aurais réveillée ? Tu as dormi huit heures. C'est ce que font les gens normaux, tu sais.
+
+Elle regarde les enfants.
+
+Dalanda : On a joué, on a ri, ils se sont écroulés. Et tu n'as pas besoin de les laver, c'est déjà fait.
+
+Moi : Sérieusement ?
+
+Dalanda : Sérieusement.
+
+Je souffle si fort qu'elle rit.
+
+Moi : Tu ne sais même pas ce que ça me soulage.
+
+Dalanda : Si. C'est exactement pour ça que je suis venue.
+
+Elle rentre chez elle vers dix-neuf heures. Je referme la porte derrière elle, je monte me brosser les dents, je récupère mon téléphone.
+
+Aucun appel. Aucun message.
+
+Je regarde l'écran un moment. Puis je souris.
+
+C'est peut-être exprès. Demain, c'est mon anniversaire. <Il prépare/Elle prépare> peut-être quelque chose et <il veut/elle veut> tenir jusqu'au bout.
+
+Moi : On verra bien.
+
+Je pose le téléphone sur la table de la cuisine et je vais chercher quelque chose à manger.
+
+Le reste de la soirée, je le passe par terre au salon avec les enfants. On joue, ils courent, la grande me grimpe dessus. Je ne me souviens pas d'avoir autant ri depuis longtemps. Huit heures de sommeil, apparemment, ça change une personne.
+
+Vingt-trois heures. Toujours personne. Je prends mon téléphone pour appeler.
+
+La porte s'ouvre.
+
+Moi : Bonsoir, <chéri/chérie>.
+
+{amour} : Bonsoir.
+
+Moi : Ta journée ?
+
+{amour} : Bien. Et toi ?
+
+Moi : Super.
+
+Les deux grands se précipitent en criant. <Il les prend/Elle les prend> dans ses bras, <il les écoute/elle les écoute> raconter leur journée à leur manière, c'est-à-dire sans une seule phrase complète.
+
+J'en profite pour réchauffer le repas et le servir. Le bébé pleure ; je monte, je la nourris, je redescends.
+
+Quand j'entre dans la chambre, {amour} est déjà [allongé/allongée], les yeux presque fermés.
+
+Moi : Tu dors déjà ?
+
+{amour} : Je suis [crevé/crevée]. La journée a été dure.
+
+Moi : Tu ne manges pas ? J'ai réchauffé.
+
+{amour} : Pas faim. Et il est tard.
+
+Moi : Tu veux un massage ?
+
+Je souris en le disant. {amour} ne rouvre même pas les yeux.
+
+{amour} : Non. J'ai juste besoin de dormir.
+
+Moi : D'accord. Bonne nuit. Je t'aime.
+
+{amour} : Bonne nuit. Je t'aime aussi.
+
+Je couche les enfants, je redescends ranger l'assiette intacte dans le frigo, je remonte avec la petite. Elle s'endort dans mes bras. Je la pose dans le berceau.
+
+Et en me retournant, je vois les vêtements par terre, au pied du lit.
+
+Moi : Eh bien... on peut dire que quelqu'un est vraiment fatigué.
+
+Je me penche pour les ramasser. Autant les ranger correctement.
+
+Quand je soulève le pantalon, quelque chose glisse d'une poche et tombe sur le carrelage.
+
+Une petite carte. Je la ramasse. Je la retourne entre mes doigts.
+
+Sofitel Abidjan Hôtel Ivoire.
+
+Je ne bouge plus. Je la relis. Je n'arrive pas à comprendre ce qu'elle faisait dans cette poche.
+
+
+---
+
+## Chapitre 2 — L'anniversaire
+
+*Ouvre le 2026-09-11T06:00:00Z.*
+
+### Épisode 5 — Un jour pas comme les autres
+
+La nuit a été courte. La petite m'a réveillé[/e] trois fois. Mais la routine ne demande pas comment on a dormi : petit déjeuner, bains, enfants habillés, maison rangée, table mise.
+
+{amour} descend au moment où je finis.
+
+{amour} : Bonjour, <chéri/chérie>.
+
+Moi : Bonjour, mon amour.
+
+On s'installe. Je laisse passer quelques bouchées.
+
+Moi : Tu as prévu quelque chose aujourd'hui ?
+
+{amour} : Comme quoi ?
+
+Moi : Je ne sais pas. Je demande.
+
+{amour} : Comme d'habitude. Je vais au travail et je rentre le soir retrouver ma famille.
+
+Moi : Ah. D'accord.
+
+Je repose ma fourchette. Je réfléchis deux secondes.
+
+Moi : On est quel jour aujourd'hui ?
+
+{amour} : Vendredi.
+
+Son téléphone vibre. <Il regarde/Elle regarde> l'écran. Et <il sourit/elle sourit>.
+
+{amour} : Enfin... ce sera peut-être un jour pas comme les autres.
+
+Mon cœur fait un petit bond. Je vais poser une autre question, mais le téléphone sonne pour de bon. <Il se lève/Elle se lève>, <il s'éloigne/elle s'éloigne> de deux mètres, <il parle/elle parle> à voix basse. Puis <il revient/elle revient>.
+
+{amour} : Bon, j'y vais. Bonne journée.
+
+Moi : Tu n'as pas fini ton assiette.
+
+{amour} : Je suis [rassasié/rassasiée].
+
+Moi : D'accord. Bonne journée. Je t'aime.
+
+{amour} : Je t'aime aussi.
+
+<Il embrasse/Elle embrasse> les enfants et <il sort/elle sort>.
+
+Je me retourne vers mes trois enfants avec un sourire que je ne contrôle plus.
+
+Moi : Vous avez entendu ce que <papa a/maman a> dit ?
+
+Ils me regardent sans comprendre. La grande a du pain plein la bouche.
+
+Moi : <Il a dit/Elle a dit> qu'aujourd'hui, ce serait peut-être un jour pas comme les autres.
+
+Je me redresse.
+
+Moi : Vous avez compris ? Cette année, <il n'a pas/elle n'a pas> oublié.
+
+Je me mets à danser au milieu du salon, toute seule, devant trois enfants qui me regardent comme si j'avais perdu la tête. La grande finit par taper dans ses mains.
+
+J'appelle Dalanda. Elle décroche à la deuxième sonnerie.
+
+Moi : Dalanda. Je crois qu'on me prépare une surprise aujourd'hui.
+
+Dalanda : Sérieux ?
+
+Moi : Sérieux.
+
+Dalanda : Et c'est quoi ?
+
+Moi : Aucune idée. J'ai juste compris qu'il se passait quelque chose.
+
+Dalanda : Ça te ferait du bien de sortir un peu. Tu es au travail, là ?
+
+Moi : Non, c'est toi qui es au travail. Justement. Tu peux garder les enfants si on m'appelle ?
+
+Dalanda : Bien sûr. Mais je ne rentre qu'à dix-huit heures.
+
+Moi : Ce n'est pas grave. Si c'est plus tôt, j'appellerai ma mère.
+
+Dalanda : Fais comme ça. Et tu me tiens au courant.
+
+Moi : Promis.
+
+Dalanda : Et surtout, fais-toi beau. Tu as quelque chose à te mettre, au moins ?
+
+Moi : Je trouverai dans l'armoire.
+
+Dalanda : Mmh. Bon. Et demain, on sort avec les enfants pour fêter ça.
+
+Moi : Tu en as déjà assez fait.
+
+Dalanda : Je n'ai encore rien fait du tout. Attends demain.
+
+Un autre appel entre. C'est ma mère.
+
+Moi : Je te laisse, maman m'appelle.
+
+Dalanda : Salue-la pour moi.
+
+Je bascule.
+
+Maman : Bonjour, mon enfant. Comment tu vas ?
+
+Moi : Je vais bien, maman. Et toi ?
+
+Maman : Ça va. Et les petits ?
+
+Moi : Ils vont bien.
+
+Maman : Quand est-ce que tu viens nous voir ? Tu nous manques ici.
+
+Moi : Bientôt, maman. Très bientôt.
+
+On parle encore dix minutes. De son commerce, de mes frères, de la petite qui a encore grandi.
+
+Et je ne lui demande pas de venir garder les enfants ce soir.
+
+Je ne sais pas pourquoi. Les mots sont là, prêts, et ils ne sortent pas. Quelque chose me retient et je ne veux pas savoir quoi.
+
+Je raccroche. Je retourne à mes enfants.
+
+Et j'attends.
+
+La journée passe. Aucun appel. J'essaie trois fois, quatre fois. Ça sonne dans le vide.
+
+À vingt heures, je mets la belle tenue quand même. À vingt-deux heures, je l'enlève.
+
+Je finis par m'endormir sur le canapé du salon, mes trois enfants autour de moi.
+
+### Épisode 6 — Minuit
+
+**posture : face**
+
+C'est la porte qui me réveille. J'ouvre les yeux. Minuit passé.
+
+{amour} : Bonsoir.
+
+Moi : Bonsoir. Tu étais où ?
+
+{amour} : Au travail.
+
+Je me redresse sur le canapé. Les enfants dorment contre moi et je baisse la voix, mais je ne lâche pas.
+
+Moi : Au travail. Il est minuit. Tu finis à dix-neuf heures.
+
+{amour} : Je t'ai déjà expliqué. Quand je rentre tard, c'est que je fais des heures supplémentaires.
+
+Moi : Alors explique-moi encore, parce que je n'ai pas compris. Cinq heures d'heures supplémentaires un vendredi, sans un seul appel, sans un seul message, alors que tu as regardé ton téléphone toute la matinée en souriant.
+
+<Il souffle/Elle souffle>. Fort. Pour que je l'entende.
+
+{amour} : Depuis ce matin tu ne fais que poser des questions. Je suis [fatigué/fatiguée]. Je veux dormir.
+
+Moi : Ce matin je n'ai posé qu'une question. Tu as répondu que ce serait un jour pas comme les autres.
+
+{amour} : Et alors ?
+
+Moi : Et alors rien. J'ai attendu.
+
+Il y a un silence. Le genre de silence où l'autre cherche quoi dire et ne trouve rien, et décide que ne rien trouver, c'est encore une réponse.
+
+{amour} : Bonne nuit.
+
+Et <il monte/elle monte>.
+
+Je reste assise sur le canapé, la bouche encore ouverte sur une phrase que je n'ai pas dite.
+
+La petite se met à pleurer. Je la prends.
+
+Moi : Chut. Je suis là, ma chérie.
+
+Je couche les deux grands l'un après l'autre. Je monte avec le bébé. Dans la chambre, {amour} dort déjà, ou fait semblant, ce qui revient au même.
+
+Je m'allonge à côté. Je fixe le plafond.
+
+Je repense à la carte du Sofitel dans la poche du pantalon. Je repense à ce que Dalanda m'a dit hier midi. Je repense à ce qu'elle croyait avoir vu, il y a quelques mois, et que j'ai défendu bec et ongles.
+
+Et pour la première fois, je n'arrive pas à me convaincre toute seule.
+
+---
+
+**posture : silence**
+
+C'est la porte qui me réveille. J'ouvre les yeux. Minuit passé.
+
+{amour} : Bonsoir.
+
+Moi : Bonsoir.
+
+Je ne demande pas où. Je ne demande pas pourquoi. J'ai répété la question toute la soirée dans ma tête et, maintenant qu'il y a quelqu'un en face, elle ne sort pas.
+
+Moi : Il reste à manger. Je réchauffe ?
+
+{amour} : Non.
+
+Moi : Ça prend deux minutes.
+
+{amour} : J'ai dit non.
+
+Je hoche la tête. Je me lève pour rien, je repousse une chaise qui était déjà en place.
+
+Et c'est là que ça part tout seul.
+
+{amour} : Et qu'est-ce qu'il y a encore ?
+
+Moi : Rien.
+
+{amour} : Tu fais une tête depuis que je suis [rentré/rentrée].
+
+Moi : Je n'ai rien dit.
+
+{amour} : C'est pire.
+
+<Il me regarde/Elle me regarde> deux secondes.
+
+{amour} : Je suis [fatigué/fatiguée]. La journée a été longue. Épargne-moi ça.
+
+Et <il monte/elle monte>.
+
+Je reste debout au milieu du salon, à me faire reprocher une phrase que je n'ai pas prononcée.
+
+La petite se met à pleurer. Je la prends.
+
+Moi : Chut. Je suis là, ma chérie.
+
+Je couche les deux grands l'un après l'autre. Je monte avec le bébé. Dans la chambre, {amour} dort déjà, ou fait semblant, ce qui revient au même.
+
+Je m'allonge à côté. Je fixe le plafond.
+
+Je repense à la carte du Sofitel dans la poche du pantalon. Je repense à ce que Dalanda m'a dit hier midi, et que je n'ai pas relevé. Je repense à ce qu'elle croyait avoir vu, il y a quelques mois, et que j'ai défendu bec et ongles.
+
+Et pour la première fois, je n'arrive pas à me convaincre toute seule.
+
+### Épisode 7 — Trois conversations
+
+**joueuse : femme**
+
+Le téléphone de {amour} vibre sur la table de chevet.
+
+Je tourne la tête. Quelques minutes passent. Il vibre encore. {amour} dort.
+
+Je me lève, je vais jusqu'à la salle de bain pour m'occuper les mains. Je reviens.
+
+Et là ce n'est plus une vibration. C'est un appel.
+
+Une fois.
+
+Deux fois.
+
+Trois fois. Je regarde mon mari. Il ne bouge pas. C'est peut-être une urgence.
+
+Je prends le téléphone et je décroche. Je n'ai pas le temps de dire un mot.
+
+La voix : Mon amour... j'ai besoin de toi, s'il te plaît. Reviens. Je ne me sens pas bien. Je suis toujours à l'hôtel.
+
+Je ne bouge plus.
+
+Une voix de femme. Jeune. Qui pleurniche un peu.
+
+Je regarde le numéro affiché. Je remets le téléphone contre mon oreille.
+
+La voix : Pourquoi tu ne parles pas ? Ta femme est à côté de toi ? Si tu ne peux pas parler, réponds au moins à mes messages.
+
+Ma main tremble. Je raccroche.
+
+Je reste assise au bord du lit, le téléphone dans la main, pendant un temps que je ne saurais pas mesurer. Les larmes coulent toutes seules, sans un bruit.
+
+Je tourne la tête vers lui. Il dort paisiblement. Vraiment paisiblement.
+
+Le téléphone vibre encore. Un message.
+
+Une partie de moi dit : repose ça. C'est son téléphone. C'est sa vie privée.
+
+L'autre partie a déjà ouvert.
+
+Elle : Bébé, s'il te plaît, j'ai besoin de toi. J'ai mal au ventre...
+
+Elle : Réponds-moi, mon amour.
+
+Je fais défiler. Je remonte.
+
+Ce n'est pas trois semaines. Ce n'est pas trois mois.
+
+Deux ans.
+
+Deux ans de messages. Deux ans de bonjour, de bonne nuit, de rendez-vous, de photos. Deux ans pendant lesquels j'ai fait trois enfants à un homme qui écrivait tous les soirs à quelqu'un d'autre.
+
+Je remonte encore. Et je tombe sur ce qu'il dit de moi.
+
+Qu'il ne m'aime plus.
+
+Qu'il reste pour les enfants.
+
+Et puis les mots sur mon corps. Que je me suis laissée aller. Que je ne ressemble plus à rien. Qu'avec ce ventre, je suis devenue une grosse vache.
+
+Je mets la main devant ma bouche pour ne pas faire de bruit.
+
+Une grosse vache. Ce ventre, c'est trois enfants. Le dernier a deux mois.
+
+Je sors de la conversation. Et c'est là qu'un autre nom m'arrête.
+
+J'ouvre. Une autre femme. Et celle-là, à la façon dont elle écrit, ne sait même pas qu'il est marié. Ils se voient depuis plusieurs mois.
+
+Deux femmes.
+
+Je devrais m'arrêter. Je devrais poser ce téléphone. Je le sais pendant que mon pouce descend encore.
+
+Un troisième nom. J'ouvre avec les mains qui tremblent. Celle-là non plus ne sait rien. Celle-là non plus n'est pas d'hier.
+
+Et dans les trois conversations, la même chose revient : de l'argent. Il envoie. Régulièrement. Des sommes qui me coupent le souffle.
+
+Moi, je ne demande jamais rien. Je n'ai pas un franc à moi.
+
+Trois femmes.
+
+Moi : Non... ce n'est pas possible.
+
+Je repose le téléphone. Je sors de la chambre. Je m'assois par terre, dans le couloir, le dos contre le mur, et j'éclate en sanglots dans mes deux mains pour que personne n'entende.
+
+Toute la journée, j'ai cru qu'on me préparait une surprise.
+
+Ce sont les pleurs de ma fille qui me font relever la tête.
+
+---
+
+**joueur : homme**
+
+Le téléphone de {amour} vibre sur la table de chevet.
+
+Je tourne la tête. Quelques minutes passent. Il vibre encore. {amour} dort.
+
+Je me lève, je vais jusqu'à la salle de bain pour m'occuper les mains. Je reviens.
+
+Et là ce n'est plus une vibration. C'est un appel.
+
+Une fois.
+
+Deux fois.
+
+Trois fois. Je regarde ma femme. Elle ne bouge pas. C'est peut-être une urgence.
+
+Je prends le téléphone et je décroche. Je n'ai pas le temps de dire un mot.
+
+La voix : Mon amour... reviens, s'il te plaît. Je ne me sens pas bien. Je suis toujours à l'hôtel.
+
+Je ne bouge plus.
+
+Une voix d'homme. Basse. Qui traîne un peu sur les syllabes.
+
+Je regarde le numéro affiché. Je remets le téléphone contre mon oreille.
+
+La voix : Pourquoi tu ne parles pas ? Ton mari est à côté de toi ? Si tu ne peux pas parler, réponds au moins à mes messages.
+
+Ma main tremble. Je raccroche.
+
+Je reste assis au bord du lit, le téléphone dans la main, pendant un temps que je ne saurais pas mesurer. Les larmes coulent toutes seules, sans un bruit.
+
+Je tourne la tête vers elle. Elle dort paisiblement. Vraiment paisiblement.
+
+Le téléphone vibre encore. Un message.
+
+Une partie de moi dit : repose ça. C'est son téléphone. C'est sa vie privée.
+
+L'autre partie a déjà ouvert.
+
+Lui : Bébé, tu me manques. Je t'attends.
+
+Lui : Réponds-moi, mon amour.
+
+Je fais défiler. Je remonte.
+
+Ce n'est pas trois semaines. Ce n'est pas trois mois.
+
+Deux ans.
+
+Deux ans de messages. Deux ans de bonjour, de bonne nuit, de rendez-vous, de photos. Deux ans pendant lesquels j'ai élevé trois enfants pour une femme qui écrivait tous les soirs à quelqu'un d'autre.
+
+Je remonte encore. Et je tombe sur ce qu'elle dit de moi.
+
+Qu'elle ne m'aime plus.
+
+Qu'elle reste pour les enfants.
+
+Et puis les mots sur ce que je suis devenu. Que je ne rapporte rien. Que je passe mes journées en pagne à la maison. Qu'elle nourrit un homme de plus, sauf que celui-là, il faut en plus le supporter au réveil.
+
+Je mets la main devant ma bouche pour ne pas faire de bruit.
+
+Un homme qu'elle nourrit. J'ai arrêté de travailler parce qu'on avait calculé ensemble. Le dernier bébé a deux mois.
+
+Je sors de la conversation. Et c'est là qu'un autre nom m'arrête.
+
+J'ouvre. Un autre homme. Et celui-là, à la façon dont il écrit, ne sait même pas qu'elle est mariée. Ils se voient depuis plusieurs mois.
+
+Deux hommes.
+
+Je devrais m'arrêter. Je devrais poser ce téléphone. Je le sais pendant que mon pouce descend encore.
+
+Un troisième nom. J'ouvre avec les mains qui tremblent. Celui-là non plus ne sait rien. Celui-là non plus n'est pas d'hier.
+
+Et dans les trois conversations, la même chose revient : de l'argent. Elle envoie. Régulièrement. Des sommes qui me coupent le souffle.
+
+Moi, il faut que je demande. Pour le marché, pour les couches, pour le taxi chez le pédiatre. Et il faut que je justifie.
+
+Trois hommes.
+
+Moi : Non... ce n'est pas possible.
+
+Je repose le téléphone. Je sors de la chambre. Je m'assois par terre, dans le couloir, le dos contre le mur, et j'éclate en sanglots dans mes deux mains pour que personne n'entende.
+
+Toute la journée, j'ai cru qu'on me préparait une surprise.
+
+Ce sont les pleurs de ma fille qui me font relever la tête.
+
+
+---
+
+## Chapitre 3 — Ce qui est écrit
+
+*Ouvre le 2026-09-14T06:00:00Z.*
+
+### Épisode 8 — Tu as touché à mon téléphone
+
+**posture : face**
+
+La nuit a été longue. Je me suis [endormi/endormie] vers le matin, une heure, peut-être deux.
+
+Quand j'ouvre les yeux, la place à côté est vide. J'entends l'eau dans la salle de bain.
+
+Je prends la petite, je lui donne son biberon, et j'attends.
+
+{amour} sort, s'habille, sans un regard. Puis <il s'arrête/elle s'arrête>.
+
+{amour} : Tu as touché à mon téléphone ?
+
+Moi : Oui.
+
+<Il se retourne/Elle se retourne>. <Il ne s'attendait/Elle ne s'attendait> pas à ça.
+
+Moi : J'ai décroché parce que ça sonnait trois fois de suite à une heure du matin et que j'ai cru que c'était grave. C'était grave, d'ailleurs. Juste pas pour les raisons que je croyais.
+
+{amour} : {prenom}...
+
+Moi : Hier, c'était mon anniversaire.
+
+Ma voix tient. Je ne sais pas comment, mais elle tient.
+
+Moi : Comme l'année dernière. Comme celle d'avant. Trois ans que tu oublies et que tu promets une surprise incroyable pour rattraper. Trois ans que j'attends cette surprise.
+
+Je baisse les yeux vers ma fille.
+
+Moi : Je viens de comprendre qu'elle n'arrivera jamais. Parce que tu n'as pas fini de collectionner dehors.
+
+<Il s'approche/Elle s'approche>. <Il me pointe/Elle me pointe> du doigt.
+
+{amour} : Ne me parle pas comme ça pour un anniversaire insignifiant.
+
+Moi : Insignifiant.
+
+Moi : [Trois hommes/Trois femmes], {amour}. Pas [un/une]. Trois. Et [l'un des trois m'a appelé/l'une des trois m'a appelée] cette nuit pour te réclamer à l'hôtel.
+
+Là, quelque chose bascule dans son visage. Ce n'est pas de la honte.
+
+C'est de la colère.
+
+---
+
+**posture : silence**
+
+La nuit a été longue. Je me suis [endormi/endormie] vers le matin, une heure, peut-être deux.
+
+Quand j'ouvre les yeux, la place à côté est vide. J'entends l'eau dans la salle de bain.
+
+Je prends la petite, je lui donne son biberon, et je regarde le mur.
+
+J'ai décidé de ne rien dire. Pas ce matin. Pas avec les enfants qui vont descendre. Je vais faire comme d'habitude, et je verrai plus tard.
+
+{amour} sort, s'habille, sans un regard. Puis <il s'arrête/elle s'arrête>.
+
+{amour} : Tu as touché à mon téléphone ?
+
+Je ne réponds pas.
+
+{amour} : Je te pose une question.
+
+Moi : Pourquoi tu me demandes ça ?
+
+<Il ne répond pas/Elle ne répond pas>. <Il continue/Elle continue> de boutonner <sa chemise/son chemisier>, tranquillement, comme si la conversation était déjà finie.
+
+Et c'est ce calme qui casse quelque chose en moi.
+
+Moi : Hier, c'était mon anniversaire.
+
+Ma voix part tout de suite. Elle ne tient pas deux mots.
+
+Moi : Comme l'année dernière. Comme celle d'avant. Trois ans que tu oublies et que tu promets une surprise incroyable pour rattraper. Trois ans que j'attends.
+
+Je baisse les yeux vers ma fille.
+
+Moi : Et cette nuit, j'ai compris pourquoi elle n'arrive jamais.
+
+<Il s'approche/Elle s'approche>. <Il me pointe/Elle me pointe> du doigt.
+
+{amour} : Ne me parle pas comme ça pour un anniversaire insignifiant.
+
+Moi : Insignifiant.
+
+Moi : Oui, j'ai touché à ton téléphone. Je ne sais même pas si c'est Dieu ou le hasard. Mais j'ai tout vu.
+
+Moi : [Trois hommes/Trois femmes], {amour}. Pas [un/une]. Trois.
+
+Là, quelque chose bascule dans son visage. Ce n'est pas de la honte.
+
+C'est de la colère.
+
+### Épisode 9 — Ce qui est écrit
+
+**joueuse : femme**
+
+{amour} : À partir de maintenant, tu ne touches plus jamais à mon téléphone.
+
+Moi : Pourquoi ? Pour que je ne découvre pas les suivantes ?
+
+{amour} : J'ai dit : tu ne touches plus à mon téléphone.
+
+Moi : Mais quel genre d'homme tu es, {amour} ? Je ne te reconnais plus.
+
+{amour} : Je suis un homme. Tu crois vraiment qu'un homme se contente d'une seule femme ?
+
+Je reste sans voix. Ce n'est pas une excuse qu'il cherche. C'est une évidence qu'il énonce.
+
+Moi : Après tout ce que je viens de découvrir, c'est ça que tu trouves à me dire ?
+
+{amour} : Arrête de jouer l'innocente. Si je vais voir ailleurs, c'est qu'il y a une raison.
+
+Moi : Une raison. C'est moi qui t'ai demandé d'aller voir ailleurs ?
+
+{amour} : Tu ne fais aucun effort.
+
+Moi : Aucun effort ? Je passe mes journées dans cette maison et sur tes enfants.
+
+{amour} : Et alors ? Tu crois que ça suffit ?
+
+Moi : J'ai lu ce que tu écris sur moi.
+
+{amour} : Et alors ?
+
+Je le regarde. Il ne dit pas ça pour blesser. Il le dit parce que ça ne lui coûte rien.
+
+Moi : Tu as parlé de mon corps. Tu m'as traitée de grosse vache devant une autre femme. Tu sais ce que c'est, comme humiliation ?
+
+{amour} : Parce que c'est la vérité. Tu manges n'importe comment. Regarde-toi. Regarde ce ventre. Tu ne prends plus soin de toi. Tu es devenue vilaine, et ça ne me plaît pas.
+
+Mes larmes redoublent, et ma voix monte avec.
+
+Moi : Tu oses me dire ça après ce que mon corps a traversé ?
+
+{amour} : Arrête de chercher des excuses.
+
+Moi : Des excuses ?
+
+Moi : J'ai mis trois enfants au monde, {amour} ! Trois ! Et j'en ai perdu un quatrième en chemin ! Le dernier a deux mois ! Deux ! Tu crois qu'un corps qui a porté trois vies redevient comme avant en deux mois ?
+
+{amour} : D'autres femmes sont fraîches un mois après leur accouchement.
+
+Moi : Tu me compares encore.
+
+{amour} : Oui. Parce que certaines savent s'occuper d'elles. Pas toi.
+
+Je secoue la tête. Je n'arrive plus à formuler.
+
+{amour} : Et puis soyons honnêtes. Tu ne me satisfais plus.
+
+Je me fige.
+
+Moi : Alors c'est ça. Tu me trompes, tu m'humilies, et maintenant tout est de ma faute.
+
+{amour} : Je ne te fais rien croire. Je te dis ce que je pense.
+
+Moi : Non. Tu cherches à justifier ce que tu fais.
+
+{amour} : Pense ce que tu veux.
+
+Et il détourne le regard. Comme si cette conversation ne pesait rien.
+
+Il attrape ses affaires et se dirige vers la porte.
+
+Moi : Tu pars la retrouver, c'est ça ?
+
+Il ne répond pas. Il sort. La porte claque.
+
+Je reste debout au milieu de la chambre avec ma fille contre moi. Puis mes jambes lâchent et je m'assois par terre.
+
+La petite se met à pleurer dans mes bras. Je baisse les yeux sur elle et je la regarde pleurer, sans pouvoir m'arrêter moi-même.
+
+Moi : Ne pleure pas, mon bébé. Maman est là.
+
+Des petits pas dans le couloir. Mon fils apparaît à la porte, les yeux pleins de larmes. Il court vers moi.
+
+Je les serre tous les deux contre moi.
+
+Moi : Maman est là. Ne pleurez pas. Maman est là.
+
+---
+
+**joueur : homme**
+
+{amour} : À partir de maintenant, tu ne touches plus jamais à mon téléphone.
+
+Moi : Pourquoi ? Pour que je ne découvre pas les suivants ?
+
+{amour} : J'ai dit : tu ne touches plus à mon téléphone.
+
+Moi : Mais tu es qui, en fait ? Je ne te reconnais plus.
+
+{amour} : Je suis celle qui paie cette maison. Voilà qui je suis. Et à un moment, quand on paie tout, on prend aussi ce qu'on veut.
+
+Je reste sans voix. Ce n'est pas une excuse qu'elle cherche. C'est une évidence qu'elle énonce.
+
+Moi : Après tout ce que je viens de découvrir, c'est ça que tu trouves à me dire ?
+
+{amour} : Arrête de jouer l'innocent. Si je vais voir ailleurs, c'est qu'il y a une raison.
+
+Moi : Une raison. C'est moi qui t'ai demandé d'aller voir ailleurs ?
+
+{amour} : Tu ne fais aucun effort.
+
+Moi : Aucun effort ? Je passe mes journées dans cette maison et sur tes enfants.
+
+{amour} : Et alors ? Tu crois que ça suffit ?
+
+Moi : J'ai lu ce que tu écris sur moi.
+
+{amour} : Et alors ?
+
+Je la regarde. Elle ne dit pas ça pour blesser. Elle le dit parce que ça ne lui coûte rien.
+
+Moi : Tu as écrit que tu nourrissais un homme de plus. À un homme que tu paies, en plus. Tu sais ce que c'est, comme humiliation ?
+
+{amour} : Parce que c'est la vérité. Regarde-toi. Tu es là, en pagne, à onze heures du matin. Tu ne rapportes rien, tu ne construis rien, tu ne décides rien. Tu es devenu transparent, et ça ne me plaît pas.
+
+Mes larmes redoublent, et ma voix monte avec.
+
+Moi : Tu oses me dire ça ? C'est toi qui as fait le calcul ! C'est toi qui as dit que ça ne valait pas le coup que je travaille !
+
+{amour} : Arrête de chercher des excuses.
+
+Moi : Des excuses ?
+
+Moi : J'ai élevé trois enfants, {amour} ! Trois ! Le dernier a deux mois ! J'ai lavé, nourri, veillé, seul, toutes les nuits, pendant que tu dormais à côté ! Tu crois que ça ne s'appelle pas travailler ?
+
+{amour} : D'autres hommes tiennent une maison et une carrière.
+
+Moi : Tu me compares encore.
+
+{amour} : Oui. Parce que certains valent quelque chose. Pas toi.
+
+Je secoue la tête. Je n'arrive plus à formuler.
+
+{amour} : Et puis soyons honnêtes. Tu ne me fais plus rien.
+
+Je me fige.
+
+Moi : Alors c'est ça. Tu me trompes, tu m'humilies, et maintenant tout est de ma faute.
+
+{amour} : Je ne te fais rien croire. Je te dis ce que je pense.
+
+Moi : Non. Tu cherches à justifier ce que tu fais.
+
+{amour} : Pense ce que tu veux.
+
+Et elle détourne le regard. Comme si cette conversation ne pesait rien.
+
+Elle attrape ses affaires et se dirige vers la porte.
+
+Moi : Tu pars le retrouver, c'est ça ?
+
+Elle ne répond pas. Elle sort. La porte claque.
+
+Je reste debout au milieu de la chambre avec ma fille contre moi. Puis mes jambes lâchent et je m'assois par terre.
+
+La petite se met à pleurer dans mes bras. Je baisse les yeux sur elle et je la regarde pleurer, sans pouvoir m'arrêter moi-même.
+
+Moi : Ne pleure pas, mon bébé. Papa est là.
+
+Des petits pas dans le couloir. Mon fils apparaît à la porte, les yeux pleins de larmes. Il court vers moi.
+
+Je les serre tous les deux contre moi.
+
+Moi : Papa est là. Ne pleurez pas. Papa est là.
+
+### Épisode 10 — De l'autre côté
+
+Sofitel Abidjan Hôtel Ivoire. Chambre 412. Ce qui suit, je ne l'apprendrai que bien plus tard. Mais autant le raconter maintenant, pendant que je pleure par terre dans une chambre à Cocody.
+
+{amour} pousse la porte.
+
+{amour} : Qu'est-ce qui t'a pris de m'appeler à cette heure-là ?
+
+[Landry/Sarah] : Si tu avais parlé quand tu as décroché, tu aurais compris. Ou alors tu aurais lu mes messages.
+
+{amour} : Ce n'est pas moi qui ai décroché. C'était {prenom}.
+
+[Landry/Sarah] : Quoi ? Donc [il est au courant/elle est au courant] pour nous ?
+
+{amour} : Oui.
+
+[Landry/Sarah] : Ça alors.
+
+{amour} : Je t'avais dit de ne jamais m'appeler quand je suis à la maison.
+
+[Il hausse/Elle hausse] les épaules et va s'asseoir au bord du lit.
+
+[Landry/Sarah] : Et alors ? C'est une bonne chose, non ? Tu ne m'as pas dit que tu ne l'aimais plus ?
+
+{amour} : Si.
+
+[Landry/Sarah] : Alors pourquoi [il est/elle est] encore chez toi ?
+
+Silence.
+
+[Landry/Sarah] : Tu m'as promis le mariage. Deux ans que tu me répètes que tu vas divorcer. Vous êtes toujours ensemble. Et pendant ce temps, vous avez fait deux enfants de plus.
+
+{amour} : [Landry/Sarah]...
+
+[Landry/Sarah] : Non. Écoute-moi. Si tu ne divorces pas pour m'épouser, je te quitte.
+
+{amour} : Tu ne peux pas faire ça.
+
+[Landry/Sarah] : Bien sûr que si.
+
+[Il se lève/Elle se lève].
+
+[Landry/Sarah] : Je ne veux plus partager. Même quand j'ai besoin de toi, tu n'es pas là. Je suis [fatigué/fatiguée] de cette situation.
+
+{amour} s'approche.
+
+{amour} : Calme-toi. Je vais bientôt me séparer.
+
+[Landry/Sarah] : Tu me le promets encore ?
+
+{amour} : Oui. De toute façon je n'ai plus aucun sentiment.
+
+Cette phrase-là, elle est dite dans une chambre d'hôtel, à midi, par quelqu'un qui m'a dit « je t'aime aussi » avant-hier soir, dans le noir, en tournant le dos.
+
+[Landry/Sarah] : D'accord, mon amour. Je t'aime.
+
+{amour} : Je t'aime aussi.
+
+Et puis, parce qu'il faut bien que la scène soit complète :
+
+{amour} : Tu es vraiment [beau/belle] aujourd'hui.
+
+[Landry/Sarah] : Seulement aujourd'hui ?
+
+{amour} : Non. Tout le temps. Toujours bien [habillé/habillée], toujours [soigné/soignée].
+
+[Landry/Sarah] : Tu sais parler, toi.
+
+{amour} : Je dis ce que je vois.
+
+[Landry/Sarah] : Alors aujourd'hui, tu es à moi. C'est samedi, tu ne travailles pas.
+
+{amour} : Pourquoi pas.
+
+Voilà. Pendant que je ramassais mes enfants par terre.
+
+### Épisode 11 — J'ai dû avoir quelque chose dans l'œil
+
+Je lave les enfants. Je les installe à table. Je m'assois en face d'eux et je les regarde manger.
+
+Mes yeux sont encore rouges. J'essuie, ça revient, j'essuie encore.
+
+On frappe. Je passe les mains sur mon visage, je respire un coup, et j'ouvre.
+
+Dalanda : Bonjour, ma chérie !
+
+Moi : Bonjour...
+
+J'évite son regard tout de suite. Mauvaise idée : c'est exactement ce qu'il ne faut pas faire avec elle.
+
+Dalanda : Où est ton téléphone ? Je t'ai appelé[/e] quatre fois.
+
+Moi : Dans la chambre.
+
+Elle entre. Elle regarde autour d'elle. Puis elle me regarde, moi.
+
+Dalanda : Attends. Tu as pleuré ?
+
+Moi : J'ai dû avoir quelque chose dans l'œil.
+
+Dalanda : Quelque chose dans l'œil.
+
+Moi : Qu'est-ce qui t'amène ?
+
+Dalanda : Tu te moques de moi ? On devait sortir avec les enfants. Pour ton anniversaire.
+
+Moi : Ah oui. J'avais oublié.
+
+Dalanda : Ça ne m'étonne pas.
+
+Elle pose son sac. Elle regarde encore autour d'elle.
+
+Dalanda : Et {amour} ?
+
+Moi : <Sorti/Sortie>.
+
+Dalanda : Sorti[/e] ? Depuis quand <il travaille/elle travaille> le samedi ?
+
+Je ne réponds pas. Je me lève pour rien.
+
+Moi : Tu manges un peu ? Il y a du riz.
+
+Dalanda : Non merci, j'ai mangé avant de venir.
+
+Elle fait un pas, puis elle s'arrête. Elle me prend doucement par le bras et elle me regarde en face.
+
+Dalanda : {prenom}. Qu'est-ce qui ne va pas ?
+
+Moi : Rien.
+
+Dalanda : Je ne te crois pas.
+
+Moi : Je vais bien.
+
+Dalanda : Vous vous êtes disputés ?
+
+Je me tais.
+
+Dalanda : Bon. Dans ce cas j'appelle {amour}.
+
+Elle sort son téléphone. Je lui attrape le poignet.
+
+Moi : Non. Ne <l'appelle/l'appelle> pas.
+
+Dalanda : Alors parle.
+
+Moi : On s'est disputés. Ce n'est rien d'important.
+
+Dalanda : Si ce n'était rien d'important, tu n'aurais pas ces yeux-là.
+
+Moi : Je t'assure.
+
+Elle me regarde longtemps. Puis elle hoche la tête, lentement, et elle recule d'un pas. C'est pire que si elle insistait.
+
+Dalanda : D'accord. Tu ne veux rien me dire, ce n'est pas grave.
+
+Dalanda : Mais retiens une chose. Si {amour} lève un jour la main sur toi, <il aura/elle aura> affaire à moi.
+
+Moi : Ça n'arrivera jamais.
+
+Dalanda : D'accord.
+
+Elle soupire.
+
+Dalanda : Je voulais te demander comment s'était passé ton anniversaire. Vu ta tête, j'ai ma réponse.
+
+Moi : Dalanda, s'il te plaît. Rentre chez toi. Je n'ai pas la tête à sortir. J'ai besoin d'être seul[/e].
+
+Dalanda : Je peux rester et m'occuper d'eux pendant que tu te reposes.
+
+Moi : Non. S'il te plaît. Je t'en supplie.
+
+Elle finit par attraper son sac.
+
+Dalanda : Si tu as besoin de moi, ou si tu décides de parler, tu appelles. À n'importe quelle heure.
+
+Moi : D'accord.
+
+Dalanda : Prends soin de toi.
+
+Elle sort. Je referme la porte et je reste appuyé[/e] dessus.
+
+Moi : Qu'est-ce que je fais, maintenant ?
+
+Je passe la journée avec cette question. Est-ce que je pardonne ? Est-ce que je fais comme si je ne savais rien ? Est-ce que je demande de choisir ?
+
+Je pleure en silence pour que les enfants ne voient pas. Je souris devant eux avec le cœur en morceaux.
+
+Moi : Et si je perds ce mariage, je deviens quoi ?
+
+La nuit tombe sur Abidjan. Il est tard quand j'entends enfin la porte.
+
+### Épisode 12 — Une dernière chance
+
+**joueuse : femme**
+
+Il entre comme si de rien n'était.
+
+{amour} : Bonsoir.
+
+Moi : Bonsoir.
+
+Les enfants se précipitent. Il les prend l'un après l'autre, il les embrasse. Je reste assise à regarder cet homme être un bon père pendant quarante secondes par jour.
+
+{amour} : Couche les enfants et rejoins-moi dans la chambre. Je veux qu'on parle.
+
+Je ne réponds pas.
+
+Une demi-heure plus tard, les deux grands dorment. La petite est encore contre moi, et je n'ai pas bougé du canapé. Je n'ai aucune envie de monter dans cette chambre.
+
+J'entends ses pas dans l'escalier.
+
+{amour} : Qu'est-ce que tu fais encore ici ? Je t'ai demandé de monter.
+
+Moi : On n'a rien à se dire.
+
+Je garde les yeux sur ma fille.
+
+Moi : J'ai assez entendu aujourd'hui pour comprendre que tout ce que j'ai donné à cette famille n'a jamais valu ce que je croyais.
+
+Ma voix tremble, mais elle sort.
+
+Moi : J'ai arrêté mes études. J'ai donné mes journées, mes nuits, mon corps. Et pendant ce temps tu avais une autre vie, avec trois femmes.
+
+Je serre la petite un peu plus fort.
+
+Moi : Ce que je n'aurais jamais imaginé, c'est que tu me rabaisses sur mon physique.
+
+Moi : Avant toi, j'étais une femme complète. Tu sais combien d'hommes me tournaient autour. Tu le sais mieux que personne, tu étais l'un d'eux. Et parmi tous, c'est toi que j'ai choisi.
+
+Je baisse les yeux sur ma fille endormie.
+
+Moi : Si mon corps a changé, c'est parce qu'il a fabriqué les tiens. Ce ventre que tu trouves laid, c'est trois enfants. Ces marques, c'est eux.
+
+Je relève la tête.
+
+Moi : Et je n'en ai pas honte. J'en suis fière. Je suis fière de ce corps.
+
+Moi : Alors entendre l'homme que j'aime me comparer à d'autres femmes à cause de ça, ça me détruit. Je pensais que tu regarderais ces marques et que tu verrais la femme qui a construit une famille avec toi. Pas une raison de me trouver moins belle.
+
+Il ne dit rien pendant quelques secondes. Puis quelque chose change sur son visage. Il s'approche. Il s'assoit à côté de moi.
+
+{amour} : Je suis désolé, {prenom}. J'étais en colère parce que tu avais lu mes messages. Je ne pensais pas ce que j'ai dit.
+
+Moi : Tu ne le pensais pas ? Tu l'as écrit à ta maîtresse. Avant la colère. C'est ça qui me fait le plus mal.
+
+{amour} : Tu n'as plus besoin d'avoir mal. J'ai compris. J'ai tout arrêté.
+
+Je relève lentement les yeux.
+
+Moi : Tu es sérieux ?
+
+{amour} : Il n'y a plus personne. J'ai tout arrêté ce matin.
+
+Moi : Comment tu veux que je te croie ? Deux ans, {amour}. Deux ans à me regarder dans les yeux tous les soirs.
+
+{amour} : Je sais que j'ai fait des erreurs.
+
+Moi : Des erreurs ? Tu ne m'as pas trompée une fois. Tu l'as fait pendant des années, avec plusieurs femmes.
+
+{amour} : Je reconnais tout. Je te demande une dernière chance. Je veux redevenir le mari que tu mérites.
+
+Je le regarde sans répondre. Une partie de moi veut y croire. L'autre sait déjà.
+
+{amour} : On oublie cette histoire et on avance. Donne-moi la petite, je la couche.
+
+Moi : Qu'on oublie.
+
+Je le laisse prendre notre fille. Je monte derrière lui. Il la pose dans le berceau, il remonte la couverture correctement, ce qu'il n'a jamais fait, et il vient s'allonger.
+
+Moi : {amour}. Dis-moi que c'est vraiment fini. Je ne veux pas te perdre.
+
+{amour} : Regarde-moi. C'est terminé. Je te le jure. Il n'y aura plus personne. C'est toi que je veux.
+
+Il essuie mes larmes avec le pouce.
+
+{amour} : Je t'aime.
+
+Moi : Je t'aime aussi.
+
+Cette nuit-là, pour la première fois depuis mon accouchement, on se retrouve.
+
+Et je m'endors en pensant que c'est reparti.
+
+---
+
+**joueur : homme**
+
+Elle entre comme si de rien n'était.
+
+{amour} : Bonsoir.
+
+Moi : Bonsoir.
+
+Les enfants se précipitent. Elle les prend l'un après l'autre, elle les embrasse. Je reste assis à regarder cette femme être une bonne mère pendant quarante secondes par jour.
+
+{amour} : Couche les enfants et rejoins-moi dans la chambre. Je veux qu'on parle.
+
+Je ne réponds pas.
+
+Une demi-heure plus tard, les deux grands dorment. La petite est encore contre moi, et je n'ai pas bougé du canapé. Je n'ai aucune envie de monter dans cette chambre.
+
+J'entends ses pas dans l'escalier.
+
+{amour} : Qu'est-ce que tu fais encore ici ? Je t'ai demandé de monter.
+
+Moi : On n'a rien à se dire.
+
+Je garde les yeux sur ma fille.
+
+Moi : J'ai assez entendu aujourd'hui pour comprendre que tout ce que j'ai donné à cette famille n'a jamais valu ce que je croyais.
+
+Ma voix tremble, mais elle sort.
+
+Moi : J'ai arrêté de travailler. J'ai donné mes journées, mes nuits, mes cinq années. Et pendant ce temps tu avais une autre vie, avec trois hommes.
+
+Je serre la petite un peu plus fort.
+
+Moi : Ce que je n'aurais jamais imaginé, c'est que tu me rabaisses sur ce que je rapporte.
+
+Moi : Avant toi, j'avais un travail. J'avais des projets, j'avais un salaire, je payais mon loyer. Et c'est toi qui as posé la calculette sur la table le jour où la grande est née. C'est toi qui as dit que ça ne valait pas le coup.
+
+Je baisse les yeux sur ma fille endormie.
+
+Moi : Alors oui, je n'ai plus de fiche de paie. Mais regarde cette maison. Elle tient parce que je la tiens. Tes enfants sont propres, nourris et calmes parce que quelqu'un se lève quatre fois par nuit. Ce quelqu'un, c'est moi.
+
+Je relève la tête.
+
+Moi : Et je n'en ai pas honte. J'en suis fier.
+
+Moi : Alors entendre la femme que j'aime écrire qu'elle nourrit un homme de plus, ça me détruit. Je pensais que tu regarderais cette maison et que tu verrais l'homme qui a construit une famille avec toi. Pas une charge.
+
+Elle ne dit rien pendant quelques secondes. Puis quelque chose change sur son visage. Elle s'approche. Elle s'assoit à côté de moi.
+
+{amour} : Je suis désolée, {prenom}. J'étais en colère parce que tu avais lu mes messages. Je ne pensais pas ce que j'ai dit.
+
+Moi : Tu ne le pensais pas ? Tu l'as écrit à ton amant. Avant la colère. C'est ça qui me fait le plus mal.
+
+{amour} : Tu n'as plus besoin d'avoir mal. J'ai compris. J'ai tout arrêté.
+
+Je relève lentement les yeux.
+
+Moi : Tu es sérieuse ?
+
+{amour} : Il n'y a plus personne. J'ai tout arrêté ce matin.
+
+Moi : Comment tu veux que je te croie ? Deux ans, {amour}. Deux ans à me regarder dans les yeux tous les soirs.
+
+{amour} : Je sais que j'ai fait des erreurs.
+
+Moi : Des erreurs ? Tu ne m'as pas trompé une fois. Tu l'as fait pendant des années, avec plusieurs hommes.
+
+{amour} : Je reconnais tout. Je te demande une dernière chance. Je veux redevenir la femme que tu mérites.
+
+Je la regarde sans répondre. Une partie de moi veut y croire. L'autre sait déjà.
+
+{amour} : On oublie cette histoire et on avance. Donne-moi la petite, je la couche.
+
+Moi : Qu'on oublie.
+
+Je la laisse prendre notre fille. Je monte derrière elle. Elle la pose dans le berceau, elle remonte la couverture correctement, ce qu'elle n'a jamais fait, et elle vient s'allonger.
+
+Moi : {amour}. Dis-moi que c'est vraiment fini. Je ne veux pas te perdre.
+
+{amour} : Regarde-moi. C'est terminé. Je te le jure. Il n'y aura plus personne. C'est toi que je veux.
+
+Elle essuie mes larmes avec le pouce.
+
+{amour} : Je t'aime.
+
+Moi : Je t'aime aussi.
+
+Cette nuit-là, pour la première fois depuis la naissance de la petite, on se retrouve.
+
+Et je m'endors en pensant que c'est reparti.
+
+
+**Question :** Est-ce que j'y crois vraiment ?
+
+- **A.** J'y crois. J'ai besoin d'y croire.
+- **B.** Non. Mais je fais comme si.
 
 
 ---
 
 ## Chapitre 4 — Quatre mois
+
+*Ouvre le 2026-09-15T06:00:00Z.*
 
 ### Épisode 13 — Quatre mois
 
@@ -468,6 +2025,8 @@ Et quand la maison est enfin silencieuse, je prends le vieux téléphone du tiro
 ---
 
 ## Chapitre 5 — Supporte
+
+*Ouvre le 2026-09-16T06:00:00Z.*
 
 ### Épisode 16 — L'appel
 
@@ -994,6 +2553,8 @@ Et moi, je reste debout au milieu du salon, le cœur en miettes, avec deux valis
 
 ## Chapitre 6 — Une seule journée
 
+*Ouvre le 2026-09-17T06:00:00Z.*
+
 ### Épisode 20 — Une seule journée
 
 **appui : la famille répond**
@@ -1472,6 +3033,8 @@ Et je prends la décision la plus dure de toute ma vie.
 ---
 
 ## Chapitre 7 — Six ans
+
+*Ouvre le 2026-09-18T06:00:00Z.*
 
 ### Épisode 24 — Six ans
 

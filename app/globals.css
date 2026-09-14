@@ -29,7 +29,12 @@ body {
    meme ecran, c'est leur bascule d'un chapitre a l'autre qui raconte que la
    confiance se fissure. Cinq paliers en dur plutot qu'un color-mix : les
    webviews visees ne le supportent pas toutes, et un repli silencieux ferait
-   disparaitre l'effet sans qu'on le voie en developpement. */
+   disparaitre l'effet sans qu'on le voie en developpement.
+
+   La derive s'arrete au cinquieme palier et les chapitres suivants y restent.
+   Sans leur regle, ils retombaient sur le defaut chaud de body : la lumiere
+   serait revenue en arriere aux chapitres 6 et 7, au moment precis ou le recit
+   ne revient plus. Ca ne se voyait pas tant qu'ils n'etaient pas ouverts. */
 /* Valeurs par defaut sur body et non sur [data-chapitre] : un ecran sans
    chapitre (accueil, saisie du prenom) doit quand meme avoir une encre, sinon
    le halo disparait sans erreur et le defaut ne se voit qu'en production. */
@@ -40,7 +45,9 @@ body {
 [data-chapitre="2"] { --encre: #cea665; --halo: 206, 166, 101; }
 [data-chapitre="3"] { --encre: #b4a68c; --halo: 180, 166, 140; }
 [data-chapitre="4"] { --encre: #99a6b2; --halo: 153, 166, 178; }
-[data-chapitre="5"] { --encre: var(--color-encre-froide); --halo: 127, 166, 217; }
+[data-chapitre="5"],
+[data-chapitre="6"],
+[data-chapitre="7"] { --encre: var(--color-encre-froide); --halo: 127, 166, 217; }
 
 /* Le halo derriere la carte d'episode. Le lecteur ne doit jamais le voir bouger :
    il constate, trois episodes plus loin, que le ton a change. */

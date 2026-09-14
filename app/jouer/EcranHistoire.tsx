@@ -10,11 +10,20 @@ import ReveleTexte from "./ReveleTexte";
 type Props = {
   noeud: Noeud;
   variables: Variables;
+  /* Le total du rail vient du serveur avec la borne du jour : le compter ici
+     obligerait ce composant a savoir quel jour on est. */
+  episodes: number;
   onChoisir: (choix: Choix) => void;
   onAvancer: () => void;
 };
 
-export default function EcranHistoire({ noeud, variables, onChoisir, onAvancer }: Props) {
+export default function EcranHistoire({
+  noeud,
+  variables,
+  episodes,
+  onChoisir,
+  onAvancer,
+}: Props) {
   const texte = resoudreTexte(noeud.texte, variables);
 
   /* On retient QUEL episode a ete lu, pas un booleen : un nouvel episode est
@@ -37,9 +46,9 @@ export default function EcranHistoire({ noeud, variables, onChoisir, onAvancer }
     >
       <RailEpisode
         chapitre={noeud.chapitre}
-        nomChapitre={categorie.chapitres[noeud.chapitre - 1]}
+        nomChapitre={categorie.chapitres[noeud.chapitre - 1].nom}
         episode={noeud.episode}
-        episodes={categorie.livraison.episodes}
+        episodes={episodes}
       />
 
       {/* aria-live : un lecteur d'ecran doit entendre le nouveau texte, pas

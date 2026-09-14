@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { poidsDuMariage as categorie } from "@/contenu/le-poids-d-un-mariage";
+import { chapitresOuverts, episodesOuverts } from "@/lib/livraison";
 
-/* Server Component : l'accueil est statique, rien n'y a besoin du navigateur. */
+/* Server Component : rien ici n'a besoin du navigateur, et le compte d'episodes
+   depend de la date — qui se lit sur le serveur, jamais sur le telephone.
+   Meme cadence de regeneration que /jouer, pour que la vignette et le rail ne
+   racontent pas deux chiffres differents le matin d'une ouverture. */
+export const revalidate = 900;
 
 const CATEGORIES = [
   { id: categorie.id, titre: categorie.titre, disponible: true },
@@ -11,6 +16,8 @@ const CATEGORIES = [
 ];
 
 export default function Accueil() {
+  const episodes = episodesOuverts(categorie, chapitresOuverts(categorie, new Date()));
+
   return (
     <main className="halo mx-auto flex min-h-[100dvh] max-w-md flex-col justify-center gap-9 px-6 py-12">
       <header className="flex flex-col gap-3">
@@ -48,11 +55,12 @@ export default function Accueil() {
                   href="/jouer"
                   className="flex h-32 flex-col justify-between border border-[color:var(--encre)] bg-nuit-carte p-3.5 active:opacity-80"
                 >
-                  {/* Le compte porte sur la livraison, pas sur le recit complet :
-                      annoncer 25 episodes quand 7 sont jouables se paie au
-                      moment ou le lecteur bute sur la pause. */}
+                  {/* Le compte porte sur ce qui est ouvert aujourd'hui, pas sur
+                      le recit complet : annoncer 25 episodes quand 12 sont
+                      jouables se paie au moment ou le lecteur bute sur la
+                      pause. */}
                   <span className="font-mobilier text-[9.5px] uppercase tracking-[0.16em] text-[color:var(--encre)]">
-                    {categorie.livraison.episodes} épisodes
+                    {episodes} épisodes
                   </span>
                   <span className="font-narration text-[17px] leading-tight text-craie">
                     {entree.titre}
